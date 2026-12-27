@@ -595,6 +595,197 @@ img{-webkit-user-drag:none}
 .encore-card.cyber .encore-holo{background:linear-gradient(120deg, rgba(90,200,255,.5) 0%, rgba(130,150,255,.42) 28%, rgba(200,245,255,.45) 52%, rgba(110,255,230,.38) 74%, rgba(90,200,255,.5) 100%); background-size:260% 100%}
 .encore-card.cyber .encore-photo{border-color:transparent; background:linear-gradient(#0C1E4A,#0C1E4A) padding-box, linear-gradient(120deg,#6FE4FF,#4C8DFF,#B8F4FF,#7B7BFF) border-box}
 
+/* ── v7.3: 🔥 MYTHIC 신화 I~IV · 🌑 EX 히든 ── */
+.master-sub.mythic{border-color:#E4475E; background:linear-gradient(90deg,#FFE1E6,#FFD9B8 45%,#FFF2C4); color:#7A1225;
+  box-shadow:0 2px 0 rgba(200,60,80,.3)}
+.master-sub.mythic small{color:#9B3A2C}
+.mc.mythic{border-color:#E58B6A; background:#FFE9DF}
+.mc.mythic.on{border-color:transparent;
+  background:linear-gradient(#2A0810,#2A0810) padding-box, linear-gradient(120deg,#FF6A3D,#FFD34E,#E4475E,#FFF3B0,#FF9E3D,#C2374F) border-box;
+  background-size:100% 100%, 300% 100%; box-shadow:0 0 14px rgba(255,120,50,.65), 0 0 0 1px rgba(255,220,140,.5);
+  animation:urShimmer 2.6s linear infinite}
+.mc.mythic .mc-pts{background:linear-gradient(180deg,transparent, rgba(46,6,12,.9))}
+.mc.mythic .mc-ur.mc-mythic{background:linear-gradient(90deg,#C2374F,#FF8A3D,#FFD34E); color:#FFF8E0; box-shadow:0 1px 3px rgba(90,10,20,.55)}
+.mc.mythic.locked .mc-ur.mc-mythic{opacity:.9; background:linear-gradient(90deg,#8E4B58,#C98B6E)}
+.mc.exhidden{border-color:#C9A24A; background:#141018}
+.mc.exhidden.on{border-color:transparent;
+  background:linear-gradient(#0B0910,#0B0910) padding-box, linear-gradient(120deg,#FFD34E,#FFF6C8,#8A6B1E,#FFE27A,#FFD34E) border-box;
+  background-size:100% 100%, 300% 100%; box-shadow:0 0 18px rgba(255,205,90,.65), 0 0 32px rgba(0,0,0,.55); animation:urShimmer 3s linear infinite}
+.mc.exhidden .mc-pts{background:linear-gradient(180deg,transparent, rgba(6,4,10,.94)); color:#FFE98A}
+.mc.exhidden .mc-ur.mc-exhidden{background:linear-gradient(90deg,#2A1F08,#C99A2E,#FFE27A); color:#1B1200}
+/* EX 히든 전폭 센터피스 배너 */
+.ex-banner{position:relative; display:flex; align-items:stretch; gap:10px; width:100%; margin:0 0 10px; padding:8px; border-radius:18px; overflow:hidden;
+  text-align:left; border:2px solid transparent;
+  background:linear-gradient(#1A1210,#0B0910) padding-box, linear-gradient(120deg,#FFD34E,#7A5A12,#FFE9A0,#C99A2E,#FFD34E) border-box;
+  background-size:100% 100%, 300% 100%; box-shadow:0 4px 0 #06040A, 0 0 22px rgba(255,205,90,.35); animation:urShimmer 3.4s linear infinite}
+.ex-banner:active{transform:translateY(2px)}
+.ex-banner .ex-photo{position:relative; flex:0 0 92px; width:92px; aspect-ratio:3/4; border-radius:12px; overflow:hidden; border:1.5px solid rgba(255,220,120,.7); background:#000}
+.ex-banner .ex-photo img{display:block; width:100%; height:100%; object-fit:cover}
+.ex-banner .ex-veil{position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg, transparent 32%, rgba(255,236,170,.55) 46%, rgba(255,215,110,.4) 52%, transparent 66%);
+  transform:translateX(-130%); animation:urSweep 2.8s ease-in-out infinite}
+.ex-banner .ex-lock{position:absolute; inset:0; display:none; place-items:center; font-size:26px; color:#fff; background:rgba(4,2,8,.58); text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.ex-banner.locked .ex-photo img{filter:brightness(.2) grayscale(.85) contrast(1.15)}
+.ex-banner.locked .ex-veil{display:none}
+.ex-banner.locked .ex-lock{display:grid}
+.ex-banner .ex-meta{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:2px}
+.ex-banner .ex-tag{align-self:flex-start; font-family:Barlow Condensed, Jua, sans-serif; font-size:11px; font-weight:900; letter-spacing:.06em; padding:2px 8px 1px; border-radius:999px;
+  color:#1B1200; background:linear-gradient(90deg,#C99A2E,#FFE27A,#FFD34E); box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ex-banner.locked .ex-tag{color:#3A2A08; background:linear-gradient(90deg,#6B5A32,#A8905A)}
+.ex-banner .ex-name{display:block; font-family:Jua,sans-serif; font-size:18px; color:#FFE9A8; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ex-banner.locked .ex-name{color:#B9A46E}
+.ex-banner .ex-sub{display:block; font-size:10.5px; font-weight:800; letter-spacing:.05em; color:#C9B07A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ex-banner .ex-pts{display:block; font-size:11px; font-weight:900; color:#FFD34E; margin-top:2px}
+.ex-banner.locked .ex-pts{color:#BFA866}
+/* 컷인: MYTHIC(크림슨·골드) · EX 히든(옵시디언·골드 헤일로) */
+.encore-card.mythic{background:linear-gradient(180deg, rgba(64,10,16,.96), rgba(30,4,10,.96)) padding-box,
+    linear-gradient(120deg,#FF6A3D,#FFD34E,#FFF3B0,#E4475E,#FF9E3D,#FFE27A,#C2374F,#FF6A3D) border-box;
+  background-size:100% 100%, 320% 100%;
+  box-shadow:0 18px 52px rgba(70,0,10,.6), 0 0 40px rgba(255,120,50,.6), inset 0 0 0 1px rgba(255,220,170,.28)}
+.encore-card.mythic::before{background:conic-gradient(from 0deg, rgba(255,120,60,.34), rgba(255,210,80,.3), rgba(255,80,80,.3), rgba(255,236,170,.26), rgba(255,120,60,.34))}
+.encore-card.mythic .encore-title{color:#FFF2D8; text-shadow:0 0 12px rgba(255,150,60,.85), 0 2px 0 rgba(80,10,10,.7)}
+.encore-card.mythic .encore-name{color:#FFE4C4; text-shadow:0 1px 2px rgba(50,5,5,.85)}
+.encore-card.mythic .encore-skin{color:#5A1208; background:linear-gradient(90deg,#FFE27A,#FFB06A,#FFF3B0); box-shadow:0 2px 0 rgba(140,50,20,.55)}
+.encore-card.mythic .encore-holo{background:linear-gradient(120deg, rgba(255,120,60,.5) 0%, rgba(255,210,90,.44) 28%, rgba(255,236,170,.46) 52%, rgba(255,90,60,.38) 74%, rgba(255,120,60,.5) 100%); background-size:260% 100%}
+.encore-card.mythic .encore-photo{border-color:transparent; background:linear-gradient(#340810,#340810) padding-box, linear-gradient(120deg,#FFD34E,#FF6A3D,#FFF3B0,#C2374F) border-box}
+.encore-card.exhidden{background:linear-gradient(180deg, rgba(12,10,18,.98), rgba(3,2,6,.98)) padding-box,
+    linear-gradient(120deg,#FFD34E,#6B5314,#FFF6C8,#C99A2E,#8A6B1E,#FFE27A,#FFD34E) border-box;
+  background-size:100% 100%, 300% 100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.8), 0 0 0 2px rgba(255,215,110,.35), 0 0 52px rgba(255,205,90,.55), inset 0 0 34px rgba(255,205,90,.14)}
+.encore-card.exhidden::before{background:conic-gradient(from 0deg, rgba(255,210,90,.22), rgba(90,70,20,.3), rgba(255,236,170,.26), rgba(30,20,5,.4), rgba(255,210,90,.22))}
+.encore-card.exhidden .encore-title{color:#FFF6D8; text-shadow:0 0 14px rgba(255,210,90,.8), 0 2px 0 rgba(0,0,0,.85)}
+.encore-card.exhidden .encore-name{color:#F2E2B8; text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.encore-card.exhidden .encore-skin{color:#1B1200; background:linear-gradient(90deg,#FFE27A,#FFD34E,#FFF3B0); box-shadow:0 2px 0 rgba(90,60,0,.6)}
+.encore-card.exhidden .encore-holo{background:linear-gradient(120deg, rgba(255,215,110,.34) 0%, rgba(255,240,190,.36) 28%, rgba(200,160,60,.3) 52%, rgba(255,220,120,.34) 74%, rgba(255,215,110,.34) 100%); background-size:260% 100%; opacity:.55}
+.encore-card.exhidden .encore-photo{border-color:transparent; background:linear-gradient(#0A0810,#0A0810) padding-box, linear-gradient(120deg,#FFD34E,#6B5314,#FFF6C8,#C99A2E) border-box; box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 26px rgba(255,205,90,.55)}
+/* 등급 배지: MYTHIC · EX */
+.grade-badge.gr-MYTHIC{background:linear-gradient(90deg,#C2374F 0%,#FF8A3D 25%,#FFE27A 50%,#E4475E 75%,#C2374F 100%); background-size:250% 100%; color:#FFF8E0; text-shadow:0 1px 0 rgba(80,10,10,.5); animation:urBadge 1.7s linear infinite; box-shadow:0 1px 4px rgba(160,40,20,.55), inset 0 1px 0 rgba(255,255,255,.55)}
+.lb-img.gr-MYTHIC{border:3px solid transparent; background:linear-gradient(#1A0508,#1A0508) padding-box, linear-gradient(120deg,#FF6A3D,#FFD34E,#E4475E,#FFF3B0) border-box; box-shadow:0 0 36px rgba(255,120,50,.75)}
+.grade-badge.gr-EX{background:linear-gradient(90deg,#141018 0%,#C99A2E 25%,#FFE27A 50%,#8A6B1E 75%,#141018 100%); background-size:250% 100%; color:#FFE98A; text-shadow:0 1px 0 rgba(0,0,0,.6); animation:urBadge 2.1s linear infinite; box-shadow:0 0 8px rgba(255,205,90,.8), inset 0 1px 0 rgba(255,255,255,.35); letter-spacing:.1em}
+.lb-img.gr-EX{border:3px solid #FFD34E; box-shadow:0 0 0 2px rgba(255,236,170,.55), 0 0 26px rgba(255,205,90,.65), 0 0 70px rgba(255,190,60,.45)}
+/* v7.3+: 🌍 월드 에디션 (5종) · 🏖️ 썸머 리조트 (4종) — 수집 업적 컬렉션 */
+.world-block{margin:0 0 4px}
+.master-sub.world{border-color:#E2B94E; background:linear-gradient(90deg,#FFF3C4,#FFE0A6 45%,#FFC9D8); color:#7A3B00;
+  box-shadow:0 2px 0 rgba(200,140,40,.3)}
+.master-sub.world small{color:#8A5A1C}
+.master-sub.summer{border-color:#5BC6C9; background:linear-gradient(90deg,#D6F6F2,#C9EEFF 50%,#FFF3C4); color:#0B4F58;
+  box-shadow:0 2px 0 rgba(40,150,160,.3)}
+.master-sub.summer small{color:#1F6E78}
+.world-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin:0 0 10px}
+.world-card{position:relative; display:block; width:100%; text-align:left; border-radius:14px; overflow:hidden; padding:0;
+  background:#FFF8E6; border:2px solid #E8C56B; box-shadow:0 3px 0 #D4A63A}
+.world-grid.summer .world-card{background:#F1FBFF; border-color:#7ED3DE; box-shadow:0 3px 0 #4FB3C4}
+.world-card:active{transform:translateY(2px); box-shadow:0 1px 0 #D4A63A}
+.world-card .world-img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#F3D9E0}
+.world-card .world-badge{position:absolute; left:5px; top:5px; z-index:2; font-family:Barlow Condensed, Jua, sans-serif; font-size:10px; font-weight:900;
+  letter-spacing:.04em; padding:2px 7px 1px; border-radius:999px; color:#4A2E00; background:linear-gradient(90deg,#FFE27A,#FFB52E); box-shadow:0 1px 3px rgba(90,50,0,.4); white-space:nowrap}
+.world-grid.summer .world-card .world-badge{color:#fff; background:linear-gradient(90deg,#2AA7B8,#4FC3E8,#FFD34E); text-shadow:0 1px 0 rgba(0,60,80,.3)}
+.world-card .world-view{position:absolute; right:5px; top:5px; z-index:2; background:rgba(255,248,234,.94); color:#7A4A00; font-size:10px; font-weight:900;
+  padding:2px 7px; border-radius:999px; box-shadow:0 1px 3px rgba(80,30,20,.28); white-space:nowrap}
+.world-card .world-meta{display:block; padding:5px 7px 6px; background:#FFFBF0}
+.world-grid.summer .world-card .world-meta{background:#F6FDFF}
+.world-card .world-name{display:block; font-family:Jua,sans-serif; font-size:13px; color:#4A2E1C; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.world-card .world-cond{display:block; font-size:10.5px; font-weight:800; color:#A66A00; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.world-card .world-cond.ok{color:#1E7A52}
+.world-grid.summer .world-card .world-cond{color:#1F6E78}
+.world-card.locked .world-img{filter:blur(10px) grayscale(.6) brightness(.85)}
+.world-card.locked .world-lock{position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); font-size:28px; filter:drop-shadow(0 2px 4px rgba(60,30,10,.45))}
+.world-card.locked .world-badge{filter:grayscale(.35); opacity:.9}
+.world-card.locked .world-name{color:#8A6A4A}
+.grade-badge.gr-WORLD{background:linear-gradient(90deg,#FFD34E 0%,#FFB52E 30%,#FFF6C8 50%,#E8A317 75%,#FFD34E 100%); background-size:250% 100%; color:#4A2E00; text-shadow:none; animation:urBadge 1.9s linear infinite; box-shadow:0 1px 4px rgba(160,110,0,.5), inset 0 1px 0 rgba(255,255,255,.7); letter-spacing:.02em}
+.lb-img.gr-WORLD{border:3px solid #FFD34E; box-shadow:0 0 0 2px rgba(255,240,180,.5), 0 0 30px rgba(255,190,60,.6)}
+.grade-badge.gr-SUMMER{background:linear-gradient(90deg,#2AA7B8 0%,#5FE0D0 25%,#FFF3A8 50%,#4FC3E8 75%,#2AA7B8 100%); background-size:250% 100%; color:#fff; text-shadow:0 1px 0 rgba(0,60,80,.4); animation:urBadge 1.9s linear infinite; box-shadow:0 1px 4px rgba(20,120,150,.5), inset 0 1px 0 rgba(255,255,255,.55); letter-spacing:.02em}
+.lb-img.gr-SUMMER{border:3px solid #6FE0E0; box-shadow:0 0 0 2px rgba(210,250,255,.55), 0 0 30px rgba(70,200,230,.65)}
+
+/* ── v7.2: 🏆 랭킹 순위(리더보드) ── */
+.rank-pill{flex:0 0 auto; margin-left:auto; min-height:44px; padding:0 12px 0 9px; border-radius:14px;
+  background:linear-gradient(180deg,#FFF8DD,#FFE7A8); border:1.5px solid #E2B94E; box-shadow:0 2px 0 #C99A2E;
+  display:flex; align-items:center; gap:4px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#7A4A00;
+  white-space:nowrap; line-height:1; transition:transform .07s, box-shadow .07s, background .1s}
+.rank-pill .rp-ico{font-size:18px; line-height:1}
+.rank-pill:active{transform:translateY(2px); box-shadow:0 0 0 #C99A2E; background:#FFE9B0}
+.btn-rank{display:block; width:100%; min-height:48px; margin-top:8px; border-radius:16px;
+  background:linear-gradient(180deg,#FFF5CC,#FFE08A); border:2px solid #E2B94E; box-shadow:0 3px 0 #C99A2E;
+  font-family:Jua,Pretendard,sans-serif; font-size:17px; color:#7A4A00; white-space:nowrap;
+  transition:transform .07s, box-shadow .07s}
+.btn-rank:active{transform:translateY(2px); box-shadow:0 1px 0 #C99A2E}
+#rankModal{position:fixed; inset:0; z-index:80; background:rgba(56,32,12,.62); display:flex; align-items:center; justify-content:center;
+  padding:14px 12px; padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet-rank{width:100%; max-width:410px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; overflow:hidden;
+  padding:16px 14px 14px; text-align:center}
+.sheet-rank > .btn-primary{flex:0 0 auto; min-height:50px; font-size:20px}
+.rk-head{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 8px}
+.rk-head h2{display:inline-flex; align-items:center; gap:4px; font-family:Jua,sans-serif; font-weight:400; font-size:26px; margin:0; color:#4A2E1C; line-height:1.1}
+.rk-src{display:inline-flex; align-items:center; font-size:11.5px; font-weight:900; padding:4px 10px 3px; border-radius:999px; white-space:nowrap; line-height:1.25}
+.rk-src.live{background:linear-gradient(90deg,#DDF6E8,#C4EBFF); color:#0E5A55; border:1.5px solid #8FD6C7; box-shadow:0 1px 0 rgba(60,140,120,.25)}
+.rk-src.local{background:#FFF1DA; color:#8A5A1C; border:1.5px solid #E5C68E; box-shadow:0 1px 0 rgba(150,110,50,.25)}
+.rk-tabs{flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; padding:3px; margin:0 0 8px;
+  border-radius:15px; background:#F3DFBF; border:1.5px solid #D9B27C; box-shadow:inset 0 1px 2px rgba(120,70,30,.12)}
+.rk-tab{min-height:42px; border-radius:11px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8A6440;
+  display:flex; align-items:center; justify-content:center; white-space:nowrap; transition:background .15s, color .15s, box-shadow .15s}
+.rk-tab.on{background:#FFF8EA; color:#B4431E; box-shadow:0 2px 0 #D9A567, 0 0 0 1px #D9A567}
+.rk-tab:active{transform:scale(.97)}
+.rk-nickbar{flex:0 0 auto; display:flex; align-items:center; gap:6px; margin:0 0 3px}
+.rk-nick-lbl{flex:0 0 auto; font-size:12px; font-weight:900; color:#8A6440; white-space:nowrap}
+.rk-nick-input{flex:1 1 auto; min-width:0; height:44px; padding:0 10px; border-radius:13px; border:1.5px solid #D9B27C;
+  background:#FFFDF6; color:#4A2E1C; font:inherit; font-size:15px; font-weight:800; text-align:center; outline:none;
+  -webkit-user-select:text; user-select:text}
+.rk-nick-input:focus{border-color:#E4475E; box-shadow:0 0 0 3px rgba(228,71,94,.18)}
+.rk-nick-input::placeholder{color:#B9A48C; font-weight:700}
+.rk-nick-save{flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:13px; background:linear-gradient(180deg,#FF9A78,#E4475E);
+  color:#fff; font-family:Jua,sans-serif; font-size:16px; box-shadow:0 3px 0 #A82B43; white-space:nowrap; line-height:1}
+.rk-nick-save:active{transform:translateY(2px); box-shadow:0 1px 0 #A82B43}
+.rk-nick-msg{flex:0 0 auto; margin:2px 0 0; font-size:11.5px; font-weight:800; color:#1E7A52}
+.rk-nick-msg.err{color:#C23750}
+.rk-scroll{flex:1 1 auto; min-height:120px; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y;
+  margin:6px -6px 8px; padding:0 6px 2px}
+.rk-my{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:8px; padding:8px 10px; margin:0 0 8px;
+  border-radius:16px; text-align:left; background:linear-gradient(180deg,#FFFDF4,#FFF1D6); border:2px solid #F2B8C6;
+  box-shadow:0 3px 0 #E58BA0, 0 6px 14px rgba(120,60,40,.12)}
+.rk-my .rm-rank{flex:0 0 auto; min-width:58px; text-align:center; font-family:Jua,sans-serif; font-size:20px; color:#B02A44; line-height:1.1; white-space:nowrap}
+.rk-my .rm-who{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; text-align:left; line-height:1.25}
+.rk-my .rm-name{display:block; font-family:Jua,sans-serif; font-weight:400; font-size:16px; color:#4A2E1C; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rk-my .rm-title{display:block; font-size:10.5px; font-weight:800; color:#8A6440; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rk-my .rm-scorebox{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; line-height:1.15}
+.rk-my .rm-scorebox small{font-size:10px; font-weight:800; color:#8A6440}
+.rk-my .rm-scorebox b{font-family:Jua,sans-serif; font-weight:400; font-size:18px; color:#B4431E; font-variant-numeric:tabular-nums; white-space:nowrap}
+.rk-podium{display:flex; align-items:flex-end; justify-content:center; gap:6px; margin:2px 0 10px}
+.rk-pod{flex:1 1 0; min-width:0; max-width:118px; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:8px 5px 7px; border-radius:16px; border:2px solid #E2BE8B; background:#FFF6E3; box-shadow:0 3px 0 #D9B27C}
+.rk-pod.p1{flex-grow:1.14; padding:12px 5px 9px; border-color:#E2B94E; background:linear-gradient(180deg,#FFF8CF 0%,#FFE27A 58%,#F5C443 100%);
+  box-shadow:0 4px 0 #C9941E, 0 0 16px rgba(255,200,60,.5)}
+.rk-pod.p2{border-color:#B9C6D2; background:linear-gradient(180deg,#FFFFFF 0%,#E7ECF2 62%,#C9D3DD 100%); box-shadow:0 4px 0 #9AA8B6}
+.rk-pod.p3{border-color:#D9A273; background:linear-gradient(180deg,#FFEFE0 0%,#F5C9A0 62%,#D99C6A 100%); box-shadow:0 4px 0 #B07A4C}
+.rk-pod.me{outline:3px solid rgba(228,71,94,.6); outline-offset:1px}
+.rk-pod .rk-pod-rank{font-family:Jua,sans-serif; font-size:12.5px; color:#7A4A00; line-height:1.15; white-space:nowrap}
+.rk-pod .rk-pod-name{max-width:100%; font-family:Jua,sans-serif; font-weight:400; font-size:14px; color:#4A2E1C; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25}
+.rk-pod .rk-pod-score{font-family:Jua,sans-serif; font-size:16.5px; color:#B4431E; font-variant-numeric:tabular-nums; line-height:1.15; white-space:nowrap}
+.rk-pod .rk-pod-tier{max-width:100%; font-size:10px; font-weight:800; color:#8A6440; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3}
+.rk-chip{flex:0 0 auto; display:inline-block; font-size:10px; font-weight:900; padding:2px 6px 1px; border-radius:999px; line-height:1.35; white-space:nowrap}
+.rk-chip.cl{background:#E6F4EC; color:#1E7A52; border:1px solid #A7DAC0}
+.rk-chip.ta{background:#FFE9D6; color:#B4431E; border:1px solid #F2B784}
+.rk-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; text-align:left}
+.rk-row{display:flex; align-items:center; gap:7px; min-height:46px; padding:5px 9px; border-radius:14px;
+  background:#FFF4E0; border:1.5px solid #ECD3AC}
+.rk-row.me{background:#FFE9F0; border-color:#E58BA0; box-shadow:0 2px 0 #E58BA0}
+.rk-row .rk-num{flex:0 0 24px; text-align:center; font-family:Jua,sans-serif; font-size:16px; color:#8A6440}
+.rk-row .rk-who{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; line-height:1.2; text-align:left}
+.rk-row .rk-name{display:block; font-family:Jua,sans-serif; font-weight:400; font-size:15px; color:#4A2E1C; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rk-row .rk-tier{display:block; font-size:10.5px; font-weight:800; color:#8A6440; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rk-row .rk-score{flex:0 0 auto; font-family:Jua,sans-serif; font-size:16.5px; color:#B4431E; font-variant-numeric:tabular-nums; white-space:nowrap}
+.rk-metag{flex:0 0 auto; font-size:10px; font-weight:900; color:#fff; background:#E4475E; border-radius:999px; padding:2px 6px 1px; line-height:1.3}
+.rk-empty{margin:16px 6px 6px; font-size:14px; font-weight:700; color:#7A5A3E; line-height:1.6; word-break:keep-all}
+.rk-empty b{font-family:Jua,sans-serif; font-weight:400; font-size:18px; color:#B4431E}
+.rk-helper{margin:10px 4px 2px; font-size:11.5px; font-weight:700; color:#8A6440; line-height:1.5; word-break:keep-all}
+.rk-total{margin:8px 4px 2px; font-size:11.5px; font-weight:800; color:#8A6440; line-height:1.45; word-break:keep-all}
+@media (max-width:350px){
+  .rk-head h2{font-size:22px}
+  .rk-tab{font-size:13px}
+  .rk-nick-lbl{display:none}
+  .rk-src{font-size:10.5px}
+  .rk-pod .rk-pod-tier{display:none}
+}
+
 @media (max-width:350px){
   .item-btn{font-size:14px; gap:3px; padding:0 4px}
   .item-btn .ib-cnt{font-size:10px; padding:2px 5px}
@@ -658,6 +849,7 @@ img{-webkit-user-drag:none}
     <div class="brand-row">
       <img class="brand-mark" src="assets/app_icon.png" alt="과일 머지" width="30" height="30" draggable="false">
       <h1 class="brand-title">과일 머지</h1>
+      <button type="button" class="rank-pill" id="rankBtn" aria-label="랭킹 순위 열기"><span class="rp-ico" aria-hidden="true">🏆</span><span>랭킹</span></button>
     </div>
     <div class="hud-top">
       <div class="score-box">
@@ -766,6 +958,7 @@ img{-webkit-user-drag:none}
     </div>
     <p class="start-best" id="startBest">첫 수박에 도전해 보세요!</p>
     <button type="button" class="start-btn" id="startBtn">시작하기</button>
+    <button type="button" class="btn-rank" id="startRankBtn">🏆 랭킹 보기 / 기록 등록</button>
     <p class="start-note">최고 기록과 열린 화보는 그대로 이어져요</p>
   </section>
 </div>
@@ -787,6 +980,7 @@ img{-webkit-user-drag:none}
     <button type="button" class="btn-primary" id="btnPlayAgain">다시 플레이</button>
     <button type="button" class="btn-ghost" id="btnOverGallery">📸 화보 0/10 보기</button>
     <button type="button" class="btn-ghost" id="btnOverDex">진화 도감 보기</button>
+    <button type="button" class="btn-rank" id="btnOverRank">🏆 랭킹 보기 / 기록 등록</button>
   </section>
 
   <section class="sheet sheet-dex" id="modalDex" hidden role="dialog" aria-modal="true" aria-labelledby="dexTitle">
@@ -846,6 +1040,39 @@ img{-webkit-user-drag:none}
   <div class="lb-title" id="lbTitle"></div>
   <div class="lb-sub" id="lbSub"></div>
   <button type="button" class="lb-close" id="lbClose">닫기</button>
+</div>
+
+<div id="rankModal" hidden role="dialog" aria-modal="true" aria-labelledby="rankTitle">
+  <section class="sheet sheet-rank">
+    <div class="rk-head">
+      <h2 id="rankTitle">🏆 랭킹</h2>
+      <span class="rk-src local" id="rankSourceBadge">내 기기 TOP 10</span>
+    </div>
+    <div class="rk-tabs" role="tablist" aria-label="랭킹 모드 선택">
+      <button type="button" class="rk-tab on" id="rankTabAll" role="tab" aria-selected="true">전체</button>
+      <button type="button" class="rk-tab" id="rankTabClassic" role="tab" aria-selected="false">클래식</button>
+      <button type="button" class="rk-tab" id="rankTabTime" role="tab" aria-selected="false">타임어택</button>
+    </div>
+    <div class="rk-nickbar">
+      <label class="rk-nick-lbl" for="rankNickInput">내 닉네임</label>
+      <input type="text" class="rk-nick-input" id="rankNickInput" maxlength="16" placeholder="플레이어" autocomplete="off" enterkeyhint="done" spellcheck="false">
+      <button type="button" class="rk-nick-save" id="rankNickSave">등록</button>
+    </div>
+    <p class="rk-nick-msg" id="rankNickMsg" hidden aria-live="polite"></p>
+    <div class="rk-scroll" id="rankScroll">
+      <div class="rk-my" id="rankMyCard">
+        <span class="rm-rank" id="rankMyRank">—</span>
+        <span class="rm-who"><b class="rm-name" id="rankMyName">플레이어</b><small class="rm-title" id="rankMyTitle">아직 기록 없음</small></span>
+        <span class="rm-scorebox"><small>최고 점수</small><b id="rankMyScore">0점</b></span>
+      </div>
+      <div class="rk-podium" id="rankPodium"></div>
+      <ol class="rk-list" id="rankList"></ol>
+      <p class="rk-empty" id="rankEmpty" hidden>아직 기록이 없어요.<br><b>첫 1등의 주인공이 되어 보세요!</b></p>
+      <p class="rk-helper" id="rankHelper" hidden>피클 앱 공유방에서는 친구들과 실시간 공동 랭킹으로 연동돼요.</p>
+      <p class="rk-total" id="rankTotal" hidden></p>
+    </div>
+    <button type="button" class="btn-primary" id="btnRankClose">닫기</button>
+  </section>
 </div>
 <script>
 /* ============================================================
@@ -1003,12 +1230,36 @@ var MILESTONES = [
   { pts: 400000, title: '🌠 코스믹 노바',       skin: null, skinCallout: '🌠 사이버 UR II 해금!', img: 'assets/c_400k.jpg', enTitle: '코스믹 네뷸라 갤럭시',   special: 'rainbow', cyber: '사이버 UR II' },
   { pts: 500000, title: '🌌 우주 정복자',   skin: null,   skinCallout: '🌌 우주 정복자 칭호 해금!', img: 'assets/e_500k.jpg', enTitle: '럭셔리 루프탑 갈라', special: 'bomb' },
   { pts: 750000, title: '🔷 생추어리 가디언',   skin: null, skinCallout: '🔷 사이버 UR III 해금!', img: 'assets/c_750k.jpg', enTitle: '홀로그램 스카이 생추어리', special: 'rainbow', cyber: '사이버 UR III' },
-  { pts: 1000000, title: '👑 아스트랄 디바',    skin: null, skinCallout: '👑 사이버 UR IV 해금!', img: 'assets/c_1m.jpg',   enTitle: '사파이어 아스트랄 네뷸라', special: 'bomb',    cyber: '사이버 UR IV' }
+  { pts: 1000000, title: '👑 아스트랄 디바',    skin: null, skinCallout: '👑 사이버 UR IV 해금!', img: 'assets/c_1m.jpg',   enTitle: '사파이어 아스트랄 네뷸라', special: 'bomb',    cyber: '사이버 UR IV' },
+  // v7.3: 🔥 MYTHIC 신화 I~IV (150만 / 200만 / 300만 / 500만) + 🌑 EX 히든 (1,000만)
+  { pts: 1500000, title: '🌿 에메랄드 템페스트', skin: null, skinCallout: '🌿 MYTHIC I 해금!',  img: 'assets/x_1500k.jpg', enTitle: 'EMERALD TEMPEST',      special: 'rainbow', mythic: 'MYTHIC I' },
+  { pts: 2000000, title: '🔥 크림슨 골드 피닉스', skin: null, skinCallout: '🔥 MYTHIC II 해금!', img: 'assets/x_2m.jpg',    enTitle: 'CRIMSON GOLD PHOENIX', special: 'bomb',    mythic: 'MYTHIC II' },
+  { pts: 3000000, title: '🔮 애미시스트 소버린', skin: null, skinCallout: '🔮 MYTHIC III 해금!', img: 'assets/x_3m.jpg',   enTitle: 'AMETHYST SOVEREIGN',   special: 'rainbow', mythic: 'MYTHIC III' },
+  { pts: 5000000, title: '🕊️ 세라픽 이클립스', skin: null, skinCallout: '🕊️ MYTHIC IV 해금!', img: 'assets/x_5m.jpg',    enTitle: 'SERAPHIC ECLIPSE',     special: 'bomb',    mythic: 'MYTHIC IV' },
+  { pts: 10000000, title: '🌑 셀레스티얼 오간자', skin: null, skinCallout: '🌑 EX 히든 해금!', img: 'assets/x_10m.jpg', enTitle: 'CELESTIAL ORGANZA',   special: 'rainbow', exhidden: 'EX 히든' }
 ];
 var ENCORE_IMGS = ['assets/e_50k.jpg', 'assets/e_100k.jpg', 'assets/e_200k.jpg', 'assets/e_500k.jpg',
-                   'assets/c_300k.jpg', 'assets/c_400k.jpg', 'assets/c_750k.jpg', 'assets/c_1m.jpg'];
+                   'assets/c_300k.jpg', 'assets/c_400k.jpg', 'assets/c_750k.jpg', 'assets/c_1m.jpg',
+                   'assets/x_1500k.jpg', 'assets/x_2m.jpg', 'assets/x_3m.jpg', 'assets/x_5m.jpg', 'assets/x_10m.jpg'];
 var CLASSIC_ENCORE_PTS = [50000, 100000, 200000, 500000];       // 갤러리 1행: 기존 스페셜 앙콜 4장
 var CYBER_UR_PTS       = [300000, 400000, 750000, 1000000];     // 갤러리 2행: 🌌 사이버 UR I~IV
+var MYTHIC_PTS         = [1500000, 2000000, 3000000, 5000000];  // v7.3 갤러리 3행: 🔥 MYTHIC 신화 I~IV
+var EX_HIDDEN_PTS      = [10000000];                            // v7.3 갤러리 EX 히든 센터피스 (1,000만)
+// ── v7.3+: 🌍 월드 에디션 (5종) · 🏖️ 썸머 리조트 (4종) — 점수 사다리와 별개인 수집 업적 컬렉션 ──
+// 기존 저장 키(fruitmerge.plays · fruitmerge.watermelons · fruitmerge.best.timeattack)만 사용 · 새 키 없음
+var WORLD_EDITION = [
+  { key: 'hanbok',   kind: 'world',  flag: '🇰🇷', name: '달빛 퓨전 한복',           img: 'assets/w_hanbok.jpg',   cond: 'plays',  need: 1, condTxt: '1판 플레이' },
+  { key: 'kimono',   kind: 'world',  flag: '🇯🇵', name: '교토 사파이어 기모노',     img: 'assets/w_kimono.jpg',   cond: 'melons', need: 1, condTxt: '수박 1개' },
+  { key: 'qipao',    kind: 'world',  flag: '🇨🇳', name: '상하이 크림슨 치파오',     img: 'assets/w_qipao.jpg',    cond: 'plays',  need: 3, condTxt: '3판 플레이' },
+  { key: 'aodai',    kind: 'world',  flag: '🇻🇳', name: '호이안 연꽃 아오자이',     img: 'assets/w_aodai.jpg',    cond: 'melons', need: 3, condTxt: '수박 3개' },
+  { key: 'chutthai', kind: 'world',  flag: '🇹🇭', name: '황금사원 에메랄드 추타이', img: 'assets/w_chutthai.jpg', cond: 'melons', need: 5, condTxt: '수박 5개' }
+];
+var SUMMER_RESORT = [
+  { key: 'stripe', kind: 'summer', flag: '🏖️', name: '네이비 스트라이프 리조트', img: 'assets/s_stripe.jpg', cond: 'bestTA', need: 1000, condTxt: '타임어택 1,000점' },
+  { key: 'surfer', kind: 'summer', flag: '🏄', name: '민트 래쉬가드 서퍼',       img: 'assets/s_surfer.jpg', cond: 'bestTA', need: 3000, condTxt: '타임어택 3,000점' },
+  { key: 'male',   kind: 'summer', flag: '☀️', name: '인피니티풀 리넨 셔츠',     img: 'assets/s_male.jpg',   cond: 'melons', need: 2,    condTxt: '수박 2개' },
+  { key: 'splash', kind: 'summer', flag: '🌊', name: '역동 썸머 스플래시',       img: 'assets/s_splash.jpg', cond: 'bestTA', need: 5000, condTxt: '타임어택 5,000점' }
+];
 var ENCORE_TIME = 2.8; // 홀로그램 앙콜 컷인 표시 시간(초)
 var MAX_SPECIAL_CHAIN = 4;
 
@@ -1050,7 +1301,9 @@ var K = {
   legends: 'fruitmerge.legends',     // v3: 누적 레전드 ★(황금 러시 돌파) 횟수
   theme:   'fruitmerge.theme',       // v4: 화보 테마 'female' | 'male' (기본 'female')
   skin:    'fruitmerge.skin',        // v7: 선택한 과일 스킨 'classic' | 'gem' | 'neon' | 'gold'
-  milestones: 'fruitmerge.milestones' // v7: 해금한 고득점 마일스톤 JSON 배열 (예: [50000,100000])
+  milestones: 'fruitmerge.milestones', // v7: 해금한 고득점 마일스톤 JSON 배열 (예: [50000,100000])
+  nick:    'fruitmerge.nick',        // v7.2: 플레이어 닉네임 (빈 문자열이면 '플레이어'로 표시)
+  history: 'fruitmerge.history'      // v7.2: 내 기기 TOP 10 기록 JSON 배열 [{score,mode,title,ts}]
 };
 function LS() {
   try { return (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { return null; }
@@ -2047,7 +2300,19 @@ var state = {
   mission: null,         // 진행 중인 돌발 미션 { def, timeLeft, progress }
   missionCooldown: MISSION_START_DELAY, lastMissionId: null,
   missionStreak: 0, missionWins: 0, missionDone: 0,
-  specialCount: 0        // 이번 판 특수 과일이 터진 횟수
+  specialCount: 0,       // 이번 판 특수 과일이 터진 횟수
+  // ── v7.2: 🏆 랭킹 순위(리더보드) ──
+  nick: '',              // 플레이어 닉네임 (영구 저장 fruitmerge.nick)
+  history: [],           // 내 기기 TOP 10 기록 [{score, mode, title, ts}] (영구 저장 fruitmerge.history)
+  rankOpen: false,       // 랭킹 모달 열림 여부
+  rankPaused: false,     // 랭킹 모달 때문에 게임을 잠시 멈췄는지
+  rankTab: 'all',        // 'all' | 'classic' | 'timeattack'
+  rankServerKnown: null, // null=미확인 | true=실시간 공동 랭킹 | false=내 기기 TOP 10
+  rankCache: {},         // 모드별 서버 응답 { rows, my_rank, my_score, my_nickname, total_players }
+  rankLoadTotal: 0,
+  rankSeq: 0,
+  pbSentScore: 0,        // 이번 판에서 이미 랭킹에 올린 최고 기록
+  pbTimer: null
 };
 
 // ── 동적 배열 ──
@@ -2127,7 +2392,7 @@ function clampAim(x, tier) {
 }
 
 function tryDrop() {
-  if (state.phase !== 'playing' || state.modal) return false;
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
   if (state.smashArmed) return false;
   if (state.cooldown > 0) return false;
   var tier = state.heldTier;
@@ -2215,9 +2480,9 @@ function milestoneDef(pts) {
   return null;
 }
 function nextEncoreAfter(pts) {
-  // v7.1: 마일스톤 표 순서(50k → 100k → 200k → 300k → 400k → 500k → 750k → 1M)를 그대로 잇는다
+  // v7.3: 마일스톤 표 순서(50k → … → 1M → 1.5M → 2M → 3M → 5M → 10M)를 그대로 잇는다
   for (var i = 0; i < MILESTONES.length; i++) if (MILESTONES[i].pts > pts) return MILESTONES[i].pts;
-  return pts + 100000; // 1,000,000 이후로는 100,000점마다 반복 앙콜
+  return pts + 1000000; // 10,000,000 이후로는 1,000,000점마다 반복 앙콜
 }
 function milestoneIndex(pts) {
   for (var i = 0; i < MILESTONES.length; i++) if (MILESTONES[i].pts === pts) return i;
@@ -2286,12 +2551,17 @@ function showNextEncore() {
   if (els.encoreName) els.encoreName.textContent = (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앵콜');
   if (els.encoreSkin) {
     var callout = def.skinCallout || '골든 앵콜 무대!';
-    if ((def.skin || def.cyber) && !ev.newly) callout = def.title + ' 앙콜 무대!';
+    if ((def.skin || def.cyber || def.mythic || def.exhidden) && !ev.newly) callout = def.title + ' 앙콜 무대!';
     els.encoreSkin.textContent = callout;
   }
   if (els.encoreVeil) els.encoreVeil.hidden = false;
   if (els.encoreCard) {
-    if (def.cyber) els.encoreCard.classList.add('cyber'); else els.encoreCard.classList.remove('cyber');
+    els.encoreCard.classList.remove('cyber');
+    els.encoreCard.classList.remove('mythic');
+    els.encoreCard.classList.remove('exhidden');
+    if (def.exhidden) els.encoreCard.classList.add('exhidden');
+    else if (def.mythic) els.encoreCard.classList.add('mythic');
+    else if (def.cyber) els.encoreCard.classList.add('cyber');
     els.encoreCard.classList.remove('pop');
     try { void els.encoreCard.offsetWidth; } catch (e) {}
   }
@@ -2779,6 +3049,7 @@ function addScore(n) {
     triggerMilestone(ep);
   }
   checkRankUp();
+  schedulePbUpload();
 }
 
 // v3: 랭크 승급 감지 → 토스트 + 차임
@@ -3049,6 +3320,10 @@ function doGameOver(timeUp) {
     if (state.score > state.bestTA) { state.bestTA = state.score; sset(K.bestTA, state.bestTA); }
   }
   if (state.score > state.best) { state.best = state.score; sset(K.best, state.best); }
+  // v7.2: 개인 TOP 10 기록 자동 저장 + (닉네임·실시간 연결 시) 실시간 랭킹에 자동 제출
+  if (state.pbTimer) { try { clearTimeout(state.pbTimer); } catch (e) {} state.pbTimer = null; }
+  recordRun(state.score, state.mode);
+  submitScoreIfPossible(state.score, state.mode);
   state.revealQueue.length = 0;   // 게임 오버 모달을 가리지 않게 (화보는 이미 해금·저장됨)
   state.fever = 0;
   state.feverGauge = 0;
@@ -3100,6 +3375,7 @@ function resetGame() {
   state.mission = null; state.missionCooldown = MISSION_START_DELAY; state.lastMissionId = null;
   state.missionStreak = 0; state.missionWins = 0; state.missionDone = 0; state.specialCount = 0;
   state.nextEncore = 50000; state.encoreQueue.length = 0; state.encorePts = 0;
+  state.pbSentScore = state.startBest; state.pbTimer = null;
   hideEncore(true);
   state.heldTier = pickTier();
   state.nextTier = pickTier();
@@ -3932,7 +4208,11 @@ function initEls() {
     'startThemeFemale', 'startThemeMale', 'galTabFemale', 'galTabMale', 'rvGrade', 'lbGrade',
     // v7: 돌발 미션 · 배수/칭호 뱃지 · 스킨/마스터 · 골든 앵콜 컷인
     'missionRow', 'msIco', 'msTxt', 'msFill', 'msTime', 'multBadge', 'multTxt', 'supernovaGlow', 'godGlow',
-    'titleBadge', 'ovTitleBadge', 'masterRow', 'skinRow', 'encoreVeil', 'encoreCard', 'encoreImg', 'encoreTitle', 'encoreName', 'encoreSkin'];
+    'titleBadge', 'ovTitleBadge', 'masterRow', 'skinRow', 'encoreVeil', 'encoreCard', 'encoreImg', 'encoreTitle', 'encoreName', 'encoreSkin',
+    // v7.2: 🏆 랭킹 순위(리더보드)
+    'rankBtn', 'startRankBtn', 'btnOverRank', 'rankModal', 'rankSourceBadge', 'rankTabAll', 'rankTabClassic', 'rankTabTime',
+    'rankNickInput', 'rankNickSave', 'rankNickMsg', 'rankScroll', 'rankMyCard', 'rankMyRank', 'rankMyName', 'rankMyTitle',
+    'rankMyScore', 'rankPodium', 'rankList', 'rankEmpty', 'rankHelper', 'rankTotal', 'btnRankClose'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -4011,6 +4291,10 @@ function loadSaved() {
   }
   var skv = sget(K.skin);
   state.skin = (skv && skinDef(skv) && skinUnlocked(skv)) ? skv : 'classic';
+  // v7.2: 닉네임 · 내 기기 TOP 10 기록 복원 (없는 키는 새로 쓰지 않는다)
+  var nv = sget(K.nick);
+  state.nick = nv ? sanitizeNick(String(nv)) : '';
+  state.history = normalizeHistory(sget(K.history));
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -4497,14 +4781,95 @@ function masterCardHtml(pts) {
   if (idx < 0) return '';
   var mc = MILESTONES[idx];
   var mcu = isMilestoneUnlocked(mc.pts) || state.score >= mc.pts;
-  var urTag = mc.cyber ? '<span class="mc-ur">' + mc.cyber.replace('사이버 ', '') + '</span>' : '';
-  var aria = (mc.cyber ? mc.cyber + ' ' : '') + mc.title + ' ' + mc.enTitle + (mcu ? ' 앙콜 카드 크게 보기' : ' ' + fmt(mc.pts) + '점 해금');
-  return '<button type="button" class="mc' + (mc.cyber ? ' cyber' : '') + (mcu ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
+  var variant = mc.exhidden ? 'exhidden' : (mc.mythic ? 'mythic' : (mc.cyber ? 'cyber' : ''));
+  var kindLabel = mc.cyber || mc.mythic || mc.exhidden || '';
+  var tagTxt = mc.cyber ? mc.cyber.replace('사이버 ', '') : (mc.mythic || (mc.exhidden ? 'EX' : ''));
+  var tagCls = tagTxt ? (' class="mc-ur' + (variant && variant !== 'cyber' ? ' mc-' + variant : '') + '"') : '';
+  var urTag = tagTxt ? '<span' + tagCls + '>' + tagTxt + '</span>' : '';
+  var aria = (kindLabel ? kindLabel + ' ' : '') + mc.title + ' ' + mc.enTitle + (mcu ? ' 앙콜 카드 크게 보기' : ' ' + fmt(mc.pts) + '점 해금');
+  return '<button type="button" class="mc' + (variant ? ' ' + variant : '') + (mcu ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
     '<img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
     urTag +
     '<span class="mc-lock" aria-hidden="true">🔒</span>' +
     '<span class="mc-pts">' + (mcu ? fmt(mc.pts) + ' ✓' : fmt(mc.pts) + '점') + '</span></button>';
 }
+// v7.3: 🌑 EX 히든 전폭 센터피스 배너 카드 (1,000만)
+function exBannerHtml() {
+  var idx = milestoneIndex(10000000);
+  if (idx < 0) return '';
+  var mc = MILESTONES[idx];
+  var un = isMilestoneUnlocked(mc.pts) || state.score >= mc.pts;
+  var aria = un ? ('🌑 EX 히든 ' + mc.title + ' 크게 보기') : ('🌑 EX 히든 ' + fmt(mc.pts) + '점 해금');
+  return '<button type="button" class="ex-banner' + (un ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
+    '<span class="ex-photo"><img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
+    '<span class="ex-veil" aria-hidden="true"></span>' +
+    '<span class="ex-lock" aria-hidden="true">🔒</span></span>' +
+    '<span class="ex-meta">' +
+      '<span class="ex-tag">🌑 EX 히든 · ' + fmt(mc.pts) + '점</span>' +
+      '<span class="ex-name">' + mc.title + '</span>' +
+      '<span class="ex-sub">' + mc.enTitle + '</span>' +
+      '<span class="ex-pts">' + (un ? fmt(mc.pts) + '점 달성 ✓ · 크게 보기' : fmt(mc.pts) + '점 달성 시 해금') + '</span>' +
+    '</span></button>';
+}
+// ── v7.3+: 🌍 월드 에디션 · 🏖️ 썸머 리조트 (기존 저장 키만으로 해금 판정) ──
+function worldUnlocked(w) {
+  if (!w) return false;
+  if (w.cond === 'plays') return state.totalPlays >= w.need;
+  if (w.cond === 'melons') return state.totalMelons >= w.need;
+  if (w.cond === 'bestTA') return state.bestTA >= w.need;
+  return false;
+}
+function worldCardHtml(w, idx) {
+  var un = worldUnlocked(w);
+  var full = w.flag + ' ' + w.name;
+  var summer = (w.kind === 'summer');
+  var badge = summer ? '🏖️ SUMMER SSR' : '🌍 WORLD UR';
+  var keyAttr = String(w.kind) + ':' + idx;
+  if (un) {
+    return '<button type="button" class="world-card ' + w.kind + ' on" data-world="' + keyAttr + '" aria-label="' + full + ' ' + badge + ' 크게 보기">' +
+      '<span class="world-badge">' + badge + '</span>' +
+      '<img class="world-img" src="' + w.img + '" alt="' + full + '" draggable="false">' +
+      '<span class="world-view">크게 보기</span>' +
+      '<span class="world-meta"><span class="world-name">' + escHtml(full) + '</span>' +
+      '<span class="world-cond ok">✓ ' + w.condTxt + ' 달성</span></span></button>';
+  }
+  return '<div class="world-card ' + w.kind + ' locked" data-world-locked="' + keyAttr + '" role="img" aria-label="' + full + ' 잠금 · ' + w.condTxt + ' 달성 시 해금">' +
+    '<span class="world-badge">' + badge + '</span>' +
+    '<img class="world-img" src="' + w.img + '" alt="" aria-hidden="true" draggable="false">' +
+    '<span class="world-lock" aria-hidden="true">🔒</span>' +
+    '<span class="world-meta"><span class="world-name">' + escHtml(full) + '</span>' +
+    '<span class="world-cond">🔒 ' + w.condTxt + '</span></span></div>';
+}
+function worldSectionHtml() {
+  var h = '';
+  h += '<div class="world-block">';
+  h += '<div class="master-sub world"><span>🌍 월드 에디션 (5종)</span><small>플레이 · 수박 완성 업적</small></div>';
+  h += '<div class="world-grid" role="group" aria-label="월드 에디션 5종">';
+  for (var i = 0; i < WORLD_EDITION.length; i++) h += worldCardHtml(WORLD_EDITION[i], i);
+  h += '</div></div>';
+  h += '<div class="world-block summer">';
+  h += '<div class="master-sub summer"><span>🏖️ 썸머 리조트 (4종)</span><small>타임어택 · 수박 완성 업적</small></div>';
+  h += '<div class="world-grid summer" role="group" aria-label="썸머 리조트 4종">';
+  for (var j = 0; j < SUMMER_RESORT.length; j++) h += worldCardHtml(SUMMER_RESORT[j], j);
+  h += '</div></div>';
+  return h;
+}
+function openWorldPreview(w) {
+  if (!w || !worldUnlocked(w)) return false;
+  var summer = (w.kind === 'summer');
+  var badgeTxt = summer ? '🏖️ SUMMER SSR' : '🌍 WORLD UR';
+  var grd = summer ? 'SUMMER' : 'WORLD';
+  var cls = summer ? ' summer' : ' world';
+  if (els.lbImg) { els.lbImg.src = w.img; els.lbImg.alt = w.flag + ' ' + w.name; els.lbImg.className = 'lb-img gr-' + grd + cls; }
+  if (els.lbGrade) { els.lbGrade.textContent = badgeTxt; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade' + cls; }
+  if (els.lbTitle) els.lbTitle.textContent = w.flag + ' ' + w.name;
+  if (els.lbSub) els.lbSub.textContent = (summer ? '🏖️ 썸머 리조트' : '🌍 월드 에디션') + ' · ' + w.condTxt + ' 달성! · ' + (summer ? 'SUMMER SSR' : 'WORLD UR');
+  state.lightbox = true; state.lightboxIdx = -1;
+  if (els.lightbox) els.lightbox.hidden = false;
+  sndUi();
+  return true;
+}
+
 function renderMasterRow() {
   if (!els.masterRow) return;
   var h = '';
@@ -4527,6 +4892,15 @@ function renderMasterRow() {
   h += '<div class="master-cards master-cards-cyber">';
   for (var u = 0; u < CYBER_UR_PTS.length; u++) h += masterCardHtml(CYBER_UR_PTS[u]);
   h += '</div>';
+  // v7.3 3행: 🔥 MYTHIC 신화 I~IV (150만 / 200만 / 300만 / 500만 · x_1500k ~ x_5m)
+  h += '<div class="master-sub mythic"><span>🔥 MYTHIC 신화</span><small>150만 · 200만 · 300만 · 500만</small></div>';
+  h += '<div class="master-cards master-cards-mythic">';
+  for (var y = 0; y < MYTHIC_PTS.length; y++) h += masterCardHtml(MYTHIC_PTS[y]);
+  h += '</div>';
+  // v7.3 전폭 센터피스: 🌑 EX 히든 · 10,000,000점 (x_10m)
+  h += exBannerHtml();
+  // v7.3+: 🌍 월드 에디션 (5종) → 🏖️ 썸머 리조트 (4종) 수집 업적 컬렉션
+  h += worldSectionHtml();
   h += '<div class="skin-row skin-row-gal" role="group" aria-label="과일 스킨 선택">';
   for (var s = 0; s < SKINS.length; s++) h += skinBtnHtml(SKINS[s]);
   h += '</div>';
@@ -4556,9 +4930,10 @@ function onSkinRowClick(e) {
 }
 function openEncorePreview(def) {
   if (!def) return false;
-  var grd = def.cyber ? 'UR' : 'SSR';
-  if (els.lbImg) { els.lbImg.src = def.img; els.lbImg.alt = def.enTitle || '골든 앵콜'; els.lbImg.className = 'lb-img' + (def.cyber ? ' gr-UR cyber' : ''); }
-  if (els.lbGrade) { els.lbGrade.textContent = grd; els.lbGrade.className = 'grade-badge gr-UR lb-grade' + (def.cyber ? ' cyber' : ''); }
+  var grd = def.exhidden ? 'EX' : (def.mythic ? 'MYTHIC' : (def.cyber ? 'UR' : 'SSR'));
+  var variantCls = def.exhidden ? ' ex' : (def.mythic ? ' mythic' : (def.cyber ? ' cyber' : ''));
+  if (els.lbImg) { els.lbImg.src = def.img; els.lbImg.alt = def.enTitle || '골든 앵콜'; els.lbImg.className = 'lb-img gr-' + grd + variantCls; }
+  if (els.lbGrade) { els.lbGrade.textContent = grd; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade' + variantCls; }
   if (els.lbTitle) els.lbTitle.textContent = (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앵콜');
   if (els.lbSub) els.lbSub.textContent = '★ ENCORE · ' + fmt(def.pts) + '점 달성 · ' + (def.skinCallout || '골든 앵콜 무대!');
   state.lightbox = true; state.lightboxIdx = -1;
@@ -4577,6 +4952,16 @@ function onMasterRowClick(e) {
       else sndUi();
       return;
     }
+    // v7.3+: 🌍 월드 에디션 · 🏖️ 썸머 리조트 카드 탭
+    if (t.dataset && t.dataset.world !== undefined) {
+      var wparts = String(t.dataset.world).split(':');
+      var wlist = (wparts[0] === 'summer') ? SUMMER_RESORT : WORLD_EDITION;
+      var w = wlist[parseInt(wparts[1], 10)];
+      if (w && worldUnlocked(w)) openWorldPreview(w);
+      else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.worldLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -4699,6 +5084,518 @@ function requestMode(mode) {
     return false;
   }
   return applyMode(mode);
+}
+
+// ────────────────────────── v7.2: 🏆 랭킹 순위(리더보드) ──────────────────────────
+var RANK_TABS = ['all', 'classic', 'timeattack'];
+var NICK_PLACEHOLDER = '플레이어';
+
+function escHtml(v) {
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// 닉네임 정리: 제어·방향·제로폭 문자 제거, 공백 정리, 1~16자 (빈 값은 '')
+function sanitizeNick(v) {
+  if (v === null || v === undefined) return '';
+  var s = String(v).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '');
+  s = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (s.length > 16) s = s.slice(0, 16).replace(/^\s+|\s+$/g, '');
+  return s;
+}
+
+// fruitmerge.history 정리: 최고 점수 순 · 최대 10개 · 점수는 0~100,000,000 만 인정
+function normalizeHistory(raw) {
+  var arr = raw;
+  if (typeof raw === 'string') { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+  var out = [];
+  if (arr && typeof arr.length === 'number') {
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      if (!r || typeof r !== 'object') continue;
+      var sc = parseInt(r.score, 10);
+      if (!isFinite(sc) || sc < 0 || sc > 100000000) continue;
+      var md = (r.mode === MODE_TIME) ? MODE_TIME : MODE_CLASSIC;
+      var ts = parseInt(r.ts, 10); if (!isFinite(ts) || ts < 0) ts = 0;
+      var ttl = (typeof r.title === 'string') ? r.title.slice(0, 40) : '';
+      out.push({ score: sc, mode: md, title: ttl, ts: ts });
+    }
+  }
+  out.sort(function (a, b) { return b.score - a.score || b.ts - a.ts; });
+  if (out.length > 10) out.length = 10;
+  return out;
+}
+
+function saveHistory() { sset(K.history, JSON.stringify(state.history)); }
+
+function localTitleFor(score) {
+  var m = titleForScore(score);
+  return (m && m.title) ? m.title : '';
+}
+function tierLabelFor(title, score) {
+  if (title) return String(title);
+  var R = RANKS[Math.max(0, Math.min(RANK_N - 1, rankFor(score)))];
+  return R.icon + ' ' + R.name;
+}
+function modeLabel(mode) { return mode === MODE_TIME ? '타임어택' : '클래식'; }
+
+// 한 판 기록을 내 기기 TOP 10 에 남긴다 (0점 판은 남기지 않는다)
+function recordRun(score, mode) {
+  score = Math.floor(Number(score));
+  if (!isFinite(score) || score <= 0) return false;
+  var now = 0;
+  try { now = Date.now ? Date.now() : 0; } catch (e) { now = 0; }
+  state.history.push({ score: score, mode: (mode === MODE_TIME) ? MODE_TIME : MODE_CLASSIC, title: localTitleFor(score), ts: now });
+  state.history.sort(function (a, b) { return b.score - a.score || b.ts - a.ts; });
+  if (state.history.length > 10) state.history.length = 10;
+  saveHistory();
+  if (state.rankOpen) renderRank();
+  return true;
+}
+
+// 기존 최고 기록(fruitmerge.best / fruitmerge.best.timeattack)이 있는데 기록 배열이 비어 있을 때만
+// 그 점수 그대로 씨앗을 심는다 — 점수를 지어내지 않는다.
+function seedHistoryFromBest() {
+  if (state.history.length) return false;
+  var seed = [];
+  var cb = (state.best > state.bestTA || state.bestTA === 0) ? state.best : 0;
+  if (cb > 0) seed.push({ score: cb, mode: MODE_CLASSIC, title: localTitleFor(cb), ts: 0 });
+  if (state.bestTA > 0) seed.push({ score: state.bestTA, mode: MODE_TIME, title: localTitleFor(state.bestTA), ts: 0 });
+  if (!seed.length) return false;
+  seed.sort(function (a, b) { return b.score - a.score; });
+  state.history = seed;
+  saveHistory();
+  return true;
+}
+
+function bestForMode(mode) {
+  var best = 0;
+  for (var i = 0; i < state.history.length; i++) {
+    var h = state.history[i];
+    if (h.mode === mode && h.score > best) best = h.score;
+  }
+  if (mode === MODE_TIME) {
+    if (state.bestTA > best) best = state.bestTA;
+  } else {
+    var cb = (state.best > state.bestTA || state.bestTA === 0) ? state.best : 0;
+    if (cb > best) best = cb;
+  }
+  return best;
+}
+
+function hasFetch() {
+  try { return (typeof fetch === 'function'); } catch (e) { return false; }
+}
+
+// 자기 백엔드의 상대경로 api/... 만 부른다. 실패·타임아웃(8초)이면 조용히 null/거절로 끝난다.
+function apiJSON(path, opts) {
+  if (!hasFetch()) return null;
+  if (typeof Promise === 'undefined') return null;
+  var req = null;
+  try { req = fetch(path, opts); } catch (e) { return null; }
+  if (!req || typeof req.then !== 'function') return null;
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = null;
+    try { timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 8000); } catch (e) {}
+    req.then(function (res) {
+      if (res && typeof res.ok === 'boolean' && !res.ok) throw new Error('http ' + res.status);
+      if (res && typeof res.json === 'function') return res.json();
+      return res;
+    }).then(function (data) {
+      if (done) return;
+      done = true;
+      try { clearTimeout(timer); } catch (e) {}
+      resolve(data);
+    })['catch'](function () {
+      if (done) return;
+      done = true;
+      try { clearTimeout(timer); } catch (e) {}
+      reject(new Error('api_unreachable'));
+    });
+  });
+}
+
+function initialLeaderboardData() {
+  try {
+    if (typeof window !== 'undefined' && window.initialData && window.initialData.leaderboard) return window.initialData;
+  } catch (e) {}
+  return null;
+}
+
+function normalizeServerRows(data) {
+  var rows = [];
+  var src = (data && data.rows && typeof data.rows.length === 'number') ? data.rows : [];
+  for (var i = 0; i < src.length; i++) {
+    var r = src[i] || {};
+    rows.push({
+      rank: toInt(r.rank, i + 1),
+      nickname: sanitizeNick(r.nickname) || NICK_PLACEHOLDER,
+      score: Math.min(100000000, toInt(r.score, 0)),
+      mode: (r.mode === MODE_TIME) ? MODE_TIME : MODE_CLASSIC,
+      title: (typeof r.title === 'string') ? r.title.slice(0, 40) : '',
+      is_me: !!r.is_me
+    });
+  }
+  return {
+    rows: rows,
+    my_rank: (data && typeof data.my_rank === 'number') ? data.my_rank : null,
+    my_score: (data && typeof data.my_score === 'number') ? data.my_score : null,
+    my_nickname: (data && typeof data.my_nickname === 'string' && data.my_nickname) ? data.my_nickname : null,
+    total_players: toInt(data && data.total_players, 0)
+  };
+}
+
+// GET /api/load 응답(모두에게 같은 top 20 × 3)을 모든 탭의 초기 값으로 깔아 둔다
+function applyLoadData(init) {
+  if (!init || !init.leaderboard) return false;
+  var lb = init.leaderboard;
+  for (var t = 0; t < RANK_TABS.length; t++) {
+    var mode = RANK_TABS[t];
+    var arr = (lb[mode] && typeof lb[mode].length === 'number') ? lb[mode] : [];
+    var rows = [];
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i] || {};
+      rows.push({
+        rank: toInt(r.rank, i + 1),
+        nickname: sanitizeNick(r.nickname) || NICK_PLACEHOLDER,
+        score: Math.min(100000000, toInt(r.score, 0)),
+        mode: (r.mode === MODE_TIME) ? MODE_TIME : MODE_CLASSIC,
+        title: (typeof r.title === 'string') ? r.title.slice(0, 40) : '',
+        is_me: false
+      });
+    }
+    state.rankCache[mode] = {
+      rows: rows, my_rank: null, my_score: null, my_nickname: null,
+      total_players: toInt(init.total_players, 0), from_load: true
+    };
+  }
+  state.rankLoadTotal = toInt(init.total_players, 0);
+  return true;
+}
+
+function initRankFromLoad() {
+  var init = initialLeaderboardData();
+  if (init) {
+    state.rankServerKnown = true;
+    applyLoadData(init);
+  }
+}
+
+// 실시간 랭킹 새로고침 — 조용히(오류 배너 없이) 실패하면 '내 기기 TOP 10'으로 넘어간다
+function refreshRank(silent) {
+  var mode = state.rankTab;
+  if (!hasFetch()) {
+    // fetch 자체가 없는 환경: initialData(실시간)가 이미 있으면 그대로 두고, 아니면 내 기기 TOP 10
+    if (state.rankServerKnown === null) state.rankServerKnown = false;
+    if (state.rankOpen) renderRank();
+    return null;
+  }
+  var req = apiJSON('api/leaderboard?mode=' + encodeURIComponent(mode), { method: 'GET', cache: 'no-store' });
+  if (!req) {
+    state.rankServerKnown = false;
+    if (state.rankOpen) renderRank();
+    return null;
+  }
+  var seq = ++state.rankSeq;
+  return req.then(function (data) {
+    if (seq !== state.rankSeq) return null;
+    if (!data || !data.ok) throw new Error('bad_payload');
+    state.rankServerKnown = true;
+    state.rankCache[mode] = normalizeServerRows(data);
+    state.rankLoadTotal = state.rankCache[mode].total_players;
+    if (state.rankOpen) renderRank();
+    return state.rankCache[mode];
+  })['catch'](function () {
+    if (seq !== state.rankSeq) return null;
+    state.rankServerKnown = false;
+    if (state.rankOpen) renderRank();
+    return null;
+  });
+}
+
+function syncRankTabs() {
+  var t = state.rankTab;
+  if (els.rankTabAll) {
+    if (t === 'all') { els.rankTabAll.classList.add('on'); els.rankTabAll.setAttribute('aria-selected', 'true'); }
+    else { els.rankTabAll.classList.remove('on'); els.rankTabAll.setAttribute('aria-selected', 'false'); }
+  }
+  if (els.rankTabClassic) {
+    if (t === MODE_CLASSIC) { els.rankTabClassic.classList.add('on'); els.rankTabClassic.setAttribute('aria-selected', 'true'); }
+    else { els.rankTabClassic.classList.remove('on'); els.rankTabClassic.setAttribute('aria-selected', 'false'); }
+  }
+  if (els.rankTabTime) {
+    if (t === MODE_TIME) { els.rankTabTime.classList.add('on'); els.rankTabTime.setAttribute('aria-selected', 'true'); }
+    else { els.rankTabTime.classList.remove('on'); els.rankTabTime.setAttribute('aria-selected', 'false'); }
+  }
+}
+
+function setRankTab(mode) {
+  if (RANK_TABS.indexOf(mode) < 0) return false;
+  if (state.rankTab === mode) return false;
+  state.rankTab = mode;
+  syncRankTabs();
+  renderRank();
+  if (state.rankServerKnown !== false) refreshRank(true);
+  sndUi();
+  return true;
+}
+
+function localHistoryFor(mode) {
+  var out = [];
+  for (var i = 0; i < state.history.length; i++) {
+    var h = state.history[i];
+    if (mode === 'all' || h.mode === mode) out.push(h);
+  }
+  return out;
+}
+
+function buildRankView() {
+  var mode = state.rankTab;
+  var server = (state.rankServerKnown === true);
+  var view = {
+    source: server ? 'server' : 'local', rows: [], myRank: null, myScore: 0,
+    myNick: state.nick || NICK_PLACEHOLDER, total: state.rankLoadTotal || 0
+  };
+  if (server) {
+    var c = state.rankCache[mode];
+    if (c) {
+      view.rows = c.rows;
+      view.myRank = (typeof c.my_rank === 'number') ? c.my_rank : null;
+      view.myScore = (typeof c.my_score === 'number') ? c.my_score : 0;
+      view.myNick = state.nick || c.my_nickname || NICK_PLACEHOLDER;
+      view.total = toInt(c.total_players, view.total);
+    }
+    if (!view.myScore) view.myScore = bestForMode(mode);
+  } else {
+    var hs = localHistoryFor(mode);
+    for (var i = 0; i < hs.length; i++) {
+      view.rows.push({
+        rank: i + 1, nickname: view.myNick, score: hs[i].score,
+        mode: hs[i].mode, title: hs[i].title, is_me: false, mine: true
+      });
+    }
+    view.myRank = hs.length ? 1 : null;
+    view.myScore = hs.length ? hs[0].score : 0;
+  }
+  return view;
+}
+
+function podiumHtml(r) {
+  var pos = r.rank;
+  var cls = pos === 1 ? 'p1' : (pos === 2 ? 'p2' : 'p3');
+  var medal = pos === 1 ? '🥇' : (pos === 2 ? '🥈' : '🥉');
+  return '<div class="rk-pod ' + cls + (r.is_me ? ' me' : '') + '">' +
+    '<span class="rk-pod-rank">' + medal + ' ' + pos + '위</span>' +
+    '<b class="rk-pod-name">' + escHtml(r.nickname) + '</b>' +
+    '<span class="rk-pod-score">' + fmt(r.score) + '</span>' +
+    '<span class="rk-pod-tier">' + escHtml(tierLabelFor(r.title, r.score)) + '</span>' +
+    '<span class="rk-chip ' + (r.mode === MODE_TIME ? 'ta' : 'cl') + '">' + modeLabel(r.mode) + '</span>' +
+    '</div>';
+}
+
+function rankRowHtml(r) {
+  return '<li class="rk-row' + (r.is_me ? ' me' : '') + '">' +
+    '<span class="rk-num">' + r.rank + '</span>' +
+    '<span class="rk-who"><b class="rk-name">' + escHtml(r.nickname) + '</b>' +
+    '<span class="rk-tier">' + escHtml(tierLabelFor(r.title, r.score)) + '</span></span>' +
+    '<span class="rk-chip ' + (r.mode === MODE_TIME ? 'ta' : 'cl') + '">' + modeLabel(r.mode) + '</span>' +
+    '<span class="rk-score">' + fmt(r.score) + '</span>' +
+    (r.is_me ? '<span class="rk-metag">나</span>' : '') +
+    '</li>';
+}
+
+function renderRank() {
+  if (!els.rankModal) return;
+  var view = buildRankView();
+  var server = view.source === 'server';
+  if (els.rankSourceBadge) {
+    els.rankSourceBadge.textContent = server ? '실시간 공동 랭킹' : '내 기기 TOP 10';
+    els.rankSourceBadge.className = 'rk-src ' + (server ? 'live' : 'local');
+  }
+  if (els.rankHelper) els.rankHelper.hidden = server;
+  if (els.rankMyRank) els.rankMyRank.textContent = (view.myRank !== null) ? (server ? ('#' + view.myRank) : ('로컬 ' + view.myRank + '위')) : '—';
+  if (els.rankMyName) els.rankMyName.textContent = view.myNick;
+  if (els.rankMyScore) els.rankMyScore.textContent = fmt(view.myScore) + '점';
+  if (els.rankMyTitle) els.rankMyTitle.textContent = view.myScore > 0 ? tierLabelFor(localTitleFor(view.myScore), view.myScore) : '아직 기록 없음';
+  var podium = view.rows.slice(0, 3);
+  var list = view.rows.slice(3);
+  if (els.rankPodium) {
+    var ph = '';
+    var order = podium.length >= 3 ? [1, 0, 2] : (podium.length === 2 ? [1, 0] : [0]);
+    for (var o = 0; o < order.length; o++) { var r = podium[order[o]]; if (r) ph += podiumHtml(r); }
+    els.rankPodium.innerHTML = ph;
+    els.rankPodium.hidden = podium.length === 0;
+  }
+  if (els.rankList) {
+    var lh = '';
+    for (var i = 0; i < list.length; i++) lh += rankRowHtml(list[i]);
+    els.rankList.innerHTML = lh;
+    els.rankList.hidden = list.length === 0;
+  }
+  if (els.rankEmpty) els.rankEmpty.hidden = view.rows.length > 0;
+  if (els.rankTotal) {
+    if (server && view.total > 0) {
+      els.rankTotal.hidden = false;
+      els.rankTotal.textContent = '총 ' + fmt(view.total) + '명 참여 중' + (state.nick ? '' : ' · 닉네임을 등록하면 내 순위가 표시돼요');
+    } else els.rankTotal.hidden = true;
+  }
+}
+
+function openRank() {
+  if (state.rankOpen) return false;
+  state.rankOpen = true;
+  state.rankPaused = (state.phase === 'playing' && !state.modal);
+  if (state.rankPaused) state.paused = true;
+  if (!state.nick) { var nv = sget(K.nick); if (nv) state.nick = sanitizeNick(String(nv)); }
+  seedHistoryFromBest();
+  if (els.rankModal) els.rankModal.hidden = false;
+  if (els.rankNickInput) els.rankNickInput.value = state.nick;
+  setRankNickMsg('', false);
+  if (!state.rankCache[state.rankTab] && state.rankServerKnown === null) {
+    var init = initialLeaderboardData();
+    if (init) { state.rankServerKnown = true; applyLoadData(init); }
+  }
+  syncRankTabs();
+  renderRank();
+  refreshRank(true);
+  sndUi();
+  return true;
+}
+
+function closeRank() {
+  if (!state.rankOpen) return;
+  state.rankOpen = false;
+  if (els.rankModal) els.rankModal.hidden = true;
+  if (state.rankPaused) {
+    state.rankPaused = false;
+    if (state.phase === 'playing' && !state.modal) state.paused = false;
+  }
+  sndUi();
+}
+
+function setRankNickMsg(text, isErr) {
+  if (!els.rankNickMsg) return;
+  if (!text) { els.rankNickMsg.hidden = true; els.rankNickMsg.textContent = ''; return; }
+  els.rankNickMsg.hidden = false;
+  els.rankNickMsg.textContent = text;
+  els.rankNickMsg.className = 'rk-nick-msg' + (isErr ? ' err' : '');
+}
+
+function submitBestScores() {
+  var jobs = [];
+  var bc = bestForMode(MODE_CLASSIC), bt = bestForMode(MODE_TIME);
+  if (bc > 0) jobs.push({ score: bc, mode: MODE_CLASSIC, title: localTitleFor(bc) });
+  if (bt > 0) jobs.push({ score: bt, mode: MODE_TIME, title: localTitleFor(bt) });
+  if (!jobs.length || typeof Promise === 'undefined') return null;
+  var ps = [];
+  for (var i = 0; i < jobs.length; i++) {
+    var j = jobs[i];
+    var p = apiJSON('api/score', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ score: j.score, mode: j.mode, nickname: state.nick, title: j.title })
+    });
+    if (p) ps.push(p);
+  }
+  if (!ps.length) return null;
+  return Promise.all(ps);
+}
+
+function submitNickAndBest(v) {
+  var localMsg = '닉네임 저장 완료! 내 기기 TOP 10에 반영돼요.';
+  if (!hasFetch() || state.rankServerKnown === false) {
+    setRankNickMsg(localMsg, false);
+    return null;
+  }
+  var p = apiJSON('api/nickname', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nickname: v })
+  });
+  if (!p) {
+    state.rankServerKnown = false;
+    setRankNickMsg(localMsg, false);
+    renderRank();
+    return null;
+  }
+  setRankNickMsg('닉네임을 실시간 랭킹에 등록하는 중…', false);
+  return p.then(function (data) {
+    if (!data || !data.ok) throw new Error('bad_nick');
+    state.rankServerKnown = true;
+    setRankNickMsg('닉네임 등록 완료! 최고 기록을 올리는 중…', false);
+    return submitBestScores();
+  }).then(function () {
+    setRankNickMsg('실시간 랭킹에 등록 완료!', false);
+    refreshRank(true);
+  })['catch'](function () {
+    state.rankServerKnown = false;
+    setRankNickMsg(localMsg, false);
+    renderRank();
+  });
+}
+
+function onRankNickSave() {
+  var raw = els.rankNickInput ? els.rankNickInput.value : '';
+  var v = sanitizeNick(raw);
+  if (!v) { setRankNickMsg('닉네임을 1~16자로 입력해 주세요', true); return false; }
+  state.nick = v;
+  sset(K.nick, v);
+  if (els.rankNickInput) els.rankNickInput.value = v;
+  sndUi();
+  renderRank();
+  submitNickAndBest(v);
+  return true;
+}
+
+// 게임 오버 · 신기록 돌파 시 실시간 랭킹으로 점수 올리기 (닉네임이 있어야 함)
+function submitScoreIfPossible(score, mode) {
+  score = Math.floor(Number(score));
+  if (!isFinite(score) || score <= 0) return null;
+  if (!state.nick) return null;
+  if (state.rankServerKnown === false) return null;
+  var payload = {
+    score: score, mode: (mode === MODE_TIME) ? MODE_TIME : MODE_CLASSIC,
+    nickname: state.nick, title: localTitleFor(score)
+  };
+  var p = apiJSON('api/score', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  if (!p) return null;
+  return p.then(function (data) {
+    if (!data || !data.ok) throw new Error('bad_score');
+    state.rankServerKnown = true;
+    if (data.rows && typeof data.rows.length === 'number') {
+      var prev = state.rankCache[payload.mode];
+      var bestMy = (prev && typeof prev.my_score === 'number') ? Math.max(prev.my_score, score) : score;
+      state.rankCache[payload.mode] = normalizeServerRows({
+        rows: data.rows, my_rank: data.my_rank, my_score: bestMy,
+        my_nickname: state.nick, total_players: data.total_players
+      });
+      state.rankLoadTotal = toInt(data.total_players, state.rankLoadTotal);
+    }
+    if (state.rankOpen) renderRank();
+    return data;
+  })['catch'](function () {
+    state.rankServerKnown = false;
+    return null;
+  });
+}
+
+// 신기록(personal best)을 처음 넘어섰을 때만, 1.8초 디바운스로 한 번 올린다
+function schedulePbUpload() {
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return;
+  if (!state.nick) return;
+  if (state.rankServerKnown === false) return;
+  if (state.score <= state.startBest) return;
+  if (state.score <= state.pbSentScore) return;
+  if (state.pbTimer) { try { clearTimeout(state.pbTimer); } catch (e) {} }
+  state.pbTimer = setTimeout(function () {
+    state.pbTimer = null;
+    if (state.phase === 'playing' && state.score > state.startBest && state.score > state.pbSentScore) {
+      state.pbSentScore = state.score;
+      submitScoreIfPossible(state.score, state.mode);
+    }
+  }, 1800);
 }
 
 // ────────────────────────── 시작 화면 ──────────────────────────
@@ -4910,6 +5807,10 @@ function onPointerCancel(e) {
 }
 function onKeyDown(e) {
   if (!e) return;
+  if (state.rankOpen) {
+    if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); closeRank(); }
+    return;
+  }
   if (els.startVeil && !els.startVeil.hidden) {
     if (e.target && e.target.tagName === 'BUTTON') return;
     if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
@@ -4987,6 +5888,26 @@ function bindEvents() {
   if (els.masterRow && els.masterRow.addEventListener) els.masterRow.addEventListener('click', onMasterRowClick);
   onClick(els.encoreCard, function () { hideEncore(false); if (state.encoreQueue.length) showNextEncore(); });
   if (els.galGrid && els.galGrid.addEventListener) els.galGrid.addEventListener('click', onGalGridClick);
+  // v7.2: 🏆 랭킹 모달 열고 닫기 · 탭 · 닉네임 등록
+  onClick(els.rankBtn, function () { openRank(); });
+  onClick(els.startRankBtn, function () { openRank(); });
+  onClick(els.btnOverRank, function () { openRank(); });
+  onClick(els.btnRankClose, function () { closeRank(); });
+  onClick(els.rankTabAll, function () { setRankTab('all'); });
+  onClick(els.rankTabClassic, function () { setRankTab(MODE_CLASSIC); });
+  onClick(els.rankTabTime, function () { setRankTab(MODE_TIME); });
+  onClick(els.rankNickSave, function () { onRankNickSave(); });
+  if (els.rankNickInput && els.rankNickInput.addEventListener) {
+    els.rankNickInput.addEventListener('keydown', function (e) {
+      if (e && (e.key === 'Enter' || e.keyCode === 13)) {
+        if (e.preventDefault) e.preventDefault();
+        onRankNickSave();
+      }
+    });
+  }
+  if (els.rankModal && els.rankModal.addEventListener) {
+    els.rankModal.addEventListener('click', function (e) { if (e && e.target === els.rankModal) closeRank(); });
+  }
   if (els.lightbox && els.lightbox.addEventListener) {
     els.lightbox.addEventListener('click', function (e) { if (e && e.target === els.lightbox) closeLightbox(); });
   }
@@ -5004,7 +5925,9 @@ function bindEvents() {
     window.addEventListener('keydown', onKeyDown);
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) lastTs = 0; });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { lastTs = 0; if (state.rankOpen) refreshRank(true); }
+    });
   }
   if (typeof ResizeObserver !== 'undefined' && els.stage) {
     try { new ResizeObserver(function () { resize(); }).observe(els.stage); } catch (e) {}
@@ -5027,6 +5950,7 @@ function frame(ts) {
 function init() {
   initEls();
   loadSaved();
+  initRankFromLoad();
   buildSprites();
   ensureSkin(state.skin);
   renderSkinUI();
@@ -5065,7 +5989,8 @@ if (typeof window !== 'undefined') {
       MISSION_START_DELAY: MISSION_START_DELAY, MISSION_COOLDOWN: MISSION_COOLDOWN,
       MISSION_TIME_BONUS: MISSION_TIME_BONUS, MISSION_BONUS_BASE: MISSION_BONUS_BASE,
       MISSIONS: MISSIONS, SKINS: SKINS, MILESTONES: MILESTONES, ENCORE_IMGS: ENCORE_IMGS, ENCORE_TIME: ENCORE_TIME,
-      CLASSIC_ENCORE_PTS: CLASSIC_ENCORE_PTS, CYBER_UR_PTS: CYBER_UR_PTS
+      CLASSIC_ENCORE_PTS: CLASSIC_ENCORE_PTS, CYBER_UR_PTS: CYBER_UR_PTS, MYTHIC_PTS: MYTHIC_PTS, EX_HIDDEN_PTS: EX_HIDDEN_PTS,
+      WORLD_EDITION: WORLD_EDITION, SUMMER_RESORT: SUMMER_RESORT
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -5125,8 +6050,20 @@ if (typeof window !== 'undefined') {
       skinDef: skinDef, skinUnlocked: skinUnlocked, selectSkin: selectSkin, ensureSkin: ensureSkin, buildSkin: buildSkin,
       renderSkinUI: renderSkinUI, renderSkinRow: renderSkinRow, renderMasterRow: renderMasterRow, onSkinRowClick: onSkinRowClick,
       onMasterRowClick: onMasterRowClick, openEncorePreview: openEncorePreview,
+      worldUnlocked: worldUnlocked, worldCardHtml: worldCardHtml, worldSectionHtml: worldSectionHtml, openWorldPreview: openWorldPreview,
       getSkinSpriteCount: function (key) { var arr = (key === 'classic') ? sprites : (skinSprites[key] || (buildSkin(key) || [])); var n = 0; for (var i = 0; i < NO; i++) if (arr && arr[i]) n++; return n; },
-      getActiveSkin: function () { return state.skin; }
+      getActiveSkin: function () { return state.skin; },
+      // v7.2: 🏆 랭킹 순위(리더보드)
+      openRank: openRank, closeRank: closeRank, setRankTab: setRankTab, renderRank: renderRank,
+      refreshRank: refreshRank, onRankNickSave: onRankNickSave, recordRun: recordRun,
+      sanitizeNick: sanitizeNick, normalizeHistory: normalizeHistory, seedHistoryFromBest: seedHistoryFromBest,
+      submitScoreIfPossible: submitScoreIfPossible, schedulePbUpload: schedulePbUpload, submitNickAndBest: submitNickAndBest,
+      bestForMode: bestForMode, tierLabelFor: tierLabelFor, localTitleFor: localTitleFor, escHtml: escHtml,
+      apiJSON: apiJSON, applyLoadData: applyLoadData, normalizeServerRows: normalizeServerRows,
+      getRankState: function () {
+        return { open: state.rankOpen, paused: state.paused, tab: state.rankTab, server: state.rankServerKnown,
+          cache: state.rankCache, nick: state.nick, history: state.history.slice(), total: state.rankLoadTotal, pbSent: state.pbSentScore, pbTimer: state.pbTimer };
+      }
     }
   };
 }

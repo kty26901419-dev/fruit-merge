@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v7.1 — Service Worker
+/* 🍉 과일 머지 v7.3 — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v7-3).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v7-4).
  */
-const CACHE_NAME = 'fruit-merge-v7-2';
+const CACHE_NAME = 'fruit-merge-v7-3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -19,6 +19,20 @@ const PRECACHE_URLS = [
   './assets/c_400k.jpg',
   './assets/c_750k.jpg',
   './assets/c_1m.jpg',
+  './assets/x_1500k.jpg',
+  './assets/x_2m.jpg',
+  './assets/x_3m.jpg',
+  './assets/x_5m.jpg',
+  './assets/x_10m.jpg',
+  './assets/w_hanbok.jpg',
+  './assets/w_kimono.jpg',
+  './assets/w_qipao.jpg',
+  './assets/w_aodai.jpg',
+  './assets/w_chutthai.jpg',
+  './assets/s_stripe.jpg',
+  './assets/s_surfer.jpg',
+  './assets/s_male.jpg',
+  './assets/s_splash.jpg',
   './assets/f_1.jpg',
   './assets/f_2.jpg',
   './assets/f_3.jpg',

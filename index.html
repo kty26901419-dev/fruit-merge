@@ -338,6 +338,9 @@ img{-webkit-user-drag:none}
 .grade-badge.gr-UR{background:linear-gradient(90deg,#FFD34E 0%,#FFF7C2 22%,#FF9E3D 45%,#FFE97A 68%,#FFB52E 88%,#FFD34E 100%);
   background-size:250% 100%; color:#5B3300; text-shadow:none; animation:urBadge 1.9s linear infinite;
   box-shadow:0 1px 4px rgba(190,110,0,.45), inset 0 1px 0 rgba(255,255,255,.7)}
+.grade-badge.gr-UR.cyber{background:linear-gradient(90deg,#4FA8FF 0%,#C8F1FF 22%,#3D7BFF 45%,#9BE8FF 68%,#5B6CFF 88%,#4FA8FF 100%);
+  background-size:250% 100%; color:#fff; text-shadow:0 1px 0 rgba(10,40,100,.45); box-shadow:0 1px 4px rgba(20,80,180,.5), inset 0 1px 0 rgba(255,255,255,.55)}
+.lb-img.gr-UR.cyber{border-color:#6FCBFF; box-shadow:0 0 34px rgba(90,170,255,.75), 0 0 0 2px rgba(190,240,255,.6); animation:none}
 @keyframes urBadge{0%{background-position:0 50%}100%{background-position:-250% 50%}}
 @keyframes urShimmer{0%{background-position:0 0, 0% 50%}100%{background-position:0 0, 150% 50%}}
 @keyframes urSweep{0%,52%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
@@ -501,7 +504,21 @@ img{-webkit-user-drag:none}
 .ms-badge.on{background:linear-gradient(90deg,#FFF0B8,#FFD9F0,#D4F0FF); border-color:#C99BEA; color:#5B2A6E;
   box-shadow:0 2px 0 rgba(150,90,180,.32), inset 0 1px 0 rgba(255,255,255,.85)}
 .master-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:0 0 9px}
+.master-sub{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 5px; padding:3px 8px 2px; border-radius:9px;
+  background:linear-gradient(90deg,#FFF1D6,#FFE8F2 55%,#F3E8FF); border:1.5px solid #E5C79A; color:#7A3B12; font-size:10.5px; font-weight:900; white-space:nowrap; overflow:hidden}
+.master-sub small{font-size:9.5px; font-weight:800; color:#9A6B45}
+.master-sub.cyber{border-color:#7FB8FF; background:linear-gradient(90deg,#D6ECFF,#E4F1FF 50%,#DDE7FF); color:#0F3E7A;
+  box-shadow:0 2px 0 rgba(70,130,220,.28)}
+.master-sub.cyber small{color:#3F6BA8}
 .mc{position:relative; display:block; border-radius:11px; overflow:hidden; border:2px solid #D8C8E8; background:#EDE3F5; padding:0; aspect-ratio:3/4}
+.mc.cyber{border-color:#8FBFF0; background:#E2EEFB}
+.mc.cyber.on{border-color:transparent;
+  background:linear-gradient(#E2F0FF,#E2F0FF) padding-box, linear-gradient(120deg,#5BC8FF,#3D7BFF,#9BE8FF,#6C7BFF,#5BC8FF) border-box;
+  box-shadow:0 0 12px rgba(90,170,255,.7)}
+.mc .mc-ur{position:absolute; left:3px; top:3px; z-index:1; padding:1px 5px 0; border-radius:999px; font-family:Barlow Condensed, Jua, sans-serif;
+  font-size:8.5px; font-weight:900; letter-spacing:.04em; color:#fff; line-height:1.5; background:linear-gradient(90deg,#2F7BFF,#5FD0FF); box-shadow:0 1px 2px rgba(0,40,90,.45)}
+.mc.locked .mc-ur{opacity:.85; background:linear-gradient(90deg,#6B8FBF,#8FC2E8)}
+.mc.cyber .mc-pts{background:linear-gradient(180deg,transparent, rgba(8,26,74,.86))}
 .mc img{display:block; width:100%; height:100%; object-fit:cover}
 .mc .mc-lock{position:absolute; inset:0; display:grid; place-items:center; font-size:18px; background:rgba(40,20,50,.45); color:#fff;
   text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -565,6 +582,18 @@ img{-webkit-user-drag:none}
 .encore-skin{position:relative; z-index:2; display:inline-block; margin-top:7px; padding:3px 10px 2px; border-radius:999px; font-size:11.5px; font-weight:900;
   color:#3A1650; background:linear-gradient(90deg,#FFE98A,#FFB4F0,#A9E9FF); box-shadow:0 2px 0 rgba(90,30,120,.45)}
 .encore-hint{position:relative; z-index:2; margin-top:7px; font-size:10px; font-weight:700; color:rgba(255,240,255,.7)}
+/* v7.1: 🌌 사이버 UR 전용 블루 홀로그램 컷인 */
+.encore-card.cyber{
+  background:linear-gradient(180deg, rgba(10,26,66,.95), rgba(8,16,44,.95)) padding-box,
+    linear-gradient(120deg,#6FE4FF,#4C8DFF,#A8F0FF,#7B7BFF,#6FE4FF,#4C8DFF,#A8F0FF) border-box;
+  background-size:100% 100%, 280% 100%;
+  box-shadow:0 18px 50px rgba(0,20,70,.6), 0 0 36px rgba(90,180,255,.55), inset 0 0 0 1px rgba(200,240,255,.25)}
+.encore-card.cyber::before{background:conic-gradient(from 0deg, rgba(90,200,255,.3), rgba(90,120,255,.28), rgba(190,240,255,.3), rgba(110,255,230,.24), rgba(90,200,255,.3))}
+.encore-card.cyber .encore-title{color:#E8F6FF; text-shadow:0 0 12px rgba(90,190,255,.85), 0 2px 0 rgba(10,40,100,.7)}
+.encore-card.cyber .encore-name{color:#D8EEFF; text-shadow:0 1px 2px rgba(5,20,60,.85)}
+.encore-card.cyber .encore-skin{color:#0B2A5C; background:linear-gradient(90deg,#9BE8FF,#C9D8FF,#8FF5E8); box-shadow:0 2px 0 rgba(30,80,150,.5)}
+.encore-card.cyber .encore-holo{background:linear-gradient(120deg, rgba(90,200,255,.5) 0%, rgba(130,150,255,.42) 28%, rgba(200,245,255,.45) 52%, rgba(110,255,230,.38) 74%, rgba(90,200,255,.5) 100%); background-size:260% 100%}
+.encore-card.cyber .encore-photo{border-color:transparent; background:linear-gradient(#0C1E4A,#0C1E4A) padding-box, linear-gradient(120deg,#6FE4FF,#4C8DFF,#B8F4FF,#7B7BFF) border-box}
 
 @media (max-width:350px){
   .item-btn{font-size:14px; gap:3px; padding:0 4px}
@@ -969,9 +998,17 @@ var MILESTONES = [
   { pts: 50000,  title: '💎 보석 마스터',   skin: 'gem',  skinCallout: '💎 보석 과일 스킨 해금!',  img: 'assets/e_50k.jpg',  enTitle: '골든아워 서머',      special: 'rainbow' },
   { pts: 100000, title: '⚡ 네온 레전드',   skin: 'neon', skinCallout: '⚡ 네온 과일 스킨 해금!',  img: 'assets/e_100k.jpg', enTitle: '아레나 무대',        special: 'bomb' },
   { pts: 200000, title: '👑 24K 황금 군주', skin: 'gold', skinCallout: '👑 24K 황금 과일 스킨 해금!', img: 'assets/e_200k.jpg', enTitle: '네온 레인 스트리트', special: 'rainbow' },
-  { pts: 500000, title: '🌌 우주 정복자',   skin: null,   skinCallout: '🌌 우주 정복자 칭호 해금!', img: 'assets/e_500k.jpg', enTitle: '럭셔리 루프탑 갈라', special: 'bomb' }
+  // v7.1: 🌌 사이버 UR I~IV (30만 / 40만 / 75만 / 100만) — 500k 특별 앙콜(🌌 우주 정복자)은 그대로 유지
+  { pts: 300000, title: '❄️ 프로스트 엠프리스', skin: null, skinCallout: '❄️ 사이버 UR I 해금!',  img: 'assets/c_300k.jpg', enTitle: '아이스 크리스탈 시타델', special: 'bomb',    cyber: '사이버 UR I' },
+  { pts: 400000, title: '🌠 코스믹 노바',       skin: null, skinCallout: '🌠 사이버 UR II 해금!', img: 'assets/c_400k.jpg', enTitle: '코스믹 네뷸라 갤럭시',   special: 'rainbow', cyber: '사이버 UR II' },
+  { pts: 500000, title: '🌌 우주 정복자',   skin: null,   skinCallout: '🌌 우주 정복자 칭호 해금!', img: 'assets/e_500k.jpg', enTitle: '럭셔리 루프탑 갈라', special: 'bomb' },
+  { pts: 750000, title: '🔷 생추어리 가디언',   skin: null, skinCallout: '🔷 사이버 UR III 해금!', img: 'assets/c_750k.jpg', enTitle: '홀로그램 스카이 생추어리', special: 'rainbow', cyber: '사이버 UR III' },
+  { pts: 1000000, title: '👑 아스트랄 디바',    skin: null, skinCallout: '👑 사이버 UR IV 해금!', img: 'assets/c_1m.jpg',   enTitle: '사파이어 아스트랄 네뷸라', special: 'bomb',    cyber: '사이버 UR IV' }
 ];
-var ENCORE_IMGS = ['assets/e_50k.jpg', 'assets/e_100k.jpg', 'assets/e_200k.jpg', 'assets/e_500k.jpg'];
+var ENCORE_IMGS = ['assets/e_50k.jpg', 'assets/e_100k.jpg', 'assets/e_200k.jpg', 'assets/e_500k.jpg',
+                   'assets/c_300k.jpg', 'assets/c_400k.jpg', 'assets/c_750k.jpg', 'assets/c_1m.jpg'];
+var CLASSIC_ENCORE_PTS = [50000, 100000, 200000, 500000];       // 갤러리 1행: 기존 스페셜 앙콜 4장
+var CYBER_UR_PTS       = [300000, 400000, 750000, 1000000];     // 갤러리 2행: 🌌 사이버 UR I~IV
 var ENCORE_TIME = 2.8; // 홀로그램 앙콜 컷인 표시 시간(초)
 var MAX_SPECIAL_CHAIN = 4;
 
@@ -2178,11 +2215,13 @@ function milestoneDef(pts) {
   return null;
 }
 function nextEncoreAfter(pts) {
-  if (!(pts >= 50000)) return 50000;
-  if (pts === 50000) return 100000;
-  if (pts === 100000) return 200000;
-  if (pts === 200000) return 500000;
-  return pts + 100000; // 500,000 이후로는 100,000점마다 앙콜
+  // v7.1: 마일스톤 표 순서(50k → 100k → 200k → 300k → 400k → 500k → 750k → 1M)를 그대로 잇는다
+  for (var i = 0; i < MILESTONES.length; i++) if (MILESTONES[i].pts > pts) return MILESTONES[i].pts;
+  return pts + 100000; // 1,000,000 이후로는 100,000점마다 반복 앙콜
+}
+function milestoneIndex(pts) {
+  for (var i = 0; i < MILESTONES.length; i++) if (MILESTONES[i].pts === pts) return i;
+  return -1;
 }
 function isMilestoneUnlocked(pts) {
   return !!(state.milestones && state.milestones[String(pts)]);
@@ -2247,11 +2286,12 @@ function showNextEncore() {
   if (els.encoreName) els.encoreName.textContent = (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앵콜');
   if (els.encoreSkin) {
     var callout = def.skinCallout || '골든 앵콜 무대!';
-    if (def.skin && !ev.newly) callout = def.title + ' 앙콜 무대!';
+    if ((def.skin || def.cyber) && !ev.newly) callout = def.title + ' 앙콜 무대!';
     els.encoreSkin.textContent = callout;
   }
   if (els.encoreVeil) els.encoreVeil.hidden = false;
   if (els.encoreCard) {
+    if (def.cyber) els.encoreCard.classList.add('cyber'); else els.encoreCard.classList.remove('cyber');
     els.encoreCard.classList.remove('pop');
     try { void els.encoreCard.offsetWidth; } catch (e) {}
   }
@@ -4452,6 +4492,19 @@ function renderSkinUI() {
   renderSkinRow(els.skinRow);
   if (els.masterRow && state.modal === 'gallery') renderMasterRow();
 }
+function masterCardHtml(pts) {
+  var idx = milestoneIndex(pts);
+  if (idx < 0) return '';
+  var mc = MILESTONES[idx];
+  var mcu = isMilestoneUnlocked(mc.pts) || state.score >= mc.pts;
+  var urTag = mc.cyber ? '<span class="mc-ur">' + mc.cyber.replace('사이버 ', '') + '</span>' : '';
+  var aria = (mc.cyber ? mc.cyber + ' ' : '') + mc.title + ' ' + mc.enTitle + (mcu ? ' 앙콜 카드 크게 보기' : ' ' + fmt(mc.pts) + '점 해금');
+  return '<button type="button" class="mc' + (mc.cyber ? ' cyber' : '') + (mcu ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
+    '<img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
+    urTag +
+    '<span class="mc-lock" aria-hidden="true">🔒</span>' +
+    '<span class="mc-pts">' + (mcu ? fmt(mc.pts) + ' ✓' : fmt(mc.pts) + '점') + '</span></button>';
+}
 function renderMasterRow() {
   if (!els.masterRow) return;
   var h = '';
@@ -4464,16 +4517,15 @@ function renderMasterRow() {
     h += '<span class="ms-badge' + (un ? ' on' : '') + '">' + m.title + '<small>' + fmt(m.pts) + '</small></span>';
   }
   h += '</div>';
-  // 고득점 전용 SSR 골든 앙콜 카드 4장 (e_50k ~ e_500k)
-  h += '<div class="master-cards">';
-  for (var c = 0; c < MILESTONES.length; c++) {
-    var mc = MILESTONES[c];
-    var mcu = isMilestoneUnlocked(mc.pts) || state.score >= mc.pts;
-    h += '<button type="button" class="mc' + (mcu ? ' on' : ' locked') + '" data-encore="' + c + '" aria-label="' + mc.title + ' ' + mc.enTitle + (mcu ? ' 앙콜 카드 크게 보기' : ' ' + fmt(mc.pts) + '점 해금') + '">' +
-      '<img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
-      '<span class="mc-lock" aria-hidden="true">🔒</span>' +
-      '<span class="mc-pts">' + (mcu ? fmt(mc.pts) + ' ✓' : fmt(mc.pts) + '점') + '</span></button>';
-  }
+  // 1행: 기존 스페셜 앙콜 4장 (5만 / 10만 / 20만 / 50만 · e_50k ~ e_500k)
+  h += '<div class="master-sub classic"><span>★ 스페셜 앙콜</span><small>5만 · 10만 · 20만 · 50만</small></div>';
+  h += '<div class="master-cards master-cards-classic">';
+  for (var c = 0; c < CLASSIC_ENCORE_PTS.length; c++) h += masterCardHtml(CLASSIC_ENCORE_PTS[c]);
+  h += '</div>';
+  // 2행: 🌌 사이버 UR 4장 (30만 / 40만 / 75만 / 100만 · c_300k ~ c_1m)
+  h += '<div class="master-sub cyber"><span>🌌 사이버 UR</span><small>30만 · 40만 · 75만 · 100만</small></div>';
+  h += '<div class="master-cards master-cards-cyber">';
+  for (var u = 0; u < CYBER_UR_PTS.length; u++) h += masterCardHtml(CYBER_UR_PTS[u]);
   h += '</div>';
   h += '<div class="skin-row skin-row-gal" role="group" aria-label="과일 스킨 선택">';
   for (var s = 0; s < SKINS.length; s++) h += skinBtnHtml(SKINS[s]);
@@ -4504,8 +4556,9 @@ function onSkinRowClick(e) {
 }
 function openEncorePreview(def) {
   if (!def) return false;
-  if (els.lbImg) { els.lbImg.src = def.img; els.lbImg.alt = def.enTitle || '골든 앵콜'; els.lbImg.className = 'lb-img'; }
-  if (els.lbGrade) { els.lbGrade.textContent = 'SSR'; els.lbGrade.className = 'grade-badge gr-UR lb-grade'; }
+  var grd = def.cyber ? 'UR' : 'SSR';
+  if (els.lbImg) { els.lbImg.src = def.img; els.lbImg.alt = def.enTitle || '골든 앵콜'; els.lbImg.className = 'lb-img' + (def.cyber ? ' gr-UR cyber' : ''); }
+  if (els.lbGrade) { els.lbGrade.textContent = grd; els.lbGrade.className = 'grade-badge gr-UR lb-grade' + (def.cyber ? ' cyber' : ''); }
   if (els.lbTitle) els.lbTitle.textContent = (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앵콜');
   if (els.lbSub) els.lbSub.textContent = '★ ENCORE · ' + fmt(def.pts) + '점 달성 · ' + (def.skinCallout || '골든 앵콜 무대!');
   state.lightbox = true; state.lightboxIdx = -1;
@@ -5011,7 +5064,8 @@ if (typeof window !== 'undefined') {
       BOMB_BLAST_RADIUS: BOMB_BLAST_RADIUS, BOMB_BONUS_MUL: BOMB_BONUS_MUL,
       MISSION_START_DELAY: MISSION_START_DELAY, MISSION_COOLDOWN: MISSION_COOLDOWN,
       MISSION_TIME_BONUS: MISSION_TIME_BONUS, MISSION_BONUS_BASE: MISSION_BONUS_BASE,
-      MISSIONS: MISSIONS, SKINS: SKINS, MILESTONES: MILESTONES, ENCORE_IMGS: ENCORE_IMGS, ENCORE_TIME: ENCORE_TIME
+      MISSIONS: MISSIONS, SKINS: SKINS, MILESTONES: MILESTONES, ENCORE_IMGS: ENCORE_IMGS, ENCORE_TIME: ENCORE_TIME,
+      CLASSIC_ENCORE_PTS: CLASSIC_ENCORE_PTS, CYBER_UR_PTS: CYBER_UR_PTS
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -5065,7 +5119,7 @@ if (typeof window !== 'undefined') {
       triggerRainbow: triggerRainbow, triggerBomb: triggerBomb, specialPass: specialPass, updateSpecials: updateSpecials,
       pickMissionDef: pickMissionDef, startMission: startMission, forceMission: forceMission, missionEvent: missionEvent,
       completeMission: completeMission, updateMission: updateMission,
-      milestoneDef: milestoneDef, nextEncoreAfter: nextEncoreAfter, isMilestoneUnlocked: isMilestoneUnlocked,
+      milestoneDef: milestoneDef, milestoneIndex: milestoneIndex, nextEncoreAfter: nextEncoreAfter, isMilestoneUnlocked: isMilestoneUnlocked,
       triggerMilestone: triggerMilestone, showNextEncore: showNextEncore, hideEncore: hideEncore, updateEncore: updateEncore,
       highestTitle: highestTitle, titleForScore: titleForScore, encoreDefFor: encoreDefFor,
       skinDef: skinDef, skinUnlocked: skinUnlocked, selectSkin: selectSkin, ensureSkin: ensureSkin, buildSkin: buildSkin,

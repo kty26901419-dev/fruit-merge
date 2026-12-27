@@ -1,7 +1,7 @@
 {
   "name": "과일 머지",
   "short_name": "과일 머지",
-  "description": "🍉 과일을 합쳐 수박까지 키우는 수박게임 스타일 미니게임 v6",
+  "description": "🍉 과일을 합쳐 수박까지 키우는 수박게임 스타일 미니게임 v7 (특수 과일·돌발 미션·×10 갓모드·골든 앵콜)",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",
@@ -11,7 +11,9 @@
   "orientation": "portrait",
   "background_color": "#DFF5EA",
   "theme_color": "#F3E2C3",
-  "categories": ["games"],
+  "categories": [
+    "games"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",

@@ -677,11 +677,11 @@ img{-webkit-user-drag:none}
 .world-grid.summer .world-card{background:#F1FBFF; border-color:#7ED3DE; box-shadow:0 3px 0 #4FB3C4}
 .world-card:active{transform:translateY(2px); box-shadow:0 1px 0 #D4A63A}
 .world-card .world-img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#F3D9E0}
-.world-card .world-badge{position:absolute; left:5px; top:5px; z-index:2; font-family:Barlow Condensed, Jua, sans-serif; font-size:10px; font-weight:900;
-  letter-spacing:.04em; padding:2px 7px 1px; border-radius:999px; color:#4A2E00; background:linear-gradient(90deg,#FFE27A,#FFB52E); box-shadow:0 1px 3px rgba(90,50,0,.4); white-space:nowrap}
+.world-card .world-badge{position:absolute; left:5px; top:5px; z-index:2; max-width:calc(100% - 10px); overflow:hidden; text-overflow:ellipsis; font-family:Barlow Condensed, Jua, sans-serif; font-size:9px; font-weight:900;
+  letter-spacing:0; padding:2px 6px 1px; border-radius:999px; color:#4A2E00; background:linear-gradient(90deg,#FFE27A,#FFB52E); box-shadow:0 1px 3px rgba(90,50,0,.4); white-space:nowrap}
 .world-grid.summer .world-card .world-badge{color:#fff; background:linear-gradient(90deg,#2AA7B8,#4FC3E8,#FFD34E); text-shadow:0 1px 0 rgba(0,60,80,.3)}
-.world-card .world-view{position:absolute; right:5px; top:5px; z-index:2; background:rgba(255,248,234,.94); color:#7A4A00; font-size:10px; font-weight:900;
-  padding:2px 7px; border-radius:999px; box-shadow:0 1px 3px rgba(80,30,20,.28); white-space:nowrap}
+.world-card .world-view{position:absolute; right:5px; top:5px; z-index:2; background:rgba(255,248,234,.94); color:#7A4A00; font-size:9px; font-weight:900;
+  padding:2px 5px; border-radius:999px; box-shadow:0 1px 3px rgba(80,30,20,.28); white-space:nowrap}
 .world-card .world-meta{display:block; padding:5px 7px 6px; background:#FFFBF0}
 .world-grid.summer .world-card .world-meta{background:#F6FDFF}
 .world-card .world-name{display:block; font-family:Jua,sans-serif; font-size:13px; color:#4A2E1C; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}

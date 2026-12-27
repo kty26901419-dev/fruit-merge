@@ -1,0 +1,108 @@
+/* 🍉 과일 머지 v6 — Service Worker
+ * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
+ * - 이미지·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v6-2).
+ */
+const CACHE_NAME = 'fruit-merge-v6-1';
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './assets/app_icon.png',
+  './assets/f_1.jpg',
+  './assets/f_2.jpg',
+  './assets/f_3.jpg',
+  './assets/f_4.jpg',
+  './assets/f_5.jpg',
+  './assets/f_6.jpg',
+  './assets/f_7.jpg',
+  './assets/f_8.jpg',
+  './assets/f_9.jpg',
+  './assets/f_10.jpg',
+  './assets/m_1.jpg',
+  './assets/m_2.jpg',
+  './assets/m_3.jpg',
+  './assets/m_4.jpg',
+  './assets/m_5.jpg',
+  './assets/m_6.jpg',
+  './assets/m_7.jpg',
+  './assets/m_8.jpg',
+  './assets/m_9.jpg',
+  './assets/m_10.jpg'
+];
+/* 새 버전 설치 중 미리 받을 때는 HTTP 캐시(max-age=600)보다 네트워크를 우선해 최신 파일을 받는다 */
+const PRECACHE_REQUESTS = PRECACHE_URLS.map(function (url) {
+  return new Request(url, { cache: 'reload' });
+});
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(function (cache) { return cache.addAll(PRECACHE_REQUESTS); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(
+          keys.filter(function (key) { return key !== CACHE_NAME; })
+              .map(function (key) { return caches.delete(key); })
+        );
+      })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+function isShellRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  const path = url.pathname;
+  return path.endsWith('/') || path.endsWith('/index.html') || path.endsWith('/manifest.json');
+}
+
+self.addEventListener('fetch', function (event) {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  /* network-first: HTML 셸과 manifest */
+  if (isShellRequest(request, url)) {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  /* cache-first: 이미지·아이콘 등 정적 자산 */
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      if (cached) return cached;
+
+      return fetch(request).then(function (response) {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      }).catch(function () {
+        return Response.error();
+      });
+    })
+  );
+});

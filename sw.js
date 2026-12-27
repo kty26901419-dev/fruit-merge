@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v7.3 — Service Worker
+/* 🍉 과일 머지 v8.0 (🍒 앵두 코인 상점) — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v7-4).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v8-1).
  */
-const CACHE_NAME = 'fruit-merge-v7-3';
+const CACHE_NAME = 'fruit-merge-v8-0';
 const PRECACHE_URLS = [
   './',
   './index.html',

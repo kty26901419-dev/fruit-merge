@@ -834,6 +834,132 @@ img{-webkit-user-drag:none}
   .skin-btn{min-height:44px}
   .dex-strip{height:38px}
 }
+
+/* ── v8.0: 🍒 앵두 코인 · 앵두 상점 · 인벤토리 ── */
+.cherry-pill{flex:0 0 auto; margin-left:auto; min-height:44px; padding:0 10px 0 8px; border-radius:14px;
+  background:linear-gradient(180deg,#FFF0F3,#FFD2DC); border:1.5px solid #F29DB1; box-shadow:0 2px 0 #D9738C;
+  display:flex; align-items:center; gap:4px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8E1F3A;
+  white-space:nowrap; line-height:1; transition:transform .07s, box-shadow .07s, background .1s}
+.brand-row .cherry-pill + .rank-pill{margin-left:0}
+.cherry-pill .cp-ico{font-size:17px; line-height:1}
+.cherry-pill b{font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:16px; color:#B02A44; font-variant-numeric:tabular-nums}
+.cherry-pill .cp-plus{font-family:Pretendard,sans-serif; font-size:10px; font-weight:900; color:#fff; background:#E4475E; border-radius:999px; padding:2px 4px 1px; line-height:1.25}
+.cherry-pill:active{transform:translateY(2px); box-shadow:0 0 0 #D9738C}
+.cherry-pill.bump{animation:cherryBump .42s cubic-bezier(.2,1.8,.4,1)}
+@keyframes cherryBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bar{flex-direction:column; gap:6px}
+.bar-btns{display:flex; gap:10px; width:100%}
+.quick-row{display:flex; align-items:center; gap:5px; width:100%}
+.q-chip{flex:1 1 0; min-width:0; min-height:44px; padding:0 6px; border-radius:12px; background:#FFF7E6;
+  border:1.5px solid #DCB27B; box-shadow:0 2px 0 #D0A066; display:flex; align-items:center; justify-content:center; gap:4px;
+  font-family:Jua,Pretendard,sans-serif; font-size:13.5px; color:#4A2E1C; white-space:nowrap;
+  transition:transform .07s, box-shadow .07s, opacity .12s}
+.q-chip .q-ico{font-size:16px; line-height:1}
+.q-chip .q-cnt{font-family:Pretendard,sans-serif; font-size:11px; font-weight:900; color:#fff; background:#7C6BFF; border-radius:999px; padding:2px 6px 1px; line-height:1.3}
+.q-chip.rainbow .q-cnt{background:#7C6BFF}
+.q-chip.bomb .q-cnt{background:#FF7A2E}
+.q-chip.off{opacity:.56}
+.q-chip.off .q-cnt{background:#B9A48C}
+.q-chip:active{transform:translateY(2px); box-shadow:0 0 0 #D0A066}
+.q-plus{flex:0 0 auto; width:44px; min-height:44px; border-radius:12px; background:#FFF7E6; border:1.5px solid #E7A9B8;
+  box-shadow:0 2px 0 #E58BA0; color:#E4475E; font-family:Pretendard,sans-serif; font-weight:900; font-size:18px; line-height:1;
+  display:grid; place-items:center}
+.q-plus:active{transform:translateY(2px); box-shadow:0 0 0 #E58BA0}
+.btn-shop{display:block; width:100%; min-height:48px; margin-top:8px; border-radius:16px;
+  background:linear-gradient(180deg,#FFEFF3,#FFC6D3); border:2px solid #F29DB1; box-shadow:0 3px 0 #D9738C;
+  font-family:Jua,Pretendard,sans-serif; font-size:17px; color:#8E1F3A; white-space:nowrap;
+  transition:transform .07s, box-shadow .07s}
+.btn-shop:active{transform:translateY(2px); box-shadow:0 1px 0 #D9738C}
+.ov-cherry{margin:8px 0 2px; font-family:Jua,Pretendard,sans-serif; font-size:15.5px; color:#B02A44; line-height:1.3}
+#shopModal{position:fixed; inset:0; z-index:85; background:rgba(56,32,12,.62); display:flex; align-items:center; justify-content:center;
+  padding:14px 12px; padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet-shop{width:100%; max-width:410px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; overflow:hidden;
+  padding:16px 14px 14px; text-align:center}
+.sheet-shop > .btn-primary{flex:0 0 auto; min-height:50px; font-size:20px}
+.sh-head{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 8px}
+.sh-head h2{display:inline-flex; align-items:center; gap:4px; font-family:Jua,sans-serif; font-weight:400; font-size:26px; margin:0; color:#4A2E1C; line-height:1.1}
+.sh-bal{display:inline-flex; align-items:center; gap:4px; font-size:14px; font-weight:900; padding:4px 10px 3px; border-radius:999px; white-space:nowrap; line-height:1.25;
+  background:linear-gradient(90deg,#FFF0F3,#FFE2B8); color:#8E1F3A; border:1.5px solid #F2A3B4; box-shadow:0 1px 0 rgba(170,70,90,.25)}
+.sh-bal b{font-family:Jua,sans-serif; font-weight:400; font-size:16px; color:#B02A44; font-variant-numeric:tabular-nums}
+.sh-tabs{flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:3px; margin:0 0 8px;
+  border-radius:15px; background:#F3DFBF; border:1.5px solid #D9B27C; box-shadow:inset 0 1px 2px rgba(120,70,30,.12)}
+.sh-tab{min-height:44px; border-radius:11px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8A6440;
+  display:flex; align-items:center; justify-content:center; white-space:nowrap; transition:background .15s, color .15s, box-shadow .15s}
+.sh-tab.on{background:#FFF8EA; color:#B4431E; box-shadow:0 2px 0 #D9A567, 0 0 0 1px #D9A567}
+.sh-tab:active{transform:scale(.97)}
+.sh-scroll{flex:1 1 auto; min-height:120px; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y;
+  margin:0 -6px 8px; padding:0 6px 2px}
+.sh-list{display:flex; flex-direction:column; gap:8px; text-align:left}
+.sh-item{display:flex; flex-direction:column; gap:7px; padding:9px 9px 10px; border-radius:16px;
+  background:#FFF4E0; border:1.5px solid #ECD3AC}
+.sh-item.focus{border-color:#E4475E; box-shadow:0 0 0 3px rgba(228,71,94,.20), 0 3px 0 #E58BA0; background:#FFF0F3}
+.sh-item-top{display:flex; align-items:center; gap:8px}
+.sh-ico{flex:0 0 auto; width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:23px; line-height:1;
+  background:radial-gradient(circle at 34% 28%, #FFFDF7 0%, #FFF3DC 68%, #F4DFBD 100%); border:1.5px solid #E2BE8B; box-shadow:0 2px 0 #D9B27C}
+.sh-who{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; text-align:left; line-height:1.25}
+.sh-name{display:block; font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:16.5px; color:#4A2E1C}
+.sh-desc{display:block; font-size:11px; font-weight:700; color:#8A6440; line-height:1.35; word-break:keep-all}
+.sh-own{flex:0 0 auto; font-size:11px; font-weight:900; color:#8A6440; background:#FFF8E8; border:1.5px solid #E2BE8B; border-radius:999px; padding:3px 8px 2px; white-space:nowrap}
+.sh-own b{font-family:Jua,sans-serif; font-weight:400; font-size:14px; color:#B4431E; margin-left:2px}
+.sh-buys{display:flex; gap:6px}
+.sh-buy{flex:1 1 0; min-width:0; min-height:44px; border-radius:13px; padding:0 6px;
+  background:linear-gradient(180deg,#FFE9A8,#FFC94D); border:1.5px solid #E2B94E; box-shadow:0 3px 0 #C99A2E;
+  font-family:Jua,Pretendard,sans-serif; font-size:14px; color:#7A4A00; white-space:nowrap; transition:transform .07s, box-shadow .07s}
+.sh-buy b{font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:15px; color:#B4431E; font-variant-numeric:tabular-nums}
+.sh-buy:active{transform:translateY(2px); box-shadow:0 1px 0 #C99A2E}
+.sh-buy.lack{background:linear-gradient(180deg,#F4EDE0,#E6DAC4); border-color:#D8C6A6; box-shadow:0 3px 0 #C7B292; color:#9A8468}
+.sh-buy.lack b{color:#A5643C}
+.sh-ad{display:flex; flex-direction:column; gap:8px; padding:11px 10px 11px; border-radius:16px; text-align:left;
+  background:linear-gradient(180deg,#FFF6DE,#FFE9BF); border:2px solid #E2B94E; box-shadow:0 3px 0 #C99A2E}
+.sh-ad-top{display:flex; align-items:center; gap:8px}
+.sh-adsdk{display:inline-block; font-style:normal; font-size:10px; font-weight:900; color:#7A4A00; background:#FFF3D0; border:1px solid #E2BE8B; border-radius:999px; padding:1px 6px 0; margin-left:3px}
+.sh-ad-btn{position:relative; display:block; width:100%; min-height:50px; border-radius:14px; overflow:hidden;
+  background:linear-gradient(180deg,#FF8A7A,#E4475E); border:2px solid #C5344B; box-shadow:0 3px 0 #A82B43;
+  font-family:Jua,Pretendard,sans-serif; font-size:16px; color:#fff; white-space:nowrap; transition:transform .07s, box-shadow .07s}
+.sh-ad-btn > span{position:relative; z-index:2}
+.sh-ad-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #A82B43}
+.sh-ad-btn.cap{background:linear-gradient(180deg,#EFE3CF,#DFCFB4); border-color:#CDB894; box-shadow:0 3px 0 #B9A37F; color:#8A6A4A; font-size:13.5px}
+.sh-adfill{position:absolute; left:0; top:0; bottom:0; width:0; z-index:1; background:rgba(255,255,255,.34); pointer-events:none}
+.sh-ad-btn.run .sh-adfill{animation:shAdFill 1.5s linear forwards}
+@keyframes shAdFill{from{width:0}to{width:100%}}
+.sh-ad-cap{font-size:11.5px; font-weight:800; color:#8A6440; margin:0; text-align:center}
+.sh-pack-title{margin:12px 2px 7px; font-family:Jua,Pretendard,sans-serif; font-size:17px; color:#4A2E1C; text-align:left}
+.sh-pack-title small{font-family:Pretendard,sans-serif; font-size:11px; font-weight:800; color:#8A6440}
+.sh-pack-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sh-pack{position:relative; display:flex; flex-direction:column; align-items:center; gap:5px; padding:11px 6px 9px; border-radius:16px;
+  background:linear-gradient(180deg,#FFFDF4,#FFF0D2); border:2px solid #E2BE8B; box-shadow:0 3px 0 #D9B27C}
+.sh-pack.popular{border-color:#F29DB1; background:linear-gradient(180deg,#FFF6F8,#FFDDE6); box-shadow:0 3px 0 #E58BA0}
+.sh-pack.best{border-color:#E2B94E; background:linear-gradient(180deg,#FFFBDD,#FFE79A); box-shadow:0 3px 0 #C99A2E}
+.sh-pack.master{border-color:#B79BF0; background:linear-gradient(180deg,#F6F1FF,#E3D6FF); box-shadow:0 3px 0 #9B7AE0}
+.sh-tier{display:inline-block; font-size:10.5px; font-weight:900; padding:2px 9px 1px; border-radius:999px; line-height:1.35; white-space:nowrap;
+  background:#F3DFBF; color:#7A4A00; border:1px solid #D9B27C}
+.sh-pack.popular .sh-tier{background:#E4475E; color:#fff; border-color:#C5344B}
+.sh-pack.best .sh-tier{background:#E2B94E; color:#4A2E00; border-color:#C99A2E}
+.sh-pack.master .sh-tier{background:#7C6BFF; color:#fff; border-color:#5E4BD6}
+.sh-pack-amt{font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:20px; color:#B02A44; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap}
+.sh-pack-btn{width:100%; min-height:44px; border-radius:11px; background:#FFF7E6; border:1.5px solid #D9B27C; box-shadow:0 2px 0 #C7A26C;
+  font-size:12.5px; font-weight:900; color:#8A6440; white-space:nowrap}
+.sh-pack-btn:active{transform:translateY(2px); box-shadow:0 0 0 #C7A26C}
+.sh-pack-note{margin:9px 2px 2px; font-size:11px; font-weight:700; color:#8A6440; line-height:1.45; text-align:left; word-break:keep-all}
+.sh-notice{flex:0 0 auto; margin:0 0 7px; padding:8px 10px; border-radius:13px; font-size:12.5px; font-weight:800; line-height:1.4; word-break:keep-all;
+  background:#FFF4E0; color:#7A5A3E; border:1.5px solid #ECD3AC}
+.sh-notice.ok{background:#E9F8EE; color:#1E7A52; border-color:#A7DAC0}
+.sh-notice.warn{background:#FFECEF; color:#B02A44; border-color:#F29DB1}
+.sh-notice.info{background:#FFF6E0; color:#7A4A00; border-color:#E2BE8B}
+.sh-notice.pop{animation:shNoticePop .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes shNoticePop{0%{transform:scale(.96); opacity:.4}100%{transform:scale(1); opacity:1}}
+.btn-charge-jump{flex:0 0 auto; display:block; width:100%; min-height:46px; margin:0 0 7px; border-radius:15px;
+  background:linear-gradient(180deg,#FFEFF3,#FFC6D3); border:2px solid #F29DB1; box-shadow:0 3px 0 #D9738C;
+  font-family:Jua,Pretendard,sans-serif; font-size:16px; color:#8E1F3A; white-space:nowrap}
+.btn-charge-jump:active{transform:translateY(2px); box-shadow:0 1px 0 #D9738C}
+@media (max-width:350px){
+  .sh-head h2{font-size:22px}
+  .sh-tab{font-size:13px}
+  .q-chip{font-size:12px}
+  .q-chip .q-lbl{display:none}
+  .cherry-pill{padding:0 8px 0 6px}
+  .cherry-pill b{font-size:14px}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -849,6 +975,7 @@ img{-webkit-user-drag:none}
     <div class="brand-row">
       <img class="brand-mark" src="assets/app_icon.png" alt="과일 머지" width="30" height="30" draggable="false">
       <h1 class="brand-title">과일 머지</h1>
+      <button type="button" class="cherry-pill" id="cherryBtn" aria-label="앵두 코인 상점 열기"><span class="cp-ico" aria-hidden="true">🍒</span><b id="cherryCount">300</b><span class="cp-plus" aria-hidden="true">＋</span></button>
       <button type="button" class="rank-pill" id="rankBtn" aria-label="랭킹 순위 열기"><span class="rp-ico" aria-hidden="true">🏆</span><span>랭킹</span></button>
     </div>
     <div class="hud-top">
@@ -914,12 +1041,24 @@ img{-webkit-user-drag:none}
   </main>
 
   <footer class="bar">
-    <button type="button" class="item-btn" id="shakeBtn" aria-label="섞기 아이템, 이번 판 1회">
-      <span class="ib-main">🔀 섞기</span><span class="ib-cnt" id="shakeCnt">1회</span>
-    </button>
-    <button type="button" class="item-btn" id="smashBtn" aria-label="터뜨리기 아이템, 이번 판 1회">
-      <span class="ib-main" id="smashLabel">🔨 터뜨리기</span><span class="ib-cnt" id="smashCnt">1회</span>
-    </button>
+    <div class="quick-row" id="quickRow" role="group" aria-label="보유 특수 아이템 빠른 사용">
+      <button type="button" class="q-chip rainbow off" id="chipRainbow" aria-label="무지개 만능 과일 상점에서 보기">
+        <span class="q-ico" aria-hidden="true">🌈</span><span class="q-lbl">무지개</span><b class="q-cnt" id="chipRainbowCnt">×0</b>
+      </button>
+      <button type="button" class="q-plus" id="chipRainbowAdd" aria-label="무지개 만능 과일 상점에서 보기">＋</button>
+      <button type="button" class="q-chip bomb off" id="chipBomb" aria-label="폭탄 과일 상점에서 보기">
+        <span class="q-ico" aria-hidden="true">💣</span><span class="q-lbl">폭탄</span><b class="q-cnt" id="chipBombCnt">×0</b>
+      </button>
+      <button type="button" class="q-plus" id="chipBombAdd" aria-label="폭탄 과일 상점에서 보기">＋</button>
+    </div>
+    <div class="bar-btns">
+      <button type="button" class="item-btn" id="shakeBtn" aria-label="섞기 아이템 사용 또는 상점 열기">
+        <span class="ib-main">🔀 섞기</span><span class="ib-cnt" id="shakeCnt">무료</span>
+      </button>
+      <button type="button" class="item-btn" id="smashBtn" aria-label="터뜨리기 아이템 사용 또는 상점 열기">
+        <span class="ib-main" id="smashLabel">🔨 터뜨리기</span><span class="ib-cnt" id="smashCnt">무료</span>
+      </button>
+    </div>
   </footer>
 </div>
 
@@ -959,6 +1098,7 @@ img{-webkit-user-drag:none}
     <p class="start-best" id="startBest">첫 수박에 도전해 보세요!</p>
     <button type="button" class="start-btn" id="startBtn">시작하기</button>
     <button type="button" class="btn-rank" id="startRankBtn">🏆 랭킹 보기 / 기록 등록</button>
+    <button type="button" class="btn-shop" id="startShopBtn">🍒 앵두 상점 보기</button>
     <p class="start-note">최고 기록과 열린 화보는 그대로 이어져요</p>
   </section>
 </div>
@@ -977,10 +1117,12 @@ img{-webkit-user-drag:none}
       <div class="stat"><span>수박 완성</span><b id="ovWatermelons">0번</b></div>
     </div>
     <p class="ov-galnext" id="ovGalNext"></p>
+    <p class="ov-cherry" id="ovCherry" hidden></p>
     <button type="button" class="btn-primary" id="btnPlayAgain">다시 플레이</button>
     <button type="button" class="btn-ghost" id="btnOverGallery">📸 화보 0/10 보기</button>
     <button type="button" class="btn-ghost" id="btnOverDex">진화 도감 보기</button>
     <button type="button" class="btn-rank" id="btnOverRank">🏆 랭킹 보기 / 기록 등록</button>
+    <button type="button" class="btn-shop" id="btnOverShop">🍒 앵두 상점 보기</button>
   </section>
 
   <section class="sheet sheet-dex" id="modalDex" hidden role="dialog" aria-modal="true" aria-labelledby="dexTitle">
@@ -1072,6 +1214,40 @@ img{-webkit-user-drag:none}
       <p class="rk-total" id="rankTotal" hidden></p>
     </div>
     <button type="button" class="btn-primary" id="btnRankClose">닫기</button>
+  </section>
+</div>
+
+<div id="shopModal" hidden role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <section class="sheet sheet-shop">
+    <div class="sh-head">
+      <h2 id="shopTitle">🍒 앵두 상점</h2>
+      <span class="sh-bal" aria-label="보유 앵두 코인"><span aria-hidden="true">🍒</span><b id="shopBal">300</b></span>
+    </div>
+    <div class="sh-tabs" role="tablist" aria-label="상점 탭 선택">
+      <button type="button" class="sh-tab on" id="shopTabItems" role="tab" aria-selected="true">🛒 아이템 상점</button>
+      <button type="button" class="sh-tab" id="shopTabCharge" role="tab" aria-selected="false">🍒 앵두 충전</button>
+    </div>
+    <div class="sh-scroll" id="shopScroll">
+      <div class="sh-pane" id="shopPaneItems">
+        <div class="sh-list" id="shopItemsList"></div>
+      </div>
+      <div class="sh-pane" id="shopPaneCharge" hidden>
+        <div class="sh-ad">
+          <div class="sh-ad-top">
+            <span class="sh-ico" aria-hidden="true">📺</span>
+            <span class="sh-who"><b class="sh-name">광고 보고 앵두 받기</b><small class="sh-desc">하루 3회 · 1.5초 체험 광고 후 +100🍒 지급 <em class="sh-adsdk">(상용 출시 시 AdMob 연동)</em></small></span>
+          </div>
+          <button type="button" class="sh-ad-btn" id="adBtn"><span id="adBtnTxt">📺 광고 보고 +100🍒 받기 (체험)</span><i class="sh-adfill" id="adFill" aria-hidden="true"></i></button>
+          <p class="sh-ad-cap" id="adCap">오늘 남은 횟수 3 / 3</p>
+        </div>
+        <p class="sh-pack-title">앵두 충전 상품 미리보기 <small>· 출시 준비 중</small></p>
+        <div class="sh-pack-grid" id="shopPackGrid"></div>
+        <p class="sh-pack-note">실제 결제는 구글플레이 출시 후 열려요. 지금은 체험용 광고 보상만 지급되고, 어떤 결제도 일어나지 않아요.</p>
+      </div>
+    </div>
+    <p class="sh-notice" id="shopNotice" hidden aria-live="polite"></p>
+    <button type="button" class="btn-charge-jump" id="shopJumpCharge" hidden>🍒 앵두 충전하러 가기</button>
+    <button type="button" class="btn-primary" id="btnShopClose">닫기</button>
   </section>
 </div>
 <script>
@@ -1305,6 +1481,38 @@ var K = {
   nick:    'fruitmerge.nick',        // v7.2: 플레이어 닉네임 (빈 문자열이면 '플레이어'로 표시)
   history: 'fruitmerge.history'      // v7.2: 내 기기 TOP 10 기록 JSON 배열 [{score,mode,title,ts}]
 };
+// ── v8.0: 🍒 앵두 코인 상점 전용 저장 키 (기존 14키는 그대로 두고 새 키 4개만 추가) ──
+var K8 = {
+  cherry:  'fruitmerge.cherry',   // 앵두 코인 잔액(정수 문자열)
+  inv:     'fruitmerge.inv',      // 보유 소모성 아이템 JSON {shuffle,hammer,rainbow,bomb}
+  adDay:   'fruitmerge.adDay',    // 체험 광고 보상을 받은 날짜 'YYYY-MM-DD'
+  adCount: 'fruitmerge.adCount'   // 그날 받은 광고 보상 횟수(하루 최대 3회)
+};
+var CHERRY_WELCOME      = 300;   // 첫 방문 웰컴 앵두(한 번만 · 기존 잔액은 절대 덮어쓰지 않음)
+var CHERRY_WATERMELON   = 30;    // 수박 완성 머지 보상
+var CHERRY_MISSION      = 20;    // 돌발 미션 성공 보상
+var CHERRY_GO_CAP       = 100;   // 게임 오버 완주 보상 상한
+var CHERRY_GO_MIN_SCORE = 100;   // 완주 보상 최소 점수
+var CHERRY_GO_MIN       = 5;     // 100점 이상이면 최소 5🍒
+var AD_REWARD           = 100;   // 체험 보상형 광고 1회 보상
+var AD_DAILY_CAP        = 3;     // 하루 광고 보상 횟수
+var AD_DURATION_MS      = 1500;  // 체험 광고 진행 바(1.5초)
+var AD_BTN_LABEL        = '📺 광고 보고 +100🍒 받기 (체험)';
+var IAP_PREP_MSG        = '구글플레이 출시 시 실제 결제로 연결될 상품이에요.';
+// 아이템 상점 4종 — inv 키는 {shuffle,hammer,rainbow,bomb}
+var SHOP_ITEMS = [
+  { key: 'shuffle', icon: '🔀', name: '흔들기(섞기)', desc: '놓인 과일을 한 번에 흔들어요 · 판마다 1회 무료', packs: [{ qty: 1, cost: 50 }, { qty: 3, cost: 120 }] },
+  { key: 'hammer',  icon: '🔨', name: '폭파(터뜨리기)', desc: '원하는 과일 하나를 톡 터뜨려요 · 판마다 1회 무료', packs: [{ qty: 1, cost: 80 }, { qty: 3, cost: 200 }] },
+  { key: 'rainbow', icon: '🌈', name: '무지개 만능 과일', desc: '다음 차례에 무지개 만능 과일이 와요', packs: [{ qty: 1, cost: 100 }, { qty: 3, cost: 260 }] },
+  { key: 'bomb',    icon: '💣', name: '폭탄 과일', desc: '다음 차례에 폭탄 과일이 와요', packs: [{ qty: 1, cost: 120 }, { qty: 3, cost: 300 }] }
+];
+// 앵두 충전 상품 미리보기 4종 (출시 준비 중 · 실제 결제 UI 아님)
+var IAP_PACKS = [
+  { cherries: 500,  tier: '스타터', cls: 'starter' },
+  { cherries: 1200, tier: '인기',   cls: 'popular' },
+  { cherries: 3000, tier: '베스트', cls: 'best' },
+  { cherries: 8000, tier: '마스터', cls: 'master' }
+];
 function LS() {
   try { return (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { return null; }
 }
@@ -1427,6 +1635,10 @@ function sndShake() { noise(0.26, 0.14, 0, 640, 0.7); tone(220, 0.24, 'sine', 0.
 function sndSmash() { noise(0.12, 0.24, 0, 820, 0.9); tone(320, 0.16, 'square', 0.07, 0, 90); }
 function sndDexNew() { tone(880, 0.14, 'sine', 0.1); tone(1318.5, 0.2, 'sine', 0.1, 0.085); }
 function sndUi() { tone(700, 0.05, 'sine', 0.07, 0, 820); }
+// v8.0 효과음: 앵두 획득 차임 · 상점 구매 · 앵두 부족
+function sndCherry() { tone(1318.5, 0.09, 'triangle', 0.12, 0, 1567.98); tone(1760, 0.14, 'triangle', 0.11, 0.07, 2093); }
+function sndBuy() { tone(783.99, 0.08, 'triangle', 0.13, 0, 1046.5); tone(1174.66, 0.12, 'triangle', 0.12, 0.07, 1567.98); tone(1567.98, 0.16, 'sine', 0.1, 0.14, 2093); }
+function sndDeny() { tone(280, 0.12, 'square', 0.06, 0, 190); }
 function sndRestart() { tone(392, 0.1, 'triangle', 0.14); tone(523.25, 0.12, 'triangle', 0.14, 0.07); tone(659.25, 0.16, 'triangle', 0.14, 0.14); }
 // v2 효과음: 마지막 10초 틱 · 시간 보너스 · FEVER 팡파르 · 타임 오버 · 화보 해금 팡파르
 function sndTick(urgent) { tone(urgent ? 1120 : 880, 0.055, 'square', urgent ? 0.09 : 0.06, 0, urgent ? 760 : 880); }
@@ -2312,7 +2524,21 @@ var state = {
   rankLoadTotal: 0,
   rankSeq: 0,
   pbSentScore: 0,        // 이번 판에서 이미 랭킹에 올린 최고 기록
-  pbTimer: null
+  pbTimer: null,
+  // ── v8.0: 🍒 앵두 코인 · 앵두 상점 · 인벤토리 ──
+  cherry: 0,                    // 보유 앵두 코인 (영구 저장 fruitmerge.cherry)
+  cherryWelcome: false,         // 첫 방문 웰컴 300🍒 (아직 저장 전인지)
+  inv: { shuffle: 0, hammer: 0, rainbow: 0, bomb: 0 }, // 보유 소모성 아이템 (영구 저장 fruitmerge.inv)
+  adDay: '',                    // 광고 보상 날짜 키 'YYYY-MM-DD' (fruitmerge.adDay)
+  adCount: 0,                   // 그날 받은 광고 보상 횟수 (fruitmerge.adCount)
+  adRunning: false,             // 체험 광고 진행 중
+  adTimer: null,
+  shopOpen: false,              // 상점 모달 열림
+  shopPaused: false,            // 상점 모달 때문에 게임을 잠시 멈췄는지
+  shopTab: 'items',             // 'items' | 'charge'
+  shopFocus: null,              // 상점을 열 때 강조할 아이템 키
+  shopNotice: '', shopNoticeKind: '', shopJump: false,
+  lastCherryReward: 0           // 이번 판 게임 오버 완주 보상
 };
 
 // ── 동적 배열 ──
@@ -2392,7 +2618,7 @@ function clampAim(x, tier) {
 }
 
 function tryDrop() {
-  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.phase !== 'playing' || state.modal || state.rankOpen || state.shopOpen) return false;
   if (state.smashArmed) return false;
   if (state.cooldown > 0) return false;
   var tier = state.heldTier;
@@ -2645,7 +2871,10 @@ function completeMission() {
   addRing(px, py, 22 * s, 170 * s, '#FFD34E', 7, 0.5, 0.95);
   addRing(px, py, 16 * s, 120 * s, '#2FBF71', 6, 0.45, 0.9);
   addFloat(clamp(px, 86 * s, W - 86 * s), Math.max(72 * s, py - 96 * s), '🎯 미션 성공! +' + fmt(bonus), '#1E9E5A', 1.35);
-  showToast('🎯 미션 성공! +' + fmt(bonus) + '점 · ' + SPECIAL_DEFS[kind].icon + ' 특수 과일 획득!');
+  // v8.0: 미션 성공 보상 +20🍒
+  addCherry(CHERRY_MISSION);
+  addFloat(clamp(px, 86 * s, W - 86 * s), Math.max(96 * s, py - 122 * s), '+' + CHERRY_MISSION + '🍒', '#D81B60', 1.25);
+  showToast('🎯 미션 성공! +' + fmt(bonus) + '점 · +' + CHERRY_MISSION + '🍒 · ' + SPECIAL_DEFS[kind].icon + ' 특수 과일 획득!');
   sndMissionClear(); buzz([16, 24, 16, 24, 40]);
   hudDirty.any = true;
   return true;
@@ -2742,6 +2971,8 @@ function triggerRainbow(f, target) {
         sndWatermelon(); buzz([18, 30, 24]);
         addRing(mx, my, nr * 0.55, nr * 2.4, '#FFE58A', 6, 0.55, 0.9);
         state.shake = Math.max(state.shake, 5 * s);
+        // v8.0: 무지개 업그레이드로 수박 완성 시에도 +30🍒
+        awardWatermelonCherry(mx, my - nr * 1.15);
       }
       if (TIME_BONUS[nt] > 0) addTimeBonus(TIME_BONUS[nt], mx, my - nr * 0.8);
       missionEvent('create', nt);
@@ -3175,6 +3406,8 @@ function performMerge(a, b) {
       sndWatermelon(); buzz([18, 30, 24]);
       addRing(mx, my, nr * 0.55, nr * 2.4, '#FFE58A', 6, 0.55, 0.9);
       state.shake = Math.max(state.shake, 5 * s);
+      // v8.0: 수박 완성 머지 보상 +30🍒 (플로팅 +30🍒)
+      awardWatermelonCherry(mx, my - nr * 1.15);
     } else {
       sndMerge(nt, state.combo); buzz(9 + nt * 2);
     }
@@ -3316,6 +3549,10 @@ function doGameOver(timeUp) {
   state.totalPlays++;
   sset(K.plays, state.totalPlays);
   state.newBest = (state.score > state.startBest && state.score > 0);
+  // v8.0: 게임 오버 완주 보상 — min(100, floor(score/1000)), 100점 이상이면 최소 +5🍒
+  var cgo = gameOverCherryReward(state.score);
+  state.lastCherryReward = cgo;
+  if (cgo > 0) addCherry(cgo);
   if (state.mode === MODE_TIME) {
     if (state.score > state.bestTA) { state.bestTA = state.score; sset(K.bestTA, state.bestTA); }
   }
@@ -3376,6 +3613,7 @@ function resetGame() {
   state.missionStreak = 0; state.missionWins = 0; state.missionDone = 0; state.specialCount = 0;
   state.nextEncore = 50000; state.encoreQueue.length = 0; state.encorePts = 0;
   state.pbSentScore = state.startBest; state.pbTimer = null;
+  state.lastCherryReward = 0;
   hideEncore(true);
   state.heldTier = pickTier();
   state.nextTier = pickTier();
@@ -3395,9 +3633,13 @@ function resetGame() {
 
 // ────────────────────────── 아이템 ──────────────────────────
 function useShake() {
-  if (state.phase !== 'playing' || state.modal) return false;
-  if (state.items.shake <= 0 || fruits.length === 0) return false;
-  state.items.shake = 0;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
+  if (fruits.length === 0) return false;
+  var free = state.items.shake > 0;
+  if (!free && invCount('shuffle') <= 0) return false;
+  // v8.0: 판마다 1회 무료가 남아 있으면 무료를 먼저 쓰고, 다 썼으면 보유 아이템 1개(인벤토리)를 쓴다
+  if (free) state.items.shake = 0;
+  else { state.inv.shuffle = invCount('shuffle') - 1; saveInv(); }
   for (var i = 0; i < fruits.length; i++) {
     var f = fruits[i];
     f.vx += (Math.random() - 0.5) * 720 * s;
@@ -3413,8 +3655,8 @@ function useShake() {
 }
 
 function toggleSmashArm() {
-  if (state.phase !== 'playing' || state.modal) return false;
-  if (state.items.smash <= 0) return false;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
+  if (state.items.smash <= 0 && invCount('hammer') <= 0) return false;
   state.smashArmed = !state.smashArmed;
   if (state.smashArmed) sndUi();
   flushHud(true);
@@ -3437,12 +3679,14 @@ function fruitAt(x, y) {
 
 function smashAt(x, y) {
   if (state.phase !== 'playing' || state.modal || !state.smashArmed) return false;
-  if (state.items.smash <= 0) return false;
+  if (state.items.smash <= 0 && invCount('hammer') <= 0) return false;
   var f = fruitAt(x, y);
   state.smashArmed = false;
   if (!f) { flushHud(true); return false; }
   f.alive = false;
-  state.items.smash = 0;
+  // v8.0: 무료가 남아 있으면 무료를 먼저 쓰고, 없으면 보유 폭파 아이템 1개를 쓴다
+  if (state.items.smash > 0) state.items.smash = 0;
+  else { state.inv.hammer = Math.max(0, invCount('hammer') - 1); saveInv(); }
   compactFruits();
   spawnBurst(f.x, f.y, f.tier, 14 + f.tier * 3, 1);
   addRing(f.x, f.y, f.r * 0.5, f.r * 2.0, '#FFFFFF', 5, 0.4, 0.85);
@@ -4212,7 +4456,12 @@ function initEls() {
     // v7.2: 🏆 랭킹 순위(리더보드)
     'rankBtn', 'startRankBtn', 'btnOverRank', 'rankModal', 'rankSourceBadge', 'rankTabAll', 'rankTabClassic', 'rankTabTime',
     'rankNickInput', 'rankNickSave', 'rankNickMsg', 'rankScroll', 'rankMyCard', 'rankMyRank', 'rankMyName', 'rankMyTitle',
-    'rankMyScore', 'rankPodium', 'rankList', 'rankEmpty', 'rankHelper', 'rankTotal', 'btnRankClose'];
+    'rankMyScore', 'rankPodium', 'rankList', 'rankEmpty', 'rankHelper', 'rankTotal', 'btnRankClose',
+    // v8.0: 🍒 앵두 코인 상점 · 인벤토리 · 특수 아이템 퀵 칩
+    'cherryBtn', 'cherryCount', 'quickRow', 'chipRainbow', 'chipRainbowCnt', 'chipRainbowAdd', 'chipBomb', 'chipBombCnt', 'chipBombAdd',
+    'shopModal', 'shopBal', 'shopTabItems', 'shopTabCharge', 'shopScroll', 'shopPaneItems', 'shopItemsList', 'shopPaneCharge',
+    'adBtn', 'adBtnTxt', 'adFill', 'adCap', 'shopPackGrid', 'shopNotice', 'shopJumpCharge', 'btnShopClose',
+    'startShopBtn', 'btnOverShop', 'ovCherry'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -4295,6 +4544,8 @@ function loadSaved() {
   var nv = sget(K.nick);
   state.nick = nv ? sanitizeNick(String(nv)) : '';
   state.history = normalizeHistory(sget(K.history));
+  // v8.0: 🍒 앵두 코인 · 인벤토리 · 광고 보상 상태 복원
+  loadShop();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -4549,21 +4800,33 @@ function flushHud(force) {
     els.soundBtn.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
     els.soundBtn.setAttribute('aria-label', state.soundOn ? '효과음 끄기' : '효과음 켜기');
   }
-  // 아이템 버튼
+  // 아이템 버튼 (v8.0: 무료 → 보유 ×N → 0이면 탭해서 상점의 해당 아이템으로 · 버튼은 항상 누를 수 있음)
   if (els.shakeBtn) {
-    var usedS = state.items.shake <= 0;
-    els.shakeBtn.disabled = usedS || state.phase !== 'playing';
-    if (usedS) els.shakeBtn.classList.add('used'); else els.shakeBtn.classList.remove('used');
-    if (els.shakeCnt) els.shakeCnt.textContent = usedS ? '완료' : '1회';
+    var freeS = state.items.shake > 0;
+    var ownS = invCount('shuffle');
+    els.shakeBtn.disabled = (state.phase !== 'playing');
+    if (freeS) { els.shakeBtn.classList.remove('used'); els.shakeBtn.classList.add('free'); }
+    else if (ownS > 0) { els.shakeBtn.classList.remove('used'); els.shakeBtn.classList.remove('free'); }
+    else { els.shakeBtn.classList.add('used'); els.shakeBtn.classList.remove('free'); }
+    els.shakeBtn.setAttribute('aria-label', freeS ? '섞기 아이템 무료 사용' : (ownS > 0 ? '섞기 아이템 ' + ownS + '개 사용' : '섞기 아이템 상점에서 보기'));
+    if (els.shakeCnt) els.shakeCnt.textContent = freeS ? '무료' : ('×' + ownS);
   }
   if (els.smashBtn) {
-    var usedM = state.items.smash <= 0;
-    els.smashBtn.disabled = usedM || state.phase !== 'playing';
-    if (usedM) els.smashBtn.classList.add('used'); else els.smashBtn.classList.remove('used');
+    var freeM = state.items.smash > 0;
+    var ownM = invCount('hammer');
+    els.smashBtn.disabled = (state.phase !== 'playing');
     if (state.smashArmed) els.smashBtn.classList.add('armed'); else els.smashBtn.classList.remove('armed');
-    if (els.smashCnt) els.smashCnt.textContent = usedM ? '완료' : (state.smashArmed ? '탭!' : '1회');
+    if (freeM) { els.smashBtn.classList.remove('used'); els.smashBtn.classList.add('free'); }
+    else if (ownM > 0) { els.smashBtn.classList.remove('used'); els.smashBtn.classList.remove('free'); }
+    else { els.smashBtn.classList.add('used'); els.smashBtn.classList.remove('free'); }
+    els.smashBtn.setAttribute('aria-label', freeM ? '터뜨리기 아이템 무료 사용' : (ownM > 0 ? '터뜨리기 아이템 ' + ownM + '개 사용' : '터뜨리기 아이템 상점에서 보기'));
+    if (els.smashCnt) els.smashCnt.textContent = state.smashArmed ? '탭!' : (freeM ? '무료' : ('×' + ownM));
     if (els.smashLabel) els.smashLabel.textContent = state.smashArmed ? '취소' : '🔨 터뜨리기';
   }
+  // v8.0: 🍒 앵두 pill · 🌈/💣 보유 퀵 칩
+  renderShopBalance();
+  updateChipUI(els.chipRainbow, els.chipRainbowCnt, 'rainbow');
+  updateChipUI(els.chipBomb, els.chipBombCnt, 'bomb');
 }
 
 // ────────────────────────── v2: 모드 · 화보 갤러리 · 리빌 · 라이트박스 ──────────────────────────
@@ -5598,6 +5861,375 @@ function schedulePbUpload() {
   }, 1800);
 }
 
+// ────────────────────────── v8.0: 🍒 앵두 코인 · 앵두 상점 · 인벤토리 ──────────────────────────
+function defaultInv() { return { shuffle: 0, hammer: 0, rainbow: 0, bomb: 0 }; }
+function normalizeInv(raw) {
+  var inv = defaultInv();
+  if (!raw) return inv;
+  try {
+    var o = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+    if (o && typeof o === 'object') {
+      var keys = ['shuffle', 'hammer', 'rainbow', 'bomb'];
+      for (var i = 0; i < keys.length; i++) inv[keys[i]] = toInt(o[keys[i]], 0);
+    }
+  } catch (e) {}
+  return inv;
+}
+function invCount(key) { return state.inv ? Math.max(0, toInt(state.inv[key], 0)) : 0; }
+function saveInv() { sset(K8.inv, JSON.stringify(normalizeInv(state.inv))); }
+function shopItemDef(key) {
+  for (var i = 0; i < SHOP_ITEMS.length; i++) if (SHOP_ITEMS[i].key === key) return SHOP_ITEMS[i];
+  return null;
+}
+function shopPackOf(def, qty) {
+  if (!def) return null;
+  qty = parseInt(qty, 10);
+  for (var i = 0; i < def.packs.length; i++) if (def.packs[i].qty === qty) return def.packs[i];
+  return null;
+}
+// 앱의 기존 규칙대로 부팅 시에는 저장소를 새로 쓰지 않는다 → fruitmerge.cherry가 없으면 메모리에서 300🍒으로 시작하고,
+// 처음 앵두가 바뀌는 순간(구매·보상·광고) 저장한다. 이미 값이 있으면(0 포함) 절대 덮어쓰지 않는다.
+function loadShop() {
+  var cv = sget(K8.cherry);
+  if (cv === null || cv === undefined || cv === '') { state.cherry = CHERRY_WELCOME; state.cherryWelcome = true; }
+  else { state.cherry = toInt(cv, 0); state.cherryWelcome = false; }
+  state.inv = normalizeInv(sget(K8.inv));
+  state.adDay = sget(K8.adDay) || '';
+  state.adCount = toInt(sget(K8.adCount), 0);
+  state.adRunning = false; state.adTimer = null;
+  state.shopOpen = false; state.shopPaused = false; state.shopTab = 'items'; state.shopFocus = null;
+  state.shopNotice = ''; state.shopNoticeKind = ''; state.shopJump = false;
+  state.lastCherryReward = 0;
+}
+function saveCherry() {
+  state.cherryWelcome = false;
+  sset(K8.cherry, Math.max(0, Math.floor(state.cherry)));
+}
+function addCherry(n, silent) {
+  n = Math.floor(Number(n));
+  if (!isFinite(n) || n === 0) return 0;
+  state.cherry = Math.max(0, state.cherry + n);
+  saveCherry();
+  if (!silent) bumpCherryPill();
+  renderShopBalance();
+  return n;
+}
+function spendCherry(n) {
+  n = Math.floor(Number(n));
+  if (!isFinite(n) || n <= 0) return false;
+  if (state.cherry < n) return false;
+  state.cherry -= n;
+  saveCherry();
+  renderShopBalance();
+  return true;
+}
+function gameOverCherryReward(score) {
+  score = Math.floor(Number(score) || 0);
+  if (score < CHERRY_GO_MIN_SCORE) return 0;
+  return Math.min(CHERRY_GO_CAP, Math.max(CHERRY_GO_MIN, Math.floor(score / 1000)));
+}
+function awardWatermelonCherry(x, y) {
+  addCherry(CHERRY_WATERMELON);
+  addFloat(x, y, '+' + CHERRY_WATERMELON + '🍒', '#D81B60', 1.3);
+  return CHERRY_WATERMELON;
+}
+function bumpCherryPill() {
+  if (!els.cherryBtn) return;
+  els.cherryBtn.classList.remove('bump');
+  try { void els.cherryBtn.offsetWidth; } catch (e) {}
+  els.cherryBtn.classList.add('bump');
+}
+function renderShopBalance() {
+  var txt = fmt(state.cherry);
+  if (els.cherryCount && els.cherryCount.textContent !== txt) els.cherryCount.textContent = txt;
+  if (els.shopBal) els.shopBal.textContent = txt;
+}
+function todayKey() {
+  try {
+    var d = new Date();
+    if (!d || isNaN(d.getTime())) return 'day';
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+  } catch (e) { return 'day'; }
+}
+function syncAdDay() {
+  var tk = todayKey();
+  if (state.adDay !== tk) {
+    var had = !!state.adDay;
+    state.adDay = tk;
+    state.adCount = 0;
+    if (had) { sset(K8.adDay, tk); sset(K8.adCount, 0); }
+  }
+  if (state.adCount > AD_DAILY_CAP) state.adCount = AD_DAILY_CAP;
+  if (state.adCount < 0) state.adCount = 0;
+}
+function adRemaining() { syncAdDay(); return Math.max(0, AD_DAILY_CAP - state.adCount); }
+
+function setShopTab(tab) {
+  state.shopTab = (tab === 'charge') ? 'charge' : 'items';
+  state.shopFocus = null;
+  clearShopNotice();
+  renderShop();
+  sndUi();
+  return state.shopTab;
+}
+function openShop(tab, focusKey) {
+  if (state.shopOpen) {
+    if (tab === 'charge' || tab === 'items') state.shopTab = tab;
+    if (focusKey) state.shopFocus = focusKey;
+    renderShop();
+    return false;
+  }
+  state.shopOpen = true;
+  state.shopPaused = (state.phase === 'playing' && !state.modal && !state.rankOpen);
+  if (state.shopPaused) state.paused = true;
+  state.shopTab = (tab === 'charge') ? 'charge' : 'items';
+  state.shopFocus = focusKey || null;
+  syncAdDay();
+  clearShopNotice();
+  if (els.shopModal) els.shopModal.hidden = false;
+  renderShop();
+  if (focusKey) scrollShopToItem(focusKey);
+  sndUi();
+  return true;
+}
+function closeShop() {
+  if (!state.shopOpen) return;
+  cancelRewardedAd();
+  state.shopOpen = false;
+  state.shopFocus = null;
+  if (els.shopModal) els.shopModal.hidden = true;
+  if (state.shopPaused) {
+    state.shopPaused = false;
+    if (state.phase === 'playing' && !state.modal && !state.rankOpen) state.paused = false;
+  }
+  sndUi();
+}
+function scrollShopToItem(key) {
+  try {
+    if (els.shopScroll) els.shopScroll.scrollTop = 0;
+    if (els.shopItemsList && els.shopItemsList.querySelector) {
+      var row = els.shopItemsList.querySelector('[data-item="' + key + '"]');
+      if (row && row.getBoundingClientRect && els.shopScroll && els.shopScroll.getBoundingClientRect) {
+        var rr = row.getBoundingClientRect(), sr = els.shopScroll.getBoundingClientRect();
+        els.shopScroll.scrollTop = Math.max(0, (rr.top - sr.top) + els.shopScroll.scrollTop - (sr.height - rr.height) / 2);
+      }
+    }
+  } catch (e) {}
+}
+function clearShopNotice() { showShopNotice('', 'info', false); }
+function showShopNotice(text, kind, jump) {
+  state.shopNotice = text || '';
+  state.shopNoticeKind = kind || 'info';
+  state.shopJump = !!jump;
+  if (els.shopNotice) {
+    if (!text) {
+      els.shopNotice.hidden = true;
+      els.shopNotice.textContent = '';
+    } else {
+      els.shopNotice.hidden = false;
+      els.shopNotice.textContent = text;
+      els.shopNotice.className = 'sh-notice ' + state.shopNoticeKind;
+      try { void els.shopNotice.offsetWidth; } catch (e) {}
+      els.shopNotice.classList.add('pop');
+    }
+  }
+  if (els.shopJumpCharge) els.shopJumpCharge.hidden = !state.shopJump;
+  return state.shopNotice;
+}
+function renderShop() {
+  var charge = (state.shopTab === 'charge');
+  if (els.shopTabItems) {
+    if (charge) { els.shopTabItems.classList.remove('on'); els.shopTabItems.setAttribute('aria-selected', 'false'); }
+    else { els.shopTabItems.classList.add('on'); els.shopTabItems.setAttribute('aria-selected', 'true'); }
+  }
+  if (els.shopTabCharge) {
+    if (charge) { els.shopTabCharge.classList.add('on'); els.shopTabCharge.setAttribute('aria-selected', 'true'); }
+    else { els.shopTabCharge.classList.remove('on'); els.shopTabCharge.setAttribute('aria-selected', 'false'); }
+  }
+  if (els.shopPaneItems) els.shopPaneItems.hidden = charge;
+  if (els.shopPaneCharge) els.shopPaneCharge.hidden = !charge;
+  renderShopBalance();
+  renderShopItems();
+  renderShopCharge();
+}
+function shopItemHtml(def) {
+  var owned = invCount(def.key);
+  var h = '<div class="sh-item' + (state.shopFocus === def.key ? ' focus' : '') + '" data-item="' + def.key + '">' +
+    '<div class="sh-item-top">' +
+    '<span class="sh-ico" aria-hidden="true">' + def.icon + '</span>' +
+    '<span class="sh-who"><b class="sh-name">' + def.icon + ' ' + def.name + '</b><small class="sh-desc">' + def.desc + '</small></span>' +
+    '<span class="sh-own">보유 <b data-own="' + def.key + '">×' + owned + '</b></span>' +
+    '</div><div class="sh-buys">';
+  for (var i = 0; i < def.packs.length; i++) {
+    var p = def.packs[i];
+    h += '<button type="button" class="sh-buy' + (state.cherry < p.cost ? ' lack' : '') + '" data-buy="' + def.key + '" data-qty="' + p.qty + '">' + p.qty + '개 <b>' + fmt(p.cost) + '🍒</b></button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+function renderShopItems() {
+  if (!els.shopItemsList) return;
+  var h = '';
+  for (var i = 0; i < SHOP_ITEMS.length; i++) h += shopItemHtml(SHOP_ITEMS[i]);
+  els.shopItemsList.innerHTML = h;
+}
+function renderShopPacks() {
+  if (!els.shopPackGrid) return;
+  var h = '';
+  for (var i = 0; i < IAP_PACKS.length; i++) {
+    var p = IAP_PACKS[i];
+    h += '<div class="sh-pack ' + p.cls + '">' +
+      '<span class="sh-tier">' + p.tier + '</span>' +
+      '<b class="sh-pack-amt">+' + fmt(p.cherries) + '🍒</b>' +
+      '<button type="button" class="sh-pack-btn" data-pack="' + p.cherries + '">출시 준비 중</button>' +
+      '</div>';
+  }
+  els.shopPackGrid.innerHTML = h;
+}
+function renderShopCharge() {
+  var left = adRemaining();
+  if (els.adBtnTxt) {
+    if (state.adRunning) els.adBtnTxt.textContent = '📺 광고 시청 중… 잠시만요';
+    else if (state.adCount >= AD_DAILY_CAP) els.adBtnTxt.textContent = '📺 오늘 광고 보상 완료 (' + state.adCount + '/' + AD_DAILY_CAP + ') · 내일 다시 오세요';
+    else els.adBtnTxt.textContent = AD_BTN_LABEL;
+  }
+  if (els.adBtn) {
+    if (state.adRunning) els.adBtn.classList.add('run'); else els.adBtn.classList.remove('run');
+    if (state.adCount >= AD_DAILY_CAP) els.adBtn.classList.add('cap'); else els.adBtn.classList.remove('cap');
+  }
+  if (els.adCap) els.adCap.textContent = '오늘 남은 횟수 ' + left + ' / ' + AD_DAILY_CAP;
+  renderShopPacks();
+}
+function buyItem(key, qty) {
+  var def = shopItemDef(key);
+  var pack = shopPackOf(def, qty === undefined ? 1 : qty);
+  if (!def || !pack) return { ok: false, reason: 'bad_item' };
+  if (state.cherry < pack.cost) {
+    showShopNotice('🍒 앵두가 부족해요! ' + def.icon + ' ' + def.name + ' ' + pack.qty + '개는 ' + fmt(pack.cost) + '🍒 · 지금 ' + fmt(state.cherry) + '🍒', 'warn', true);
+    sndDeny();
+    renderShopItems();
+    return { ok: false, reason: 'insufficient', need: pack.cost, have: state.cherry };
+  }
+  state.cherry -= pack.cost;
+  saveCherry();
+  state.inv[key] = invCount(key) + pack.qty;
+  saveInv();
+  showShopNotice(def.icon + ' ' + def.name + ' ' + pack.qty + '개 구매 완료! 보유 ×' + state.inv[key], 'ok', false);
+  sndBuy();
+  renderShop();
+  flushHud(true);
+  return { ok: true, cost: pack.cost, qty: pack.qty, owned: state.inv[key], cherry: state.cherry };
+}
+function onShopClick(e) {
+  var t = e && e.target;
+  while (t) {
+    if (t.dataset) {
+      if (t.dataset.buy) { buyItem(t.dataset.buy, parseInt(t.dataset.qty, 10)); return true; }
+      if (t.dataset.pack) {
+        // 출시 준비 중 상품: 가짜 결제 없이 안내 한 줄만 보여 준다
+        showShopNotice(IAP_PREP_MSG, 'info', false);
+        sndUi();
+        return false;
+      }
+    }
+    t = t.parentNode;
+  }
+  return false;
+}
+function startRewardedAd() {
+  if (state.adRunning) return false;
+  syncAdDay();
+  if (state.adCount >= AD_DAILY_CAP) {
+    showShopNotice('오늘의 광고 보상 ' + AD_DAILY_CAP + '회를 모두 받았어요. 내일 다시 만나요!', 'warn', false);
+    renderShopCharge();
+    return false;
+  }
+  state.adRunning = true;
+  renderShopCharge();
+  try { state.adTimer = setTimeout(finishRewardedAd, AD_DURATION_MS); } catch (e) { state.adTimer = null; }
+  return true;
+}
+function finishRewardedAd() {
+  if (!state.adRunning) return false;
+  state.adRunning = false;
+  state.adTimer = null;
+  syncAdDay();
+  if (state.adCount >= AD_DAILY_CAP) { renderShopCharge(); return false; }
+  state.adCount++;
+  sset(K8.adDay, state.adDay);
+  sset(K8.adCount, state.adCount);
+  addCherry(AD_REWARD);
+  showShopNotice('📺 광고 시청 완료! +' + AD_REWARD + '🍒 지급! (오늘 ' + state.adCount + ' / ' + AD_DAILY_CAP + ')', 'ok', false);
+  sndCherry();
+  renderShopCharge();
+  renderShopBalance();
+  flushHud(true);
+  return true;
+}
+function cancelRewardedAd() {
+  if (!state.adRunning) return;
+  state.adRunning = false;
+  if (state.adTimer) { try { clearTimeout(state.adTimer); } catch (e) {} }
+  state.adTimer = null;
+  renderShopCharge();
+}
+// 하단 🔀 섞기 / 🔨 터뜨리기 버튼 동작: 무료 → 보유 ×N → 0이면 상점의 해당 아이템으로
+function onShakeTap() {
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.items.shake > 0 || invCount('shuffle') > 0) {
+    if (useShake()) return true;
+    sndUi();
+    return false;
+  }
+  sndDeny();
+  openShop('items', 'shuffle');
+  return false;
+}
+function onSmashTap() {
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.items.smash > 0 || invCount('hammer') > 0) {
+    if (toggleSmashArm()) return true;
+    sndUi();
+    return false;
+  }
+  sndDeny();
+  openShop('items', 'hammer');
+  return false;
+}
+// 보유 🌈/💣 퀵 칩: 1개 소모 + 다음 차례에 특수 과일 예약
+function useOwnedSpecial(kind) {
+  if (kind !== 'rainbow' && kind !== 'bomb') return false;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
+  if (invCount(kind) <= 0) return false;
+  state.inv[kind] = invCount(kind) - 1;
+  saveInv();
+  grantSpecial(kind, true);
+  flushHud(true);
+  return true;
+}
+function onChipTap(kind) {
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (invCount(kind) > 0) return useOwnedSpecial(kind);
+  sndUi();
+  openShop('items', kind);
+  return false;
+}
+function onChipAddTap(kind) {
+  if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  sndUi();
+  openShop('items', kind);
+  return true;
+}
+function updateChipUI(chip, cntEl, kind) {
+  if (!chip) return;
+  var n = invCount(kind);
+  var nm = (kind === 'rainbow') ? '무지개 만능 과일' : '폭탄 과일';
+  if (n > 0) chip.classList.remove('off'); else chip.classList.add('off');
+  if (cntEl) cntEl.textContent = '×' + n;
+  chip.setAttribute('aria-label', n > 0 ? (nm + ' ' + n + '개 사용하기') : (nm + ' 상점에서 보기'));
+}
+
 // ────────────────────────── 시작 화면 ──────────────────────────
 function syncStartScreen() {
   var isTime = (startChoice === MODE_TIME);
@@ -5723,6 +6355,12 @@ function fillOverModal() {
       els.ovGalNext.textContent = remain > 0 ? ('다음 화보 「' + g.title + '」까지 ' + fmt(remain) + '점!') : ('다음 화보 「' + g.title + '」 해금!');
     }
   }
+  // v8.0: 게임 오버 완주 보상 표시
+  if (els.ovCherry) {
+    var cgoShow = (typeof state.lastCherryReward === 'number') ? state.lastCherryReward : gameOverCherryReward(state.score);
+    if (cgoShow > 0) { els.ovCherry.hidden = false; els.ovCherry.textContent = '🍒 완주 보상 +' + cgoShow + '🍒'; }
+    else { els.ovCherry.hidden = true; els.ovCherry.textContent = ''; }
+  }
 }
 
 function openDex() {
@@ -5770,7 +6408,7 @@ function evtPos(e) {
 function onPointerDown(e) {
   unlockAudio();
   if (e && e.isPrimary === false) return;
-  if (state.phase !== 'playing' || state.modal) return;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return;
   if (e && e.preventDefault) e.preventDefault();
   var p = evtPos(e);
   state.pointerX = p.x; state.pointerY = p.y;
@@ -5785,7 +6423,7 @@ function onPointerMove(e) {
   var p = evtPos(e);
   state.pointerX = p.x; state.pointerY = p.y;
   if (!state.dragging || ((e && e.pointerId) !== undefined && e.pointerId !== activePointer)) return;
-  if (state.phase !== 'playing' || state.modal) return;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return;
   if (e && e.preventDefault) e.preventDefault();
   state.aimX = clampAim(p.x, state.heldTier);
 }
@@ -5794,7 +6432,7 @@ function onPointerUp(e) {
   if (e && e.pointerId !== undefined && e.pointerId !== activePointer) return;
   activePointer = -1;
   state.dragging = false;
-  if (state.phase !== 'playing' || state.modal) return;
+  if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return;
   if (e && e.preventDefault) e.preventDefault();
   var p = evtPos(e);
   state.aimX = clampAim(p.x, state.heldTier);
@@ -5807,6 +6445,10 @@ function onPointerCancel(e) {
 }
 function onKeyDown(e) {
   if (!e) return;
+  if (state.shopOpen) {
+    if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); closeShop(); }
+    return;
+  }
   if (state.rankOpen) {
     if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); closeRank(); }
     return;
@@ -5857,8 +6499,8 @@ function bindEvents() {
   onClick(els.soundBtn, function () { toggleSound(); });
   onClick(els.restartBtn, function () { openConfirmRestart(); });
   onClick(els.dexStrip, function () { openDex(); });
-  onClick(els.shakeBtn, function () { if (!useShake()) sndUi(); });
-  onClick(els.smashBtn, function () { if (!toggleSmashArm()) sndUi(); });
+  onClick(els.shakeBtn, function () { onShakeTap(); });
+  onClick(els.smashBtn, function () { onSmashTap(); });
   onClick(els.btnKeep, function () { hideOverlays(); sndUi(); });
   onClick(els.btnConfirmRestart, function () {
     if (state.confirmKind === 'mode' && state.pendingMode) {
@@ -5907,6 +6549,24 @@ function bindEvents() {
   }
   if (els.rankModal && els.rankModal.addEventListener) {
     els.rankModal.addEventListener('click', function (e) { if (e && e.target === els.rankModal) closeRank(); });
+  }
+  // v8.0: 🍒 앵두 상점 모달 · 인벤토리 퀵 칩 · 아이템 버튼 상점 연동
+  onClick(els.cherryBtn, function () { openShop('items'); });
+  onClick(els.startShopBtn, function () { openShop('items'); });
+  onClick(els.btnOverShop, function () { openShop('items'); });
+  onClick(els.btnShopClose, function () { closeShop(); });
+  onClick(els.shopTabItems, function () { setShopTab('items'); });
+  onClick(els.shopTabCharge, function () { setShopTab('charge'); });
+  onClick(els.shopJumpCharge, function () { setShopTab('charge'); });
+  onClick(els.adBtn, function () { startRewardedAd(); });
+  onClick(els.chipRainbow, function () { onChipTap('rainbow'); });
+  onClick(els.chipRainbowAdd, function () { onChipAddTap('rainbow'); });
+  onClick(els.chipBomb, function () { onChipTap('bomb'); });
+  onClick(els.chipBombAdd, function () { onChipAddTap('bomb'); });
+  if (els.shopItemsList && els.shopItemsList.addEventListener) els.shopItemsList.addEventListener('click', onShopClick);
+  if (els.shopPackGrid && els.shopPackGrid.addEventListener) els.shopPackGrid.addEventListener('click', onShopClick);
+  if (els.shopModal && els.shopModal.addEventListener) {
+    els.shopModal.addEventListener('click', function (e) { if (e && e.target === els.shopModal) closeShop(); });
   }
   if (els.lightbox && els.lightbox.addEventListener) {
     els.lightbox.addEventListener('click', function (e) { if (e && e.target === els.lightbox) closeLightbox(); });
@@ -5990,7 +6650,12 @@ if (typeof window !== 'undefined') {
       MISSION_TIME_BONUS: MISSION_TIME_BONUS, MISSION_BONUS_BASE: MISSION_BONUS_BASE,
       MISSIONS: MISSIONS, SKINS: SKINS, MILESTONES: MILESTONES, ENCORE_IMGS: ENCORE_IMGS, ENCORE_TIME: ENCORE_TIME,
       CLASSIC_ENCORE_PTS: CLASSIC_ENCORE_PTS, CYBER_UR_PTS: CYBER_UR_PTS, MYTHIC_PTS: MYTHIC_PTS, EX_HIDDEN_PTS: EX_HIDDEN_PTS,
-      WORLD_EDITION: WORLD_EDITION, SUMMER_RESORT: SUMMER_RESORT
+      WORLD_EDITION: WORLD_EDITION, SUMMER_RESORT: SUMMER_RESORT,
+      // v8.0
+      CHERRY_WELCOME: CHERRY_WELCOME, CHERRY_WATERMELON: CHERRY_WATERMELON, CHERRY_MISSION: CHERRY_MISSION,
+      CHERRY_GO_CAP: CHERRY_GO_CAP, CHERRY_GO_MIN_SCORE: CHERRY_GO_MIN_SCORE, CHERRY_GO_MIN: CHERRY_GO_MIN,
+      AD_REWARD: AD_REWARD, AD_DAILY_CAP: AD_DAILY_CAP, AD_DURATION_MS: AD_DURATION_MS, AD_BTN_LABEL: AD_BTN_LABEL, IAP_PREP_MSG: IAP_PREP_MSG,
+      SHOP_ITEMS: SHOP_ITEMS, IAP_PACKS: IAP_PACKS
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -6063,6 +6728,21 @@ if (typeof window !== 'undefined') {
       getRankState: function () {
         return { open: state.rankOpen, paused: state.paused, tab: state.rankTab, server: state.rankServerKnown,
           cache: state.rankCache, nick: state.nick, history: state.history.slice(), total: state.rankLoadTotal, pbSent: state.pbSentScore, pbTimer: state.pbTimer };
+      },
+      // v8.0: 🍒 앵두 코인 · 앵두 상점 · 인벤토리
+      openShop: openShop, closeShop: closeShop, setShopTab: setShopTab, renderShop: renderShop, renderShopBalance: renderShopBalance,
+      buyItem: buyItem, onShopClick: onShopClick, onKeyDown: onKeyDown,
+      itemPrice: function (key, qty) { var d = shopItemDef(key), p = shopPackOf(d, qty); return p ? p.cost : null; },
+      addCherry: addCherry, spendCherry: spendCherry, invCount: invCount, saveInv: saveInv, normalizeInv: normalizeInv,
+      gameOverCherryReward: gameOverCherryReward, awardWatermelonCherry: awardWatermelonCherry,
+      startRewardedAd: startRewardedAd, finishRewardedAd: finishRewardedAd, cancelRewardedAd: cancelRewardedAd,
+      adRemaining: adRemaining, syncAdDay: syncAdDay, todayKey: todayKey, showShopNotice: showShopNotice,
+      onShakeTap: onShakeTap, onSmashTap: onSmashTap, onChipTap: onChipTap, onChipAddTap: onChipAddTap, useOwnedSpecial: useOwnedSpecial,
+      getShopState: function () {
+        return { open: state.shopOpen, paused: state.paused, tab: state.shopTab, focus: state.shopFocus,
+          cherry: state.cherry, welcome: state.cherryWelcome, inv: normalizeInv(state.inv),
+          adDay: state.adDay, adCount: state.adCount, adRunning: state.adRunning,
+          notice: state.shopNotice, noticeKind: state.shopNoticeKind, jump: state.shopJump, lastReward: state.lastCherryReward };
       }
     }
   };

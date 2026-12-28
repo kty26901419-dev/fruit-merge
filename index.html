@@ -1272,31 +1272,43 @@ img{-webkit-user-drag:none}
 .set-fx i{position:absolute; top:-12px; width:7px; height:10px; border-radius:2px; opacity:0; animation:setConfetti 1.25s ease-out both}
 @keyframes setConfetti{0%{opacity:1; transform:translateY(0) rotate(0)}100%{opacity:0; transform:translateY(210px) rotate(320deg)}}
 
-/* ⚔️ 사이버 발키리 디바 (세트 마스터 UR) — 전체 도감 쇼케이스 카드 */
-.master-sub.valk{border-color:#FF9EC4; background:linear-gradient(90deg,#2A0718,#6E1040 40%,#FF4F9A 72%,#FFD9A0); color:#FFF3E4;
-  box-shadow:0 2px 0 rgba(120,20,60,.45), 0 0 14px rgba(255,110,170,.5)}
-.master-sub.valk small{color:#FFE3B8}
-.valk-grid{display:grid; grid-template-columns:1fr; gap:7px; margin:0 0 10px}
-.valk-card{position:relative; display:flex; align-items:stretch; width:100%; text-align:left; border-radius:16px; overflow:hidden; padding:0;
-  border:2px solid transparent;
-  background:linear-gradient(90deg,#1E0716,#3A0C26 45%,#1A0714) padding-box, linear-gradient(120deg,#FF9EC4,#FFD9A0,#FF4F9A,#FFE9B8,#FF6BB5,#FF9EC4) border-box;
-  background-size:100% 100%, 260% 100%; box-shadow:0 3px 0 #8A1F4C, 0 0 18px rgba(255,110,170,.55); animation:valkBorder 2.8s linear infinite}
-.valk-card:active{transform:translateY(2px); box-shadow:0 1px 0 #8A1F4C}
-.valk-card .valk-img{flex:0 0 42%; width:42%; aspect-ratio:3/4; height:auto; object-fit:cover; display:block; background:#12040E}
-.valk-card .valk-badge{position:absolute; left:5px; top:5px; z-index:2; max-width:calc(100% - 10px); overflow:hidden; text-overflow:ellipsis;
-  font-family:Barlow Condensed, Jua, sans-serif; font-size:10px; font-weight:900; padding:2px 7px 1px; border-radius:999px; white-space:nowrap;
+/* ── v9.0: 👑 스페셜 · 마스터 쇼케이스 (⚔️ 사이버 발키리 디바 · 🐇 클래식 바니 무대 디바 · 둘 다 LIVE) ── */
+.master-sub.special{border-color:#FFC6E0; background:linear-gradient(90deg,#2A0718,#6E1040 26%,#B23A8C 55%,#FF9E6B); color:#FFF3E4;
+  box-shadow:0 2px 0 rgba(120,20,60,.45), 0 0 14px rgba(255,130,180,.5)}
+.master-sub.special small{color:#FFE3B8}
+.special-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 10px}
+.spec-card{position:relative; display:flex; flex-direction:column; align-items:stretch; width:100%; min-width:0; text-align:left; border-radius:16px; overflow:hidden; padding:0;
+  border:2px solid transparent; background-size:100% 100%, 260% 100%;
+  box-shadow:0 3px 0 #8A1F4C, 0 0 18px rgba(255,110,170,.55); animation:valkBorder 2.8s linear infinite}
+.spec-card:active{transform:translateY(2px); box-shadow:0 1px 0 #8A1F4C}
+.valk-card{background:linear-gradient(180deg,#2A0A1E,#150510) padding-box, linear-gradient(120deg,#FF9EC4,#FFD9A0,#FF4F9A,#FFE9B8,#FF6BB5,#FF9EC4) border-box}
+.bunny-card{background:linear-gradient(180deg,#1C0A22,#2C0C24) padding-box, linear-gradient(120deg,#FFE9B8,#FF8FC8,#C7A6FF,#FFD9A0,#FF7EC0,#FFE9B8) border-box;
+  box-shadow:0 3px 0 #8A1F5A, 0 0 18px rgba(255,130,200,.6)}
+.spec-card .spec-img{width:100%; aspect-ratio:3/4; height:auto; object-fit:cover; display:block; background:#12040E}
+.spec-card .spec-badge{position:absolute; left:5px; top:5px; z-index:2; max-width:calc(100% - 42px); overflow:hidden; text-overflow:ellipsis;
+  font-family:Barlow Condensed, Jua, sans-serif; font-size:9px; font-weight:900; line-height:1.35; padding:2px 6px 1px; border-radius:999px; white-space:nowrap;
   color:#3A0618; background:linear-gradient(90deg,#FF9EC4,#FFD9A0,#FFF1CC,#FF6BB5)}
-.valk-card .valk-view{position:absolute; right:5px; top:5px; z-index:2; background:rgba(255,248,234,.94); color:#7A164E; font-size:9px; font-weight:900;
-  padding:2px 5px; border-radius:999px; white-space:nowrap}
-.valk-card .valk-meta{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; padding:10px 10px; text-align:left;
+.bunny-card .spec-badge{background:linear-gradient(90deg,#FFE9B8,#FF9AD0,#D8B4FF,#FFE9B8); color:#4A0A2E}
+.spec-card .spec-view{position:absolute; right:5px; top:5px; z-index:3; background:rgba(255,248,234,.94); color:#7A164E; font-size:9px; font-weight:900;
+  padding:2px 6px 1px; border-radius:999px; white-space:nowrap}
+.spec-card .live-badge{right:5px; top:27px}
+.spec-card .spec-meta{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:3px; padding:8px 8px 9px; text-align:left;
   background:linear-gradient(180deg,#2A0A1E,#150510)}
-.valk-card .valk-name{font-family:Jua, sans-serif; font-size:15.5px; color:#FFE3F2; line-height:1.25; word-break:keep-all}
-.valk-card .valk-cond{display:block; font-size:11px; font-weight:900; color:#FFC6DE; margin-top:4px; white-space:normal; line-height:1.35}
-.valk-card .valk-cond.ok{color:#8CF7C0}
-.valk-card.locked .valk-img{filter:brightness(.28) saturate(.25) contrast(1.3) blur(2.5px); transform:scale(1.04)}
-.valk-card.locked .valk-lock{position:absolute; left:21%; top:50%; transform:translate(-50%,-50%); font-size:30px; z-index:2; filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
-.valk-card.locked .valk-badge{filter:grayscale(.5); opacity:.85}
-.valk-card.locked .valk-name{color:#B98BB0}
+.bunny-card .spec-meta{background:linear-gradient(180deg,#240A20,#150512)}
+.spec-card .spec-name{display:block; font-family:Jua, sans-serif; font-size:14px; color:#FFE3F2; line-height:1.24; word-break:keep-all}
+.bunny-card .spec-name{color:#FFE9F6}
+.spec-card .spec-cond{display:block; font-size:10.5px; font-weight:900; color:#FFC6DE; white-space:normal; line-height:1.32}
+.spec-card .spec-cond.ok{color:#8CF7C0}
+.bunny-card .spec-cond.ok{color:#FFE7A8}
+.spec-card.locked .spec-img{filter:brightness(.28) saturate(.25) contrast(1.3) blur(2.5px); transform:scale(1.04)}
+.spec-card.locked .spec-lock{position:absolute; left:50%; top:37%; transform:translate(-50%,-50%); font-size:30px; z-index:2; filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.spec-card.locked .spec-badge{filter:grayscale(.5); opacity:.85}
+.spec-card.locked .spec-name{color:#B98BB0}
+.lb-img.gr-UR.bunny, .lb-video.gr-UR.bunny{border:3px solid transparent;
+  background:linear-gradient(#1E0A1A,#150510) padding-box, linear-gradient(120deg,#FFE9B8,#FF8FC8,#C7A6FF,#FFD9A0,#FF7EC0,#FFE9B8) border-box;
+  background-size:100% 100%, 260% 100%; animation:valkBorder 2.6s linear infinite;
+  box-shadow:0 0 0 2px rgba(255,225,200,.5), 0 0 34px rgba(255,120,190,.72), 0 0 66px rgba(255,220,160,.5)}
+.grade-badge.gr-UR.bunny{color:#4A0A2E; background:linear-gradient(90deg,#FFE9B8,#FF9AD0,#FFF1CC,#C7A6FF,#FFE9B8); background-size:250% 100%; animation:urBadge 1.6s linear infinite; letter-spacing:.04em}
 .encore-card.chain-cut.valk{background:linear-gradient(180deg, rgba(40,8,26,.98), rgba(14,4,12,.98)) padding-box,
     linear-gradient(120deg,#FF9EC4,#FFD9A0,#FF4F9A,#FFE9B8,#FF6BB5,#FF9EC4) border-box;
   background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
@@ -1307,10 +1319,24 @@ img{-webkit-user-drag:none}
 .encore-card.chain-cut.valk .encore-title{color:#FFF0F6; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(255,120,180,.95), 0 2px 0 rgba(50,4,24,.9)}
 .encore-card.chain-cut.valk .encore-name{color:#FFE3F2}
 .encore-card.chain-cut.valk .encore-skin{color:#3A0618; background:linear-gradient(90deg,#FFE9B8,#FF9EC4,#FFD9A0); box-shadow:0 2px 0 rgba(130,30,80,.55)}
+/* 🐇 클래식 바니 무대 디바 — 로즈-샴페인 컷인 */
+.encore-card.chain-cut.bunny{background:linear-gradient(180deg, rgba(40,8,26,.98), rgba(20,4,16,.98)) padding-box,
+    linear-gradient(120deg,#FFE9B8,#FF8FC8,#FFE3B0,#C7A6FF,#FF7EC0,#FFE9B8) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(36,0,22,.82), 0 0 46px rgba(255,120,180,.72), 0 0 76px rgba(255,225,170,.55)}
+.encore-card.chain-cut.bunny::before{background:conic-gradient(from 0deg, rgba(255,143,200,.36), rgba(255,227,176,.32), rgba(255,126,192,.34), rgba(199,166,255,.3), rgba(255,143,200,.36))}
+.encore-card.chain-cut.bunny .encore-badge{color:#4A0A2E; background:linear-gradient(90deg,#FFE9B8,#FF9AD0,#FFF1CC,#FF7EC0,#FFE9B8); background-size:220% 100%}
+.encore-card.chain-cut.bunny .encore-photo{border-color:transparent; background:linear-gradient(#1E0716,#1E0716) padding-box, linear-gradient(120deg,#FFE9B8,#FF8FC8,#C7A6FF,#FFD9A0) border-box}
+.encore-card.chain-cut.bunny .encore-title{color:#FFF0F6; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(255,140,190,.95), 0 2px 0 rgba(50,4,24,.9)}
+.encore-card.chain-cut.bunny .encore-name{color:#FFE3F2}
+.encore-card.chain-cut.bunny .encore-skin{color:#4A0A2E; background:linear-gradient(90deg,#FFE9B8,#FF9AD0,#FFD9A0); box-shadow:0 2px 0 rgba(130,30,80,.55)}
 @media (max-width:350px){
   .set-name{font-size:14px}
   .lb-live-btn{padding:0 10px; font-size:12.5px}
-  .valk-card .valk-name{font-size:14px}
+  .spec-card .spec-name{font-size:12.5px}
+  .spec-card .spec-badge{font-size:8.5px; padding:2px 5px 1px; max-width:calc(100% - 10px)}
+  .spec-card .spec-view{display:none}
+  .spec-card .spec-cond{font-size:9.5px}
 }
 @media (max-width:350px){
   .gal-filter-tab{font-size:13px}
@@ -1915,9 +1941,19 @@ var CHAIN_CUT_TIME = 3.0; // 연쇄 히든 첫 해금 컷인 표시 시간(초)
 var VALK_CHAIN_AT   = 20;      // 20연쇄 달성으로도 ⚔️ 사이버 발키리 디바 해금
 var VALK_CARD = {
   key: 'valk', img: 'assets/ch_valk.jpg', grade: 'UR', badge: '⚔️ SET MASTER', cls: 'valk',
+  liveVideo: 'assets/ch_valk_live.mp4', liveImg: 'assets/ch_valk_live.webp',
   title: '⚔️ 사이버 발키리 디바', en: 'CYBER VALKYRIE DIVA',
   hint: '🔥 연쇄 히든 세트 완성 또는 20연쇄 달성 시 해금', okTxt: '세트 완성 · 20연쇄',
   cutName: '세트 완성! ⚔️ 사이버 발키리 디바 해금', cutHint: '📸 화보 › 세트 도감에서 다시 보기'
+};
+// ── v9.0: 🐇 클래식 바니 무대 디바 (SPECIAL LIVE · 새 저장 키 없이 기존 chainGallery/setsClaimed 재사용) ──
+var BUNNY_SETS_AT   = 3;       // 🏆 세트 도감 3세트 완성으로도 🐇 클래식 바니 무대 디바 해금
+var BUNNY_CARD = {
+  key: 'bunny', img: 'assets/ch_bunny.jpg', grade: 'UR', badge: '🐇 SPECIAL LIVE', cls: 'bunny',
+  liveVideo: 'assets/ch_bunny_live.mp4', liveImg: 'assets/ch_bunny_live.webp',
+  title: '🐇 클래식 바니 무대 디바', en: 'CLASSIC BUNNY STAGE DIVA',
+  hint: '20연쇄 달성 또는 🏆 세트 도감 3세트 완성 시 해금', okTxt: '20연쇄 · 3세트 완성',
+  cutName: '🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
 };
 var SETS = [
   { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '현재 테마(여신/남신) 기본 화보 10 / 10' },
@@ -3105,7 +3141,11 @@ var state = {
   liveImgSrc: '',               // 현재 애니메이션 WebP 이미지(lbLiveImg)에 물린 경로 (해제 시 '')
   liveFailKey: '',              // 영상·WebP 모두 실패 → 정지 이미지로 폴백한 화보 키
   setsClaimed: [],              // 수령한 세트 보상 ID 목록 (영구 저장 fruitmerge.setsClaimed)
-  valkChain20: false            // 20연쇄 달성으로 발키리 디바 해금 (fruitmerge.chainGallery 'ch20')
+  valkChain20: false,           // 20연쇄 달성으로 발키리 디바 해금 (fruitmerge.chainGallery 'ch20')
+  // ── v9.0: 🐇 클래식 바니 무대 디바 (컷인만 메모리 상태 · 새 저장 키 없음) ──
+  bunnyCutShown: false,         // 이번 세션에 바니 해금 컷인을 이미 보여 줬는지
+  bunnyCutPending: false,       // 발키리 컷인 뒤에 바니 컷인을 이어서 보여 줄 예약
+  bunnyCutMsg: ''               // 예약된 바니 컷인 문구
 };
 
 // ── 동적 배열 ──
@@ -3470,6 +3510,8 @@ function chainRewardPass(x, y, critMul) {
   checkChainGalleryUnlock();
   // v8.4: 20연쇄 달성 시 ⚔️ 사이버 발키리 디바 UR 영구 해금 (처음 한 번만 컷인)
   checkValkChainUnlock();
+  // v9.0: 🐇 클래식 바니 무대 디바 해금 (20연쇄 또는 🏆 3세트 완성 · 컷인은 한 번만)
+  checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
   return res;
 }
 
@@ -4355,6 +4397,8 @@ function doGameOver(timeUp) {
   if (els.chainHud) els.chainHud.hidden = true;
   if (els.chainBanner) els.chainBanner.hidden = true;
   hideChainCut();
+  // v9.0: 게임 오버로 🏆 세트 도감 3세트가 완성됐으면 🐇 바니 해금 컷인 (처음 한 번만)
+  checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
   hideEncore(true);
   if (timeUp) sndTimeUp(); else sndGameOver();
   buzz([35, 50, 35]);
@@ -5378,6 +5422,9 @@ function loadSaved() {
   loadChainGallery();
   // v8.4: 🏆 세트 도감 보상 수령 기록 복원 (없는 키는 새로 쓰지 않음)
   loadSetsClaimed();
+  // v9.0: 🐇 바니 해금 컷인은 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
+  state.bunnyCutPending = false; state.bunnyCutMsg = '';
+  state.bunnyCutShown = bunnyUnlocked();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -5771,6 +5818,8 @@ function collectMyPhotos() {
   for (i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) out.push({ kind: 'chain', cIdx: i });
   // v8.4: ⚔️ 사이버 발키리 디바 (해금 시 내 화보 목록 맨 끝에 합류)
   if (valkUnlocked()) out.push({ kind: 'valk' });
+  // v9.0: 🐇 클래식 바니 무대 디바 (해금 시 발키리 바로 뒤에 합류)
+  if (bunnyUnlocked()) out.push({ kind: 'bunny' });
   return out;
 }
 // 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
@@ -5782,6 +5831,7 @@ function myPhotoCount() {
   for (i = 0; i < SUMMER_RESORT.length; i++) if (worldUnlocked(SUMMER_RESORT[i])) n++;
   for (i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) n++;
   if (valkUnlocked()) n++;
+  if (bunnyUnlocked()) n++;
   return n;
 }
 // 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
@@ -5866,9 +5916,26 @@ function slideItemView(it) {
       sub: '⚔️ SET MASTER · ' + vk.en + ' · ' + (setClaimed('chain_hidden') ? '🔥 연쇄 히든 세트 완성 보상' : '20연쇄 달성 해금') + ' · ' + vk.badge,
       col: '⚔️ 세트 마스터',
       cond: setClaimed('chain_hidden') ? '연쇄 히든 세트 완성' : '20연쇄 달성',
-      live: false,
-      liveVideo: '',
-      liveImg: ''
+      live: true,
+      liveVideo: vk.liveVideo || '',
+      liveImg: vk.liveImg || ''
+    };
+  }
+  // v9.0: 🐇 클래식 바니 무대 디바 (SPECIAL LIVE)
+  if (it.kind === 'bunny') {
+    var bn = BUNNY_CARD;
+    return {
+      key: 'bunny',
+      img: bn.img, imgCls: 'lb-img gr-UR bunny', alt: bn.title,
+      gradeText: 'UR', gradeCls: 'grade-badge gr-UR bunny lb-grade',
+      badge: bn.badge, badgeCls: 'grade-badge gr-UR bunny',
+      title: bn.title,
+      sub: '🐇 SPECIAL LIVE · ' + bn.en + ' · 20연쇄 달성 또는 🏆 3세트 완성 해금 · ' + bn.badge,
+      col: '🐇 스페셜 LIVE',
+      cond: '20연쇄 · 3세트 완성',
+      live: true,
+      liveVideo: bn.liveVideo || '',
+      liveImg: bn.liveImg || ''
     };
   }
   return null;
@@ -6371,6 +6438,7 @@ function loadChainGallery() {
   state.chainGallery = { ch5: false, ch10: false, ch15: false };
   state.valkChain20 = false;
   state.chainCutT = -1; state.chainCutKey = '';
+  state.bunnyCutShown = false; state.bunnyCutPending = false; state.bunnyCutMsg = '';
   if (els.chainCutVeil) els.chainCutVeil.hidden = true;
   try {
     var raw = sget(K8.chainGallery);
@@ -6470,6 +6538,16 @@ function hideChainCut() {
   state.chainCutT = -1;
   state.chainCutKey = '';
   if (els.chainCutVeil) els.chainCutVeil.hidden = true;
+  // v9.0: 발키리/연쇄 컷인 뒤에 예약된 🐇 바니 컷인이 있으면 이어서 보여 준다
+  if (state.bunnyCutPending) {
+    var bmsg = state.bunnyCutMsg || BUNNY_CARD.cutName;
+    state.bunnyCutPending = false;
+    state.bunnyCutMsg = '';
+    if (!state.bunnyCutShown && bunnyUnlocked()) {
+      state.bunnyCutShown = true;
+      showChainCut(bunnyCutDef(bmsg));
+    }
+  }
 }
 // 연쇄 달성 시 연쇄 히든 화보 영구 해금 (처음 한 번만 컷인 + 저장)
 function checkChainGalleryUnlock() {
@@ -6558,6 +6636,30 @@ function valkCutDef(cutName) {
   return { key: 'valk', cls: 'valk', badge: VALK_CARD.badge, img: VALK_CARD.img, title: VALK_CARD.title,
     cutName: cutName || VALK_CARD.cutName, cutHint: VALK_CARD.cutHint };
 }
+// v9.0: 🐇 클래식 바니 무대 디바 해금: 20연쇄(valkChain20/chainCount, 기존 ch20 재사용) OR 🏆 세트 도감 3세트 보상 수령 (기존 setsClaimed 재사용 · 새 저장 키 없음)
+function bunnyUnlocked() {
+  if (state.valkChain20) return true;
+  if (state.chainCount >= VALK_CHAIN_AT) return true;
+  if (state.setsClaimed && state.setsClaimed.length >= BUNNY_SETS_AT) return true;
+  return false;
+}
+function bunnyCutDef(cutName) {
+  return { key: 'bunny', cls: 'bunny', badge: BUNNY_CARD.badge, img: BUNNY_CARD.img, title: BUNNY_CARD.title,
+    cutName: cutName || BUNNY_CARD.cutName, cutHint: BUNNY_CARD.cutHint };
+}
+// 🐇 바니 첫 해금 순간 로즈-샴페인 컷인 (다른 컷인이 떠 있으면 닫힐 때 이어서 표시)
+function checkBunnyUnlock(cutName) {
+  if (!bunnyUnlocked()) return false;
+  if (state.bunnyCutShown || state.bunnyCutPending) return false;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'bunny') {
+    state.bunnyCutPending = true;
+    state.bunnyCutMsg = cutName || BUNNY_CARD.cutName;
+    return false;
+  }
+  state.bunnyCutShown = true;
+  showChainCut(bunnyCutDef(cutName || BUNNY_CARD.cutName));
+  return true;
+}
 // 20연쇄 달성 첫 순간: 영구 해금 저장(fruitmerge.chainGallery 'ch20') + 로즈골드/네온 컷인
 function checkValkChainUnlock() {
   if (state.chainCount < VALK_CHAIN_AT) return false;
@@ -6566,6 +6668,11 @@ function checkValkChainUnlock() {
   saveChainGallery();
   if (state.modal === 'gallery') renderGallery();
   showChainCut(valkCutDef('20연쇄 달성! ⚔️ 사이버 발키리 디바 해금'));
+  // v9.0: 같은 순간 🐇 바니도 해금 → 발키리 컷인이 닫힐 때 바니 컷인을 이어서
+  if (!state.bunnyCutShown && bunnyUnlocked()) {
+    state.bunnyCutPending = true;
+    state.bunnyCutMsg = '20연쇄 달성! 🐇 클래식 바니 무대 디바 해금';
+  }
   return true;
 }
 function showSetNotice(text) {
@@ -6632,6 +6739,8 @@ function claimSet(id) {
   addCherry(def.reward);
   var gotValk = (id === 'chain_hidden');
   if (gotValk) showChainCut(valkCutDef(VALK_CARD.cutName));
+  // v9.0: 🏆 3세트 완성 보상 시 🐇 바니 해금 컷인 (발키리 컷인이 떠 있으면 닫힐 때 이어서)
+  checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
   showSetNotice('🎉 ' + def.label + ' 완성! +' + def.reward + '🍒 · 칭호 「' + def.title + '」 획득' + (gotValk ? ' · ⚔️ 사이버 발키리 디바 해금!' : ''));
   spawnSetConfetti();
   renderGallery();
@@ -6650,29 +6759,37 @@ function onSetListClick(e) {
     t = t.parentNode;
   }
 }
-// ⚔️ 사이버 발키리 디바 쇼케이스 카드 (전체 도감 · 연쇄 히든 바로 아래)
-function valkCardHtml() {
-  var un = valkUnlocked();
+// v9.0: 👑 스페셜 · 마스터 쇼케이스 카드 공통 마크업 (⚔️ 발키리 · 🐇 바니 — 둘 다 LIVE 2D)
+function specCardHtml(card, un, kind, viewHtml, lockHint) {
+  var liveTag = '<span class="live-badge spec-live" aria-label="LIVE 2D 움직이는 화보"><i></i>LIVE</span>';
   if (un) {
-    return '<button type="button" class="valk-card on" data-valk="1" aria-label="' + VALK_CARD.title + ' ' + VALK_CARD.badge + ' 크게 보기">' +
-      '<span class="valk-badge">' + VALK_CARD.badge + '</span>' +
-      '<img class="valk-img" src="' + VALK_CARD.img + '" alt="' + VALK_CARD.title + '" draggable="false">' +
-      '<span class="valk-view">크게 보기</span>' +
-      '<span class="valk-meta"><span class="valk-name">' + VALK_CARD.title + '</span>' +
-      '<span class="valk-cond ok">✓ ' + VALK_CARD.okTxt + '</span></span></button>';
+    return '<button type="button" class="spec-card ' + card.cls + '-card on" data-' + kind + '="1" aria-label="' + card.title + ' ' + card.badge + ' 크게 보기">' +
+      '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
+      '<img class="spec-img" src="' + card.img + '" alt="' + card.title + '" draggable="false">' +
+      '<span class="spec-view">보기</span>' +
+      '<span class="spec-meta"><span class="spec-name">' + card.title + '</span>' +
+      '<span class="spec-cond ok">✓ ' + card.okTxt + '</span></span></button>';
   }
-  return '<div class="valk-card locked" data-valk-locked="1" role="img" aria-label="' + VALK_CARD.title + ' 잠금 · ' + VALK_CARD.hint + '">' +
-    '<span class="valk-badge">' + VALK_CARD.badge + '</span>' +
-    '<img class="valk-img" src="' + VALK_CARD.img + '" alt="" aria-hidden="true" draggable="false">' +
-    '<span class="valk-lock" aria-hidden="true">🔒</span>' +
-    '<span class="valk-meta"><span class="valk-name">???</span>' +
-    '<span class="valk-cond">🔒 ' + VALK_CARD.hint + '</span></span></div>';
+  return '<div class="spec-card ' + card.cls + '-card locked" data-' + kind + '-locked="1" role="img" aria-label="' + card.title + ' 잠금 · ' + lockHint + '">' +
+    '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
+    '<img class="spec-img" src="' + card.img + '" alt="" aria-hidden="true" draggable="false">' +
+    '<span class="spec-lock" aria-hidden="true">🔒</span>' +
+    '<span class="spec-meta"><span class="spec-name">???</span>' +
+    '<span class="spec-cond">🔒 ' + lockHint + '</span></span></div>';
+}
+// ⚔️ 사이버 발키리 디바 쇼케이스 카드 (v9.0: 스페셜 · 마스터 쇼케이스 왼쪽 · LIVE)
+function valkCardHtml() {
+  return specCardHtml(VALK_CARD, valkUnlocked(), 'valk', '', VALK_CARD.hint);
+}
+// 🐇 클래식 바니 무대 디바 쇼케이스 카드 (v9.0: 스페셜 · 마스터 쇼케이스 오른쪽 · SPECIAL LIVE)
+function bunnyCardHtml() {
+  return specCardHtml(BUNNY_CARD, bunnyUnlocked(), 'bunny', '', BUNNY_CARD.hint);
 }
 function valkSectionHtml() {
   var h = '';
-  h += '<div class="world-block valk-block">';
-  h += '<div class="master-sub valk"><span>⚔️ 세트 마스터 (UR)</span><small>' + (valkUnlocked() ? '해금 ✓' : '연쇄 히든 세트 완성 · 20연쇄') + '</small></div>';
-  h += '<div class="valk-grid" role="group" aria-label="세트 마스터 UR 카드 1종">' + valkCardHtml() + '</div></div>';
+  h += '<div class="world-block special-block">';
+  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>⚔️ 발키리 · 🐇 바니 LIVE</small></div>';
+  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 2종">' + valkCardHtml() + bunnyCardHtml() + '</div></div>';
   return h;
 }
 function openValkPreview() {
@@ -6680,6 +6797,17 @@ function openValkPreview() {
   var list = collectMyPhotos();
   var pos = -1;
   for (var i = 0; i < list.length; i++) if (list[i].kind === 'valk') { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
+}
+// v9.0: 🐇 클래식 바니 무대 디바 카드 탭 → 전체화면 LIVE 슬라이드 뷰어
+function openBunnyPreview() {
+  if (!bunnyUnlocked()) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'bunny') { pos = i; break; }
   if (pos < 0) return false;
   var ok = openSlideViewer(list, pos);
   if (ok) sndEncore();
@@ -6909,6 +7037,12 @@ function onMasterRowClick(e) {
       return;
     }
     if (t.dataset && t.dataset.valkLocked !== undefined) { sndUi(); return; }
+    // v9.0: 🐇 클래식 바니 무대 디바 카드 탭
+    if (t.dataset && t.dataset.bunny !== undefined) {
+      if (bunnyUnlocked()) openBunnyPreview(); else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.bunnyLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -8596,6 +8730,14 @@ if (typeof window !== 'undefined') {
       clearLiveImg: clearLiveImg, liveVideoFor: liveVideoFor,
       valkUnlocked: valkUnlocked, checkValkChainUnlock: checkValkChainUnlock, openValkPreview: openValkPreview, valkCardHtml: valkCardHtml,
       valkSectionHtml: valkSectionHtml, valkCutDef: valkCutDef,
+      // v9.0: 🐇 클래식 바니 무대 디바 SPECIAL LIVE · 👑 스페셜 · 마스터 쇼케이스
+      bunnyUnlocked: bunnyUnlocked, checkBunnyUnlock: checkBunnyUnlock, openBunnyPreview: openBunnyPreview, bunnyCardHtml: bunnyCardHtml,
+      bunnyCutDef: bunnyCutDef, specCardHtml: specCardHtml, BUNNY_CARD: BUNNY_CARD, BUNNY_SETS_AT: BUNNY_SETS_AT, VALK_CARD: VALK_CARD,
+      getV90State: function () {
+        return { bunny: bunnyUnlocked(), valk: valkUnlocked(), bunnyCutShown: !!state.bunnyCutShown, bunnyCutPending: !!state.bunnyCutPending,
+          bunnyCutMsg: state.bunnyCutMsg || '', chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT, setsDone: setsCompletedCount(),
+          setsClaimed: state.setsClaimed.slice(), valk20: state.valkChain20, liveOn: state.liveOn, liveWebp: !!state.liveWebp };
+      },
       SETS: SETS, setDef: setDef, setProgress: setProgress, setCompleted: setCompleted, setsCompletedCount: setsCompletedCount,
       claimSet: claimSet, setClaimed: setClaimed, loadSetsClaimed: loadSetsClaimed, saveSetsClaimed: saveSetsClaimed,
       renderSetsPane: renderSetsPane, setCardHtml: setCardHtml, onSetListClick: onSetListClick, spawnSetConfetti: spawnSetConfetti,

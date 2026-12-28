@@ -960,6 +960,105 @@ img{-webkit-user-drag:none}
   .cherry-pill{padding:0 8px 0 6px}
   .cherry-pill b{font-size:14px}
 }
+/* ── v8.1: 🔥 연쇄 업그레이드(연쇄 크리) · 5연쇄/10연쇄 보상 배너 ── */
+.chain-hud{position:absolute; right:8px; top:34px; z-index:3; pointer-events:none; display:flex; align-items:center; gap:4px;
+  background:linear-gradient(90deg,#FFF0B8,#FFC94D); color:#7A3B00; border:2px solid #fff; border-radius:999px;
+  padding:3px 9px 3px 7px; font-family:Jua,Pretendard,sans-serif; font-size:13.5px; line-height:1.15; white-space:nowrap;
+  box-shadow:0 3px 0 rgba(190,110,0,.55), 0 0 12px rgba(255,190,60,.55); animation:chainHudPulse .4s ease-in-out infinite alternate}
+.chain-hud[hidden]{display:none}
+.chain-hud .ch-ico{font-size:13px; line-height:1}
+.chain-hud b{font-weight:400}
+.chain-hud.mega{background:linear-gradient(90deg,#FF4FD8,#FF9F1C 35%,#FFE14D 55%,#7C6BFF); color:#fff; text-shadow:0 1px 0 rgba(70,10,90,.55);
+  box-shadow:0 3px 0 rgba(110,40,170,.6), 0 0 16px rgba(255,79,216,.7)}
+.chain-hud .ch-bar{flex:0 0 34px; width:34px; height:6px; border-radius:999px; background:rgba(120,60,0,.22); overflow:hidden}
+.chain-hud .ch-bar em{display:block; height:100%; width:100%; border-radius:999px; background:#E4475E}
+.chain-hud.mega .ch-bar{background:rgba(255,255,255,.35)}
+.chain-hud.mega .ch-bar em{background:#fff}
+@keyframes chainHudPulse{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.06) rotate(1deg)}}
+.chain-banner{position:absolute; left:50%; top:92px; transform:translateX(-50%); z-index:5; pointer-events:none;
+  width:max-content; max-width:calc(100% - 20px); padding:10px 16px 9px; border-radius:20px; text-align:center;
+  border:3px solid #fff; animation:chainBannerIn .36s cubic-bezier(.2,1.7,.4,1) both}
+.chain-banner[hidden]{display:none}
+.chain-banner b{display:block; font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:24px; line-height:1.15; letter-spacing:.01em}
+.chain-banner span{display:block; margin-top:2px; font-size:12.5px; font-weight:900; line-height:1.35; word-break:keep-all}
+.chain-banner.crit5{background:linear-gradient(180deg,#FFE58A 0%,#FFB12E 55%,#FF7A2E 100%); color:#6B2E00;
+  box-shadow:0 6px 0 #C96A14, 0 0 26px rgba(255,170,40,.75)}
+.chain-banner.crit10{background:linear-gradient(120deg,#3DE1FF 0%,#7C6BFF 28%,#FF4FD8 52%,#FFE14D 78%,#3DE1FF 100%);
+  background-size:220% 100%; animation:chainBannerIn .36s cubic-bezier(.2,1.7,.4,1) both, chainBannerShift 1.1s linear infinite;
+  color:#fff; text-shadow:0 2px 0 rgba(40,10,90,.55); box-shadow:0 6px 0 #5B34B8, 0 0 30px rgba(124,107,255,.8), 0 0 46px rgba(255,79,216,.55)}
+@keyframes chainBannerIn{0%{transform:translateX(-50%) translateY(-12px) scale(.62) rotate(-3deg); opacity:0}
+  60%{transform:translateX(-50%) translateY(0) scale(1.08) rotate(1deg); opacity:1}100%{transform:translateX(-50%) scale(1) rotate(0); opacity:1}}
+@keyframes chainBannerShift{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.start-chain-tip{margin:0 0 10px; padding:6px 8px; border-radius:13px; background:#FFF3D6; border:1.5px solid #F2C66B;
+  font-size:10.5px; font-weight:800; color:#8A4A12; line-height:1.45; word-break:keep-all}
+.start-chain-tip b{color:#C026D3; font-weight:900}
+/* 연쇄 활성 중: 연쇄 HUD(우상단)가 콤보·피버 필을 대신해 상단을 깔끔하게 유지 · 토스트는 연쇄 배너와 겹치지 않게 아래쪽으로 */
+.stage.chain-on .combo-pill, .stage.chain-on .fever-pill{opacity:0}
+.stage.chain-on .toast{top:auto; bottom:52px}
+@media (max-width:350px){
+  .chain-hud{font-size:11.5px; padding:2px 7px 2px 5px}
+  .chain-hud .ch-bar{display:none}
+  .chain-banner b{font-size:20px}
+  .chain-banner span{font-size:11.5px}
+  .mult-pill, .gold-pill, .fever-pill{font-size:12px; padding:2px 6px 1px}
+}
+/* ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 전용) ── */
+.master-sub.chain{border-color:#C084FC; background:linear-gradient(90deg,#1B0B2E,#3B1263 40%,#7A1FA2 70%,#FFB52E); color:#FFF3D6;
+  box-shadow:0 2px 0 rgba(60,20,100,.45), 0 0 14px rgba(192,132,252,.4)}
+.master-sub.chain small{color:#FFE27A}
+.chain-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin:0 0 10px}
+.chain-card{position:relative; display:block; width:100%; text-align:left; border-radius:14px; overflow:hidden; padding:0;
+  background:#150A24; border:2px solid #FFD34E; box-shadow:0 3px 0 #9A7A14, 0 0 14px rgba(255,210,90,.3)}
+.chain-card.ch10{border-color:#7CE0FF; box-shadow:0 3px 0 #2A6E9A, 0 0 16px rgba(124,224,255,.45)}
+.chain-card:active{transform:translateY(2px); box-shadow:0 1px 0 #9A7A14}
+.chain-card .chain-img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#0D0618}
+.chain-card .chain-badge{position:absolute; left:5px; top:5px; z-index:2; max-width:calc(100% - 10px); overflow:hidden; text-overflow:ellipsis;
+  font-family:Barlow Condensed, Jua, sans-serif; font-size:9px; font-weight:900; padding:2px 6px 1px; border-radius:999px; white-space:nowrap;
+  color:#3A1E00; background:linear-gradient(90deg,#FFE27A,#FFD34E,#FFF6C8,#FFB52E); box-shadow:0 1px 3px rgba(60,20,0,.5)}
+.chain-card.ch10 .chain-badge{color:#fff; background:linear-gradient(90deg,#3DE1FF,#7C6BFF 45%,#FF4FD8 80%,#FFE14D); text-shadow:0 1px 0 rgba(30,10,80,.6)}
+.chain-card .chain-view{position:absolute; right:5px; top:5px; z-index:2; background:rgba(255,248,234,.94); color:#4A1E6E; font-size:9px; font-weight:900;
+  padding:2px 5px; border-radius:999px; box-shadow:0 1px 3px rgba(20,5,40,.4); white-space:nowrap}
+.chain-card .chain-meta{display:block; padding:5px 7px 6px; background:#1A0D2E}
+.chain-card.ch10 .chain-meta{background:#0B1424}
+.chain-card .chain-name{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; word-break:keep-all;
+  min-height:31px; font-family:Jua,sans-serif; font-size:12.5px; color:#FFE9A8; line-height:1.22; overflow:hidden}
+.chain-card.ch10 .chain-name{color:#DFF6FF}
+.chain-card .chain-cond{display:block; font-size:10.5px; font-weight:800; color:#C9A85E; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chain-card .chain-cond.ok{color:#7CF0B0}
+.chain-card.ch10 .chain-cond{color:#8FD0F0}
+.chain-card.ch10 .chain-cond.ok{color:#9CF7FF}
+.chain-card.locked .chain-img{filter:brightness(.26) saturate(.2) contrast(1.3) blur(2.5px); transform:scale(1.04)}
+.chain-card.locked .chain-lock{position:absolute; left:50%; top:36%; transform:translate(-50%,-50%); font-size:30px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.chain-card.locked .chain-badge{filter:grayscale(.5); opacity:.85}
+.chain-card.locked .chain-name{color:#9A86B8}
+.lb-img.gr-UR.chain{border:3px solid transparent; background:linear-gradient(#150A24,#150A24) padding-box, linear-gradient(120deg,#FFD34E,#FF7EE0,#7CE0FF,#FFE97A,#FFD34E) border-box; box-shadow:0 0 0 2px rgba(255,230,160,.45), 0 0 34px rgba(255,190,60,.7), 0 0 60px rgba(190,120,255,.45)}
+.lb-img.gr-EX.chain{border:3px solid transparent; background:linear-gradient(#06101C,#06101C) padding-box, linear-gradient(120deg,#3DE1FF,#7C6BFF,#FF4FD8,#FFE14D,#3DE1FF) border-box; box-shadow:0 0 0 2px rgba(180,240,255,.5), 0 0 34px rgba(90,200,255,.75), 0 0 66px rgba(255,79,216,.5)}
+.grade-badge.gr-UR.chain{color:#3A1E00; background:linear-gradient(90deg,#FFE27A,#FFD34E,#FFF6C8,#FFB52E,#FFE27A); background-size:250% 100%; animation:urBadge 1.8s linear infinite; text-shadow:none; letter-spacing:.02em}
+.grade-badge.gr-EX.chain{color:#fff; background:linear-gradient(90deg,#3DE1FF,#7C6BFF 40%,#FF4FD8 75%,#FFE14D); background-size:250% 100%; animation:urBadge 1.6s linear infinite; text-shadow:0 1px 0 rgba(30,10,80,.55); letter-spacing:.04em}
+/* 연쇄 히든 첫 해금 컷인 (encore 컷인 스타일 확장) */
+.encore-veil.chain-cut-veil{z-index:66; background:radial-gradient(circle at 50% 42%, rgba(20,6,44,.8) 0%, rgba(8,3,20,.64) 62%, rgba(6,2,16,.46) 100%)}
+.encore-card.chain-cut.ch5{background:linear-gradient(180deg, rgba(28,12,58,.97), rgba(10,5,26,.97)) padding-box,
+    linear-gradient(120deg,#FFD34E,#FF7EE0,#7CE0FF,#FFE97A,#FF7EE0,#FFD34E) border-box;
+  background-size:100% 100%, 280% 100%; box-shadow:0 18px 52px rgba(10,0,30,.65), 0 0 38px rgba(255,120,220,.55), 0 0 60px rgba(255,210,90,.35)}
+.encore-card.chain-cut.ch5::before{background:conic-gradient(from 0deg, rgba(255,210,90,.3), rgba(255,120,220,.3), rgba(90,220,255,.26), rgba(255,235,110,.32), rgba(255,210,90,.3))}
+.encore-card.chain-cut.ch5 .encore-photo{border-color:transparent; background:linear-gradient(#1B0B2E,#1B0B2E) padding-box, linear-gradient(120deg,#FFD34E,#FF7EE0,#7CE0FF,#FFE97A) border-box}
+.encore-card.chain-cut.ch5 .encore-title{color:#FFF2C4; text-shadow:0 0 12px rgba(255,190,90,.85), 0 2px 0 rgba(40,10,70,.8)}
+.encore-card.chain-cut.ch5 .encore-name{color:#F6E4FF}
+.encore-card.chain-cut.ch5 .encore-skin{color:#3A1650; background:linear-gradient(90deg,#FFE98A,#FFD0F4,#B8E8FF)}
+.encore-card.chain-cut.ch10{background:linear-gradient(180deg, rgba(8,20,38,.98), rgba(18,4,34,.98)) padding-box,
+    linear-gradient(120deg,#3DE1FF,#7C6BFF,#FF4FD8,#FFE14D,#3DE1FF) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(0,5,25,.8), 0 0 44px rgba(61,225,255,.65), 0 0 70px rgba(255,79,216,.5)}
+.encore-card.chain-cut.ch10::before{background:conic-gradient(from 0deg, rgba(61,225,255,.34), rgba(124,107,255,.3), rgba(255,79,216,.32), rgba(255,225,77,.28), rgba(61,225,255,.34))}
+.encore-card.chain-cut.ch10 .encore-photo{border-color:transparent; background:linear-gradient(#06101C,#06101C) padding-box, linear-gradient(120deg,#3DE1FF,#7C6BFF,#FF4FD8,#FFE14D) border-box}
+.encore-card.chain-cut.ch10 .encore-title{color:#E8FBFF; text-shadow:0 0 14px rgba(61,225,255,.9), 0 2px 0 rgba(5,20,60,.85)}
+.encore-card.chain-cut.ch10 .encore-name{color:#D8F0FF}
+.encore-card.chain-cut.ch10 .encore-skin{color:#06101C; background:linear-gradient(90deg,#3DE1FF,#B8F4FF,#FF9EE6); box-shadow:0 2px 0 rgba(20,60,120,.6)}
+@keyframes chainCutShock{0%{transform:scale(.55) rotate(-6deg); opacity:0}
+  45%{transform:scale(1.12) rotate(2deg) translateX(4px); opacity:1}
+  62%{transform:scale(1.04) rotate(-2deg) translateX(-3px)}
+  78%{transform:scale(1.02) rotate(1deg) translateX(2px)}
+  100%{transform:scale(1) rotate(0) translateX(0); opacity:1}}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1035,6 +1134,8 @@ img{-webkit-user-drag:none}
     <div class="gold-pill" id="goldPill" hidden>🔥 GOLD RUSH ×3<small id="goldSec">10.0s</small></div>
     <div class="mult-pill" id="multBadge" hidden><span id="multTxt">×5 SUPERNOVA</span></div>
     <div class="combo-pill" id="comboPill" hidden aria-live="polite">2 COMBO!</div>
+    <div class="chain-hud" id="chainHud" hidden aria-live="polite"><span class="ch-ico" aria-hidden="true">🔥</span><b id="chainHudTxt">2연쇄 CRIT ×1.5</b><i class="ch-bar" aria-hidden="true"><em id="chainHudFill"></em></i></div>
+    <div class="chain-banner" id="chainBanner" hidden role="status" aria-live="polite"><b id="chainBannerTitle">🔥 5연쇄 달성!</b><span id="chainBannerSub"></span></div>
     <div class="fever-pill" id="feverPill" hidden>🔥 FEVER ×2<small id="feverSec">7.0s</small></div>
     <div class="tip" id="tip">손가락으로 위치를 옮기고 놓으면 쏙! 같은 과일끼리 합쳐져요</div>
     <div class="toast" id="toast" hidden></div>
@@ -1077,12 +1178,28 @@ img{-webkit-user-drag:none}
   </button>
 </div>
 
+<div class="encore-veil chain-cut-veil" id="chainCutVeil" hidden role="status" aria-live="polite" aria-label="연쇄 히든 화보 해금 컷인">
+  <button type="button" class="encore-card chain-cut" id="chainCutCard" aria-label="연쇄 히든 화보 컷인 닫기">
+    <span class="encore-badge" id="chainCutBadge">👑 CHAIN UR</span>
+    <span class="encore-photo">
+      <img id="chainCutImg" alt="" src="" draggable="false">
+      <span class="encore-holo" aria-hidden="true"></span>
+      <span class="encore-sheen" aria-hidden="true"></span>
+    </span>
+    <span class="encore-title" id="chainCutTitle">👑 5연쇄 · 별빛 왕좌 여제</span>
+    <span class="encore-name" id="chainCutName">5연쇄 달성! 연쇄 전용 히든 화보 해금</span>
+    <span class="encore-skin" id="chainCutHint">📸 화보 › 연쇄 히든에서 다시 보기</span>
+    <span class="encore-hint">탭해서 닫기</span>
+  </button>
+</div>
+
 <div class="start-veil" id="startVeil" role="dialog" aria-modal="true" aria-labelledby="startTitle">
   <section class="start-card">
     <img class="start-icon" src="assets/app_icon.png" alt="과일 머지" width="96" height="96" draggable="false">
     <h2 id="startTitle">과일 머지</h2>
     <p class="start-tagline">몽글몽글 과일을 쏙쏙 합쳐<br>수박을 만들어 보세요!</p>
-    <div class="start-pills" aria-hidden="true"><span>🍉 수박 만들기</span><span>🌈 특수 과일</span><span>🎯 돌발 미션</span><span>⚡ ×10 갓모드</span></div>
+    <div class="start-pills" aria-hidden="true"><span>🍉 수박 만들기</span><span>🌈 특수 과일</span><span>🎯 돌발 미션</span><span>⚡ ×10 갓모드</span><span>🔥 연쇄 CRIT</span></div>
+    <p class="start-chain-tip">🔥 <b>연쇄 CRIT</b> 2~4연쇄 ×1.5~2.5 · <b>5연쇄+</b> MEGA ×3.0<br><b>5연쇄</b> +30🍒·특수과일 · <b>10연쇄</b> +100🍒·특수과일·타임 +5초</p>
     <p class="start-label">아이돌 화보</p>
     <div class="theme-row" role="group" aria-label="아이돌 화보 선택">
       <button type="button" class="theme-btn on" id="startThemeFemale" data-theme="female" aria-pressed="true">👩 여신 화보</button>
@@ -1286,6 +1403,18 @@ var DROP_COOLDOWN   = 0.45;   // 투하 쿨다운(초)
 var DEADLINE_TIME   = 2.2;    // 데드라인 위 체류 허용 시간(초)
 var COMBO_WINDOW    = 1.15;   // 연쇄 머지 콤보 유지 시간(초)
 var COMBO_CAP       = 5;      // 콤보 배수 상한
+// ── v8.1: 🔥 연쇄 업그레이드(연쇄 크리) · 5연쇄/10연쇄 보상 ──
+var CHAIN_WINDOW       = 2.0;   // 연쇄 유지 시간(초) — 머지할 때마다 처음부터 갱신
+var CHAIN_CRIT_MULS    = [1, 1.5, 2, 2.5, 3]; // 1연쇄 ×1.0 → 2연쇄 ×1.5 → 3연쇄 ×2.0 → 4연쇄 ×2.5 → 5연쇄+ ×3.0
+var CHAIN_MEGA_AT      = 5;     // 5연쇄 이상 MEGA CRIT
+var CHAIN5_AT          = 5;     // 5연쇄 마일스톤 보상
+var CHAIN10_AT         = 10;    // 10연쇄 마일스톤 보상
+var CHAIN5_BONUS       = 500;   // 5연쇄 보너스 기본 점수(× 현재 배수 × 크리 배수 → 기본 +1,500점)
+var CHAIN5_CHERRY      = 30;    // 5연쇄 +30🍒
+var CHAIN10_BONUS      = 5000;  // 10연쇄 보너스 점수
+var CHAIN10_CHERRY     = 100;   // 10연쇄 +100🍒
+var CHAIN10_TIME_BONUS = 5;     // 10연쇄 타임어택 +5초
+var CHAIN_BANNER_TIME  = 2.2;   // 5/10연쇄 배너 표시 시간(초)
 var WATERMELON_BONUS = 4000;  // 수박 2개 대폭발 보너스
 var GRAVITY         = 2400;   // px/s² (s 스케일 곱) — v3: 시원하게 떨어지도록 상향
 var H_STEP          = 1 / 120; // 고정 물리 스텝
@@ -1436,6 +1565,16 @@ var SUMMER_RESORT = [
   { key: 'male',   kind: 'summer', flag: '☀️', name: '인피니티풀 리넨 셔츠',     img: 'assets/s_male.jpg',   cond: 'melons', need: 2,    condTxt: '수박 2개' },
   { key: 'splash', kind: 'summer', flag: '🌊', name: '역동 썸머 스플래시',       img: 'assets/s_splash.jpg', cond: 'bestTA', need: 5000, condTxt: '타임어택 5,000점' }
 ];
+// ── v8.1: 🔥 연쇄 히든 화보 2종 (5연쇄 · 10연쇄 달성 전용) — 새 저장 키 fruitmerge.chainGallery ──
+var CHAIN_GALLERY = [
+  { key: 'ch5',  need: 5,  img: 'assets/ch_5.jpg',  grade: 'UR', badge: '👑 CHAIN UR', cls: 'ch5',
+    title: '👑 5연쇄 · 별빛 왕좌 여제', en: 'STARLIGHT THRONE EMPRESS',
+    hint: '5연쇄 달성 시 해금', okTxt: '5연쇄 달성', cutName: '5연쇄 달성! 연쇄 전용 히든 화보 해금', cutHint: '📸 화보 › 연쇄 히든에서 다시 보기' },
+  { key: 'ch10', need: 10, img: 'assets/ch_10.jpg', grade: 'EX', badge: '💎 CHAIN EX', cls: 'ch10',
+    title: '💎 10연쇄 · 프리즘 섀터', en: 'PRISM SHATTER',
+    hint: '10연쇄 달성 시 해금', okTxt: '10연쇄 달성', cutName: '10연쇄 달성! 연쇄 전용 히든 화보 해금', cutHint: '📸 화보 › 연쇄 히든에서 다시 보기' }
+];
+var CHAIN_CUT_TIME = 3.0; // 연쇄 히든 첫 해금 컷인 표시 시간(초)
 var ENCORE_TIME = 2.8; // 홀로그램 앙콜 컷인 표시 시간(초)
 var MAX_SPECIAL_CHAIN = 4;
 
@@ -1486,7 +1625,8 @@ var K8 = {
   cherry:  'fruitmerge.cherry',   // 앵두 코인 잔액(정수 문자열)
   inv:     'fruitmerge.inv',      // 보유 소모성 아이템 JSON {shuffle,hammer,rainbow,bomb}
   adDay:   'fruitmerge.adDay',    // 체험 광고 보상을 받은 날짜 'YYYY-MM-DD'
-  adCount: 'fruitmerge.adCount'   // 그날 받은 광고 보상 횟수(하루 최대 3회)
+  adCount: 'fruitmerge.adCount',  // 그날 받은 광고 보상 횟수(하루 최대 3회)
+  chainGallery: 'fruitmerge.chainGallery' // v8.1: 연쇄 히든 화보 해금 JSON 배열 (예: ["ch5","ch10"])
 };
 var CHERRY_WELCOME      = 300;   // 첫 방문 웰컴 앵두(한 번만 · 기존 잔액은 절대 덮어쓰지 않음)
 var CHERRY_WATERMELON   = 30;    // 수박 완성 머지 보상
@@ -1703,6 +1843,37 @@ function sndEncore() {
   }
   noise(0.45, 0.06, 0.1, 7600, 0.5);
   tone(130.8, 0.7, 'sawtooth', 0.1, 0, 196);
+}
+// v8.1 효과음: 연쇄 크리 상승 차임 · 5연쇄 골드 팡파르 · 10연쇄 일렉트릭 팡파르 (state.soundOn · AudioContext 확인 공통)
+function sndCrit(chain, mega) {
+  var notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.5, 1567.98, 1760, 2093, 2637];
+  var idx = Math.min(notes.length - 1, Math.max(1, (chain || 2) - 2));
+  var f = notes[idx];
+  tone(f, 0.12, 'triangle', 0.17, 0, f * 1.25);
+  tone(f * 1.5, 0.14, 'sine', 0.1, 0.045, f * 1.9);
+  if (mega) { tone(f * 2, 0.18, 'triangle', 0.13, 0.09, f * 2.5); noise(0.16, 0.05, 0.02, 6800, 0.6); }
+}
+function sndChain5() {
+  var notes = [659.25, 880, 1046.5, 1318.5, 1760, 2093];
+  for (var i = 0; i < notes.length; i++) tone(notes[i], 0.15, 'triangle', 0.16, i * 0.045, notes[i] * 1.03);
+  noise(0.24, 0.06, 0.04, 7000, 0.6);
+  tone(196, 0.34, 'sine', 0.18, 0, 261.63);
+}
+function sndChain10() {
+  var notes = [523.25, 783.99, 1046.5, 1318.5, 1567.98, 2093, 2637, 3135.96];
+  for (var i = 0; i < notes.length; i++) {
+    tone(notes[i], 0.2, 'square', 0.07, i * 0.04, notes[i] * 1.02);
+    tone(notes[i] * 0.5, 0.24, 'triangle', 0.13, i * 0.04, notes[i] * 0.5 * 1.01);
+  }
+  noise(0.4, 0.07, 0.06, 7600, 0.5);
+  tone(98, 0.6, 'sawtooth', 0.14, 0, 196);
+}
+function sndChainUnlock(prism) {
+  var notes = prism ? [659.25, 880, 1174.66, 1567.98, 2093, 2637] : [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+  for (var i = 0; i < notes.length; i++) tone(notes[i], 0.22, 'triangle', 0.16, i * 0.055, notes[i] * 1.02);
+  noise(prism ? 0.5 : 0.3, 0.06, 0.05, prism ? 8200 : 6800, 0.5);
+  if (prism) { tone(1568, 0.5, 'sawtooth', 0.07, 0.15, 3136); tone(196, 0.6, 'sine', 0.18, 0, 98); }
+  else tone(261.63, 0.45, 'sine', 0.16, 0, 392);
 }
 
 // ────────────────────────── 과일 일러스트 (스프라이트) ──────────────────────────
@@ -2538,7 +2709,21 @@ var state = {
   shopTab: 'items',             // 'items' | 'charge'
   shopFocus: null,              // 상점을 열 때 강조할 아이템 키
   shopNotice: '', shopNoticeKind: '', shopJump: false,
-  lastCherryReward: 0           // 이번 판 게임 오버 완주 보상
+  lastCherryReward: 0,          // 이번 판 게임 오버 완주 보상
+  // ── v8.1: 🔥 연쇄 업그레이드(연쇄 크리) ──
+  chainCount: 0,                // 현재 연쇄 횟수
+  chainTimer: 0,                // 연쇄 유지 남은 시간(초)
+  chain5Done: false,            // 이번 연쇄에서 5연쇄 보상 받음
+  chain10Done: false,           // 이번 연쇄에서 10연쇄 보상 받음
+  maxChain: 0,                  // 이번 판 최고 연쇄
+  totalChains5: 0,              // 이번 판 5연쇄 보상 횟수
+  totalChains10: 0,             // 이번 판 10연쇄 보상 횟수
+  chainBannerT: -1,             // 5/10연쇄 배너 나이(초), -1=숨김
+  chainBannerKind: '',          // '' | 'crit5' | 'crit10'
+  // ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 전용 · 영구 해금) ──
+  chainGallery: { ch5: false, ch10: false }, // 영구 저장 fruitmerge.chainGallery
+  chainCutT: -1,                // 해금 컷인 나이(초), -1=숨김
+  chainCutKey: ''               // 컷인으로 보여 준 화보 키
 };
 
 // ── 동적 배열 ──
@@ -2698,6 +2883,176 @@ function scoreMultiplier() {
   var fm = (state.fever > 0) ? FEVER_MULT : 1;
   var gm = (state.goldRush > 0) ? GOLD_RUSH_MULT : 1;
   return fm * gm;
+}
+
+// ── v8.1: 🔥 연쇄 업그레이드(연쇄 크리) ──
+// 1연쇄 ×1.0 · 2연쇄 ×1.5 · 3연쇄 ×2.0 · 4연쇄 ×2.5 · 5연쇄+ MEGA CRIT ×3.0 (상한 3.0)
+function critMultiplierFor(chain) {
+  chain = Math.floor(Number(chain) || 0);
+  if (chain < 2) return 1;
+  if (chain >= CHAIN_MEGA_AT) return CHAIN_CRIT_MULS[CHAIN_CRIT_MULS.length - 1];
+  return CHAIN_CRIT_MULS[Math.min(chain, CHAIN_CRIT_MULS.length) - 1];
+}
+function critMultiplier() { return critMultiplierFor(state.chainCount); }
+function critLabel(chain) { return (chain >= CHAIN_MEGA_AT) ? 'MEGA CRIT' : 'CRIT'; }
+function chainHudText(chain) {
+  if (!(chain >= 2)) return '';
+  var m = critMultiplierFor(chain);
+  if (chain >= CHAIN_MEGA_AT) return Math.max(CHAIN_MEGA_AT, chain) + '연쇄+ MEGA CRIT ×' + m.toFixed(1);
+  return chain + '연쇄 CRIT ×' + m.toFixed(1);
+}
+function chainCritTag(chain) {
+  var m = critMultiplierFor(chain);
+  if (m <= 1) return '';
+  return (chain >= CHAIN_MEGA_AT ? 'MEGA CRIT!' : 'CRIT!') + ' ×' + m.toFixed(1);
+}
+// 머지가 일어나면 연쇄를 이어가고 유지 시간을 2.0초로 되돌린다
+function advanceChain() {
+  if (state.chainTimer > 0) state.chainCount = (state.chainCount || 0) + 1;
+  else { state.chainCount = 1; state.chain5Done = false; state.chain10Done = false; }
+  state.chainTimer = CHAIN_WINDOW;
+  if (state.chainCount > state.maxChain) state.maxChain = state.chainCount;
+  hudDirty.any = true;
+  return state.chainCount;
+}
+function resetChain() {
+  state.chainCount = 0; state.chainTimer = 0;
+  state.chain5Done = false; state.chain10Done = false;
+  state.chainBannerT = -1; state.chainBannerKind = '';
+  if (els.chainHud) els.chainHud.hidden = true;
+  if (els.chainBanner) els.chainBanner.hidden = true;
+}
+function randomSpecialKind() { return (Math.random() < 0.5) ? 'rainbow' : 'bomb'; }
+// 연쇄 보상 특수 과일: 다음 차례가 비어 있으면 예약하고, 이미 특수 과일이 예약돼 있으면
+// 덮어쓰지 않고 보유 아이템(inv)으로 차곡차곡 쌓는다.
+function grantChainSpecial(kind) {
+  if (!SPECIAL_DEFS[kind]) kind = randomSpecialKind();
+  if (state.nextKind === 'normal') {
+    grantSpecial(kind, false);
+    return { kind: kind, queued: true };
+  }
+  state.inv[kind] = invCount(kind) + 1;
+  saveInv();
+  updateChipUI(els.chipRainbow, els.chipRainbowCnt, 'rainbow');
+  updateChipUI(els.chipBomb, els.chipBombCnt, 'bomb');
+  hudDirty.any = true;
+  return { kind: kind, queued: false };
+}
+function spawnCritBurst(x, y, mega) {
+  var cols = mega ? ['#FF4FD8', '#7C6BFF', '#3DE1FF', '#FFE14D', '#FFFFFF'] : ['#FFD34E', '#FF9F1C', '#FF5E7A', '#FFF3B0'];
+  var n = mega ? 44 : 26;
+  for (var i = 0; i < n; i++) {
+    if (particles.length > 620) particles.shift();
+    var a = Math.random() * Math.PI * 2, sp = (90 + Math.random() * (mega ? 420 : 280)) * s;
+    var life = 0.42 + Math.random() * 0.42;
+    particles.push({
+      x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 90 * s, g: 760 * s,
+      life: life, max: life, size: (2.4 + Math.random() * (mega ? 5.6 : 4.2)) * s,
+      color: cols[i % cols.length], shape: (i % 3 === 0) ? 'star' : ((i % 5 === 0) ? 'ring' : 'dot'),
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12
+    });
+  }
+}
+// 연쇄 크리 연출: 금빛(CRIT) / 마젠타 홀로그램(MEGA CRIT) 플로팅 배지 · 링 · 파티클 · 셰이크 · 상승 차임
+function critFeedback(x, y, nr, chain, critMul) {
+  if (!(critMul > 1)) return;
+  var mega = chain >= CHAIN_MEGA_AT;
+  var col = mega ? '#C026D3' : '#D98E00';
+  addFloat(clamp(x, 118 * s, W - 118 * s), Math.max(30 * s, y - nr - 44 * s), chainCritTag(chain), col, mega ? 1.65 : 1.35);
+  addRing(x, y, nr * 0.45, nr * (mega ? 3.0 : 2.1), mega ? '#FF4FD8' : '#FFD34E', mega ? 8 : 5, 0.5, 0.92);
+  addRing(x, y, nr * 0.3, nr * (mega ? 2.2 : 1.6), mega ? '#3DE1FF' : '#FFF3B0', mega ? 5 : 4, 0.42, 0.85);
+  spawnCritBurst(x, y, mega);
+  state.shake = Math.max(state.shake, (mega ? 6.5 : 3.2) * s);
+  state.flash = Math.max(state.flash, mega ? 0.2 : 0.09);
+  sndCrit(chain, mega);
+  buzz(mega ? [14, 18, 14, 26, 38] : [9, 14, 9]);
+}
+function showChainBanner(kind, title, sub) {
+  state.chainBannerKind = kind || '';
+  state.chainBannerT = 0;
+  if (!els.chainBanner) return;
+  if (els.chainBannerTitle) els.chainBannerTitle.textContent = title || '';
+  if (els.chainBannerSub) els.chainBannerSub.textContent = sub || '';
+  els.chainBanner.className = 'chain-banner ' + (kind || '');
+  els.chainBanner.hidden = false;
+  try { void els.chainBanner.offsetWidth; } catch (e) {}
+}
+function hideChainBanner() {
+  state.chainBannerT = -1;
+  state.chainBannerKind = '';
+  if (els.chainBanner) els.chainBanner.hidden = true;
+}
+// 5연쇄: 보너스 점수(500 × 현재 배수 × 크리 배수) + +30🍒 + 무료 특수 과일 · 연쇄당 1회
+function awardChain5(x, y, critMul) {
+  var m = critMul || critMultiplier();
+  var bonus = Math.round(CHAIN5_BONUS * scoreMultiplier() * m);
+  state.totalChains5++;
+  addScore(bonus);
+  addCherry(CHAIN5_CHERRY);
+  var gr = grantChainSpecial(randomSpecialKind());
+  var def = SPECIAL_DEFS[gr.kind];
+  var toast = '🔥 5연쇄! +' + CHAIN5_CHERRY + '🍒 · 무료 특수과일!';
+  showToast(toast);
+  showChainBanner('crit5', '🔥 5연쇄 MEGA CRIT!', '+' + fmt(bonus) + '점 · +' + CHAIN5_CHERRY + '🍒 · ' + def.icon + ' 무료 특수과일!');
+  var fx = clamp(x, 96 * s, W - 96 * s);
+  addFloat(fx, Math.max(64 * s, y - 118 * s), '+' + fmt(bonus) + '점', '#D98E00', 1.55);
+  addFloat(fx, Math.max(40 * s, y - 144 * s), '+' + CHAIN5_CHERRY + '🍒', '#D81B60', 1.35);
+  addFloat(fx, Math.max(18 * s, y - 170 * s), def.icon + ' 무료 특수과일!', '#7C6BFF', 1.2);
+  addRing(x, y, 30 * s, 240 * s, '#FFD34E', 9, 0.7, 0.95);
+  addRing(x, y, 20 * s, 190 * s, '#FF9A3C', 7, 0.62, 0.9);
+  spawnCritBurst(x, y, true);
+  state.flash = Math.max(state.flash, 0.34);
+  state.shake = Math.max(state.shake, 8 * s);
+  sndChain5();
+  buzz([22, 30, 22, 30, 60]);
+  hudDirty.any = true;
+  return { kind: 'chain5', bonus: bonus, cherry: CHAIN5_CHERRY, special: gr.kind, queued: gr.queued, toast: toast };
+}
+// 10연쇄: +5,000점 + +100🍒 + 무료 특수 과일 + (타임어택) +5초 · 연쇄당 1회
+function awardChain10(x, y, critMul) {
+  var bonus = CHAIN10_BONUS;
+  state.totalChains10++;
+  addScore(bonus);
+  addCherry(CHAIN10_CHERRY);
+  var gr = grantChainSpecial(randomSpecialKind());
+  var def = SPECIAL_DEFS[gr.kind];
+  var timeAdded = 0;
+  if (state.mode === MODE_TIME) {
+    timeAdded = addTimeBonus(CHAIN10_TIME_BONUS, clamp(x, 70 * s, W - 70 * s), Math.max(70 * s, y - 150 * s));
+  }
+  var toast = '⚡ 10연쇄! +' + CHAIN10_CHERRY + '🍒 · 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN10_TIME_BONUS + '초!' : '!');
+  showToast(toast);
+  showChainBanner('crit10', '⚡ 10연쇄 달성!', '+' + fmt(bonus) + '점 · +' + CHAIN10_CHERRY + '🍒 · ' + def.icon + ' 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN10_TIME_BONUS + '초!' : '!'));
+  var fx = clamp(x, 96 * s, W - 96 * s);
+  addFloat(fx, Math.max(64 * s, y - 118 * s), '+' + fmt(bonus) + '점', '#C026D3', 1.7);
+  addFloat(fx, Math.max(40 * s, y - 146 * s), '+' + CHAIN10_CHERRY + '🍒', '#D81B60', 1.45);
+  addFloat(fx, Math.max(18 * s, y - 174 * s), def.icon + ' 특수과일!' + (timeAdded > 0 ? ' +' + CHAIN10_TIME_BONUS + '초!' : ''), '#7C6BFF', 1.25);
+  addRing(x, y, 34 * s, 280 * s, '#3DE1FF', 10, 0.75, 0.95);
+  addRing(x, y, 24 * s, 230 * s, '#FF4FD8', 8, 0.68, 0.92);
+  addRing(x, y, 50 * s, 320 * s, '#FFE14D', 6, 0.8, 0.85);
+  spawnCritBurst(x, y, true);
+  state.flash = Math.max(state.flash, 0.48);
+  state.shake = Math.max(state.shake, 12 * s);
+  sndChain10();
+  buzz([26, 34, 26, 34, 70]);
+  hudDirty.any = true;
+  return { kind: 'chain10', bonus: bonus, cherry: CHAIN10_CHERRY, special: gr.kind, queued: gr.queued, timeAdded: timeAdded, toast: toast };
+}
+// 머지 직후 호출: 5연쇄·10연쇄 보상은 연쇄당 정확히 한 번씩 지급
+function chainRewardPass(x, y, critMul) {
+  var ch = state.chainCount;
+  var res = null;
+  if (ch >= CHAIN5_AT && !state.chain5Done) {
+    state.chain5Done = true;
+    res = awardChain5(x, y, critMul);
+  }
+  if (ch >= CHAIN10_AT && !state.chain10Done) {
+    state.chain10Done = true;
+    res = awardChain10(x, y, critMul);
+  }
+  // v8.1: 5연쇄/10연쇄 달성 시 연쇄 히든 화보 영구 해금 (처음 한 번만 컷인)
+  checkChainGalleryUnlock();
+  return res;
 }
 
 // 마일스톤/칭호 도우미
@@ -3377,6 +3732,11 @@ function performMerge(a, b) {
   var sMul = scoreMultiplier(); // v7: ×1 → ×2 → ×3 → ×5 → ×10 배수 티어
   var hiTier = (sMul >= SUPERNOVA_MULT);
   var hiMul = (sMul > 1);
+  // v8.1: 연쇄 크리 — 연속 머지마다 chainCount 증가, 2연쇄부터 점수 크리 배수(×1.5 → ×3.0)
+  var chainN = advanceChain();
+  var critMul = critMultiplierFor(chainN);
+  var isCrit = critMul > 1;
+  var megaCrit = chainN >= CHAIN_MEGA_AT;
   var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
   var baseVx = (a.vx + b.vx) * 0.4, baseVy = (a.vy + b.vy) * 0.4;
   state.lastGainX = mx; state.lastGainY = my;
@@ -3389,14 +3749,17 @@ function performMerge(a, b) {
     });
     fruits.push(f);
     if (nt > state.createdMax) state.createdMax = nt;
-    var gain = PTS[nt] * mult * sMul;
+    var gain = Math.round(PTS[nt] * mult * sMul * critMul);
     addScore(gain);
     spawnBurst(mx, my, tier, 10 + nt * 2, state.combo);
-    addFloat(mx, my - nr * 0.35, '+' + gain, hiTier ? '#C026D3' : (hiMul ? '#D98E00' : TIERS[nt].col[1]), hiTier ? 1.55 : (hiMul ? 1.42 : 1));
+    var gainCol = hiTier ? '#C026D3' : (isCrit ? (megaCrit ? '#C026D3' : '#D98E00') : (hiMul ? '#D98E00' : TIERS[nt].col[1]));
+    var gainSize = hiTier ? 1.55 : (isCrit ? (megaCrit ? 1.62 : 1.45) : (hiMul ? 1.42 : 1));
+    addFloat(mx, my - nr * 0.35, '+' + gain, gainCol, gainSize);
     if (state.combo >= 2) {
       addFloat(mx, my - nr - 16 * s, state.combo + ' COMBO!', '#E4475E', 1.25);
       showComboPill();
     }
+    critFeedback(mx, my, nr, chainN, critMul);
     onDiscover(nt, false);
     missionEvent('create', nt);
     if (nt === MAX_LEVEL) {
@@ -3416,15 +3779,18 @@ function performMerge(a, b) {
     feverOnMerge(mx, my);
   } else {
     // 수박 2개 → 대폭발 보너스
-    var gainW = WATERMELON_BONUS * mult * sMul;
+    var gainW = Math.round(WATERMELON_BONUS * mult * sMul * critMul);
     addScore(gainW);
-    addFloat(mx, my - 26 * s, '+' + gainW, hiTier ? '#C026D3' : (hiMul ? '#D98E00' : '#E4475E'), hiTier ? 1.7 : (hiMul ? 1.6 : 1.5));
+    addFloat(mx, my - 26 * s, '+' + gainW, hiTier ? '#C026D3' : (isCrit ? (megaCrit ? '#C026D3' : '#D98E00') : (hiMul ? '#D98E00' : '#E4475E')), hiTier ? 1.7 : (isCrit ? (megaCrit ? 1.75 : 1.62) : (hiMul ? 1.6 : 1.5)));
     if (state.combo >= 2) addFloat(mx, my - 66 * s, state.combo + ' COMBO!', '#E4475E', 1.25);
+    critFeedback(mx, my, RADII[tier] * s, chainN, critMul);
     explodeWatermelons(mx, my);
     sndExplosion(); buzz([30, 40, 60, 40]);
     addTimeBonus(TIME_BONUS_EXPLODE, mx, my - 76 * s);   // 타임어택 +10초
     feverOnMerge(mx, my);
   }
+  // v8.1: 5연쇄 / 10연쇄 마일스톤 보상 (연쇄당 1회)
+  chainRewardPass(mx, my, critMul);
   state.danger = 0;
 }
 
@@ -3565,6 +3931,12 @@ function doGameOver(timeUp) {
   state.fever = 0;
   state.feverGauge = 0;
   state.mission = null; state.missionCooldown = MISSION_COOLDOWN;
+  // v8.1: 게임 오버 → 연쇄 크리 초기화 (연쇄 히든 화보 영구 해금은 유지)
+  state.chainCount = 0; state.chainTimer = 0; state.chain5Done = false; state.chain10Done = false;
+  state.chainBannerT = -1; state.chainBannerKind = '';
+  if (els.chainHud) els.chainHud.hidden = true;
+  if (els.chainBanner) els.chainBanner.hidden = true;
+  hideChainCut();
   hideEncore(true);
   if (timeUp) sndTimeUp(); else sndGameOver();
   buzz([35, 50, 35]);
@@ -3614,6 +3986,13 @@ function resetGame() {
   state.nextEncore = 50000; state.encoreQueue.length = 0; state.encorePts = 0;
   state.pbSentScore = state.startBest; state.pbTimer = null;
   state.lastCherryReward = 0;
+  // v8.1: 연쇄 크리 초기화(다시 시작) — 연쇄 히든 화보 영구 해금은 유지
+  state.chainCount = 0; state.chainTimer = 0; state.chain5Done = false; state.chain10Done = false;
+  state.maxChain = 0; state.totalChains5 = 0; state.totalChains10 = 0;
+  state.chainBannerT = -1; state.chainBannerKind = '';
+  if (els.chainHud) els.chainHud.hidden = true;
+  if (els.chainBanner) els.chainBanner.hidden = true;
+  hideChainCut();
   hideEncore(true);
   state.heldTier = pickTier();
   state.nextTier = pickTier();
@@ -3742,6 +4121,26 @@ function update(dt) {
       state.comboTimer = 0;
       if (state.combo > 0) { state.combo = 0; hideComboPill(); }
     }
+  }
+  // v8.1: 연쇄 유지 시간 만료 → 연쇄·크리 초기화 · 5/10연쇄 배너 타이머
+  if (state.chainTimer > 0) {
+    state.chainTimer -= dt;
+    if (state.chainTimer <= 0) {
+      state.chainTimer = 0;
+      if (state.chainCount > 0) { state.chainCount = 0; state.chain5Done = false; state.chain10Done = false; }
+      hudDirty.any = true;
+    } else if (state.chainCount >= 2) {
+      hudDirty.any = true;
+    }
+  }
+  if (state.chainBannerT >= 0) {
+    state.chainBannerT += dt;
+    if (state.chainBannerT >= CHAIN_BANNER_TIME) hideChainBanner();
+  }
+  // v8.1: 연쇄 히든 해금 컷인 자동 닫힘
+  if (state.chainCutT >= 0) {
+    state.chainCutT += dt;
+    if (state.chainCutT >= CHAIN_CUT_TIME) hideChainCut();
   }
   // FEVER 지속 · 게이지 감쇠
   if (state.fever > 0) {
@@ -4461,7 +4860,10 @@ function initEls() {
     'cherryBtn', 'cherryCount', 'quickRow', 'chipRainbow', 'chipRainbowCnt', 'chipRainbowAdd', 'chipBomb', 'chipBombCnt', 'chipBombAdd',
     'shopModal', 'shopBal', 'shopTabItems', 'shopTabCharge', 'shopScroll', 'shopPaneItems', 'shopItemsList', 'shopPaneCharge',
     'adBtn', 'adBtnTxt', 'adFill', 'adCap', 'shopPackGrid', 'shopNotice', 'shopJumpCharge', 'btnShopClose',
-    'startShopBtn', 'btnOverShop', 'ovCherry'];
+    'startShopBtn', 'btnOverShop', 'ovCherry',
+    // v8.1: 🔥 연쇄 크리 HUD · 5/10연쇄 배너 · 연쇄 히든 해금 컷인
+    'chainHud', 'chainHudTxt', 'chainHudFill', 'chainBanner', 'chainBannerTitle', 'chainBannerSub',
+    'chainCutVeil', 'chainCutCard', 'chainCutBadge', 'chainCutImg', 'chainCutTitle', 'chainCutName', 'chainCutHint'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -4546,6 +4948,8 @@ function loadSaved() {
   state.history = normalizeHistory(sget(K.history));
   // v8.0: 🍒 앵두 코인 · 인벤토리 · 광고 보상 상태 복원
   loadShop();
+  // v8.1: 🔥 연쇄 히든 화보 해금 상태 복원 (없는 키는 새로 쓰지 않음)
+  loadChainGallery();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -4736,6 +5140,22 @@ function flushHud(force) {
       els.feverPill.hidden = false;
       if (els.feverSec) els.feverSec.textContent = state.fever.toFixed(1) + 's';
     } else els.feverPill.hidden = true;
+  }
+  // v8.1: 🔥 연쇄 크리 HUD (2연쇄 이상 활성 중 · 남은 연쇄 시간 바 · 5연쇄+ MEGA 스타일)
+  if (els.chainHud) {
+    var chainHudOn = (state.chainCount >= 2 && state.chainTimer > 0 && state.phase === 'playing');
+    if (els.stage) els.stage.classList.toggle('chain-on', chainHudOn);
+    if (chainHudOn) {
+      els.chainHud.hidden = false;
+      var chMega = state.chainCount >= CHAIN_MEGA_AT;
+      els.chainHud.classList.toggle('mega', chMega);
+      els.chainHud.setAttribute('data-chain', String(state.chainCount));
+      var chTxt = chainHudText(state.chainCount);
+      if (els.chainHudTxt && els.chainHudTxt.textContent !== chTxt) els.chainHudTxt.textContent = chTxt;
+      if (els.chainHudFill) els.chainHudFill.style.width = Math.round(clamp(state.chainTimer / CHAIN_WINDOW, 0, 1) * 100) + '%';
+    } else {
+      els.chainHud.hidden = true;
+    }
   }
   updateGalleryHud(false);
   // v3: 랭크 티어 · 레전드 ★ 뱃지 · 황금 러시 필/글로우
@@ -5133,6 +5553,122 @@ function openWorldPreview(w) {
   return true;
 }
 
+// ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 달성 전용 · 새 저장 키 fruitmerge.chainGallery) ──
+function loadChainGallery() {
+  state.chainGallery = { ch5: false, ch10: false };
+  state.chainCutT = -1; state.chainCutKey = '';
+  if (els.chainCutVeil) els.chainCutVeil.hidden = true;
+  try {
+    var raw = sget(K8.chainGallery);
+    if (raw) {
+      var arr = JSON.parse(raw);
+      if (arr && typeof arr.length === 'number') {
+        for (var i = 0; i < arr.length; i++) {
+          var k = String(arr[i]);
+          if (k === 'ch5' || k === 'ch10') state.chainGallery[k] = true;
+        }
+      }
+    }
+  } catch (e) {}
+}
+function saveChainGallery() {
+  var out = [];
+  for (var i = 0; i < CHAIN_GALLERY.length; i++) {
+    var d = CHAIN_GALLERY[i];
+    if (state.chainGallery && state.chainGallery[d.key]) out.push(d.key);
+  }
+  sset(K8.chainGallery, JSON.stringify(out));
+}
+function chainGalleryUnlocked(def) {
+  if (!def) return false;
+  return !!(state.chainGallery && state.chainGallery[def.key]);
+}
+function chainGalleryCount() {
+  var n = 0;
+  for (var i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) n++;
+  return n;
+}
+function chainCardHtml(c, idx) {
+  var un = chainGalleryUnlocked(c);
+  var full = c.title;
+  if (un) {
+    return '<button type="button" class="chain-card ' + c.cls + ' on" data-chain="' + idx + '" aria-label="' + full + ' ' + c.badge + ' 크게 보기">' +
+      '<span class="chain-badge">' + c.badge + '</span>' +
+      '<img class="chain-img" src="' + c.img + '" alt="' + full + '" draggable="false">' +
+      '<span class="chain-view">크게 보기</span>' +
+      '<span class="chain-meta"><span class="chain-name">' + escHtml(full) + '</span>' +
+      '<span class="chain-cond ok">✓ ' + c.okTxt + '</span></span></button>';
+  }
+  return '<div class="chain-card ' + c.cls + ' locked" data-chain-locked="' + idx + '" role="img" aria-label="연쇄 히든 화보 잠금 · ' + c.hint + '">' +
+    '<span class="chain-badge">' + c.badge + '</span>' +
+    '<img class="chain-img" src="' + c.img + '" alt="" aria-hidden="true" draggable="false">' +
+    '<span class="chain-lock" aria-hidden="true">🔒</span>' +
+    '<span class="chain-meta"><span class="chain-name">???</span>' +
+    '<span class="chain-cond">🔒 ' + c.hint + '</span></span></div>';
+}
+function chainSectionHtml() {
+  var h = '';
+  h += '<div class="world-block chain-block">';
+  h += '<div class="master-sub chain"><span>🔥 연쇄 히든 (2종)</span><small>' + chainGalleryCount() + '/2 · 5연쇄 · 10연쇄 전용</small></div>';
+  h += '<div class="chain-grid" role="group" aria-label="연쇄 히든 화보 2종">';
+  for (var i = 0; i < CHAIN_GALLERY.length; i++) h += chainCardHtml(CHAIN_GALLERY[i], i);
+  h += '</div></div>';
+  return h;
+}
+function openChainPreview(c) {
+  if (!c || !chainGalleryUnlocked(c)) return false;
+  var grd = c.grade;
+  if (els.lbImg) { els.lbImg.src = c.img; els.lbImg.alt = c.title; els.lbImg.className = 'lb-img gr-' + grd + ' chain'; }
+  if (els.lbGrade) { els.lbGrade.textContent = c.badge; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade chain'; }
+  if (els.lbTitle) els.lbTitle.textContent = c.title;
+  if (els.lbSub) els.lbSub.textContent = '🔥 연쇄 히든 · ' + c.okTxt + ' ✓ · ' + c.en + ' · ' + c.badge;
+  state.lightbox = true; state.lightboxIdx = -1;
+  if (els.lightbox) els.lightbox.hidden = false;
+  sndUi();
+  return true;
+}
+function showChainCut(def) {
+  if (!def) return false;
+  state.chainCutKey = def.key;
+  state.chainCutT = 0;
+  if (els.chainCutVeil) {
+    if (els.chainCutCard) els.chainCutCard.className = 'encore-card chain-cut ' + def.cls;
+    if (els.chainCutBadge) els.chainCutBadge.textContent = def.badge;
+    if (els.chainCutImg) { els.chainCutImg.src = def.img; els.chainCutImg.alt = def.title; }
+    if (els.chainCutTitle) els.chainCutTitle.textContent = def.title;
+    if (els.chainCutName) els.chainCutName.textContent = def.cutName;
+    if (els.chainCutHint) els.chainCutHint.textContent = def.cutHint;
+    els.chainCutVeil.hidden = false;
+    try { void els.chainCutCard.offsetWidth; } catch (e) {}
+  }
+  sndChainUnlock(def.key === 'ch10');
+  buzz(def.key === 'ch10' ? [30, 40, 30, 50, 80] : [20, 30, 20, 40]);
+  state.flash = Math.max(state.flash, def.key === 'ch10' ? 0.4 : 0.26);
+  hudDirty.any = true;
+  return true;
+}
+function hideChainCut() {
+  state.chainCutT = -1;
+  state.chainCutKey = '';
+  if (els.chainCutVeil) els.chainCutVeil.hidden = true;
+}
+// 연쇄 달성 시 연쇄 히든 화보 영구 해금 (처음 한 번만 컷인 + 저장)
+function checkChainGalleryUnlock() {
+  var newly = null;
+  for (var i = 0; i < CHAIN_GALLERY.length; i++) {
+    var d = CHAIN_GALLERY[i];
+    if (!chainGalleryUnlocked(d) && state.chainCount >= d.need) {
+      state.chainGallery[d.key] = true;
+      newly = d;
+    }
+  }
+  if (!newly) return null;
+  saveChainGallery();
+  if (state.modal === 'gallery') renderGallery();
+  showChainCut(newly);
+  return newly;
+}
+
 function renderMasterRow() {
   if (!els.masterRow) return;
   var h = '';
@@ -5164,6 +5700,8 @@ function renderMasterRow() {
   h += exBannerHtml();
   // v7.3+: 🌍 월드 에디션 (5종) → 🏖️ 썸머 리조트 (4종) 수집 업적 컬렉션
   h += worldSectionHtml();
+  // v8.1: 🔥 연쇄 히든 (5연쇄 · 10연쇄 전용 2종)
+  h += chainSectionHtml();
   h += '<div class="skin-row skin-row-gal" role="group" aria-label="과일 스킨 선택">';
   for (var s = 0; s < SKINS.length; s++) h += skinBtnHtml(SKINS[s]);
   h += '</div>';
@@ -5225,6 +5763,15 @@ function onMasterRowClick(e) {
       return;
     }
     if (t.dataset && t.dataset.worldLocked !== undefined) { sndUi(); return; }
+    // v8.1: 🔥 연쇄 히든 화보 카드 탭
+    if (t.dataset && t.dataset.chain !== undefined) {
+      var cidx = parseInt(t.dataset.chain, 10);
+      var cdef = CHAIN_GALLERY[cidx];
+      if (cdef && chainGalleryUnlocked(cdef)) openChainPreview(cdef);
+      else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.chainLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -5261,6 +5808,7 @@ function renderGallery() {
 
 function openGallery() {
   if (state.modal === 'gallery') return;
+  hideChainCut();
   galleryReturn = (state.phase === 'over') ? 'over' : null;
   renderGallery();
   sndUi();
@@ -6529,6 +7077,8 @@ function bindEvents() {
   if (els.skinRow && els.skinRow.addEventListener) els.skinRow.addEventListener('click', onSkinRowClick);
   if (els.masterRow && els.masterRow.addEventListener) els.masterRow.addEventListener('click', onMasterRowClick);
   onClick(els.encoreCard, function () { hideEncore(false); if (state.encoreQueue.length) showNextEncore(); });
+  // v8.1: 연쇄 히든 해금 컷인 탭해서 닫기
+  onClick(els.chainCutCard, function () { hideChainCut(); sndUi(); });
   if (els.galGrid && els.galGrid.addEventListener) els.galGrid.addEventListener('click', onGalGridClick);
   // v7.2: 🏆 랭킹 모달 열고 닫기 · 탭 · 닉네임 등록
   onClick(els.rankBtn, function () { openRank(); });
@@ -6655,7 +7205,12 @@ if (typeof window !== 'undefined') {
       CHERRY_WELCOME: CHERRY_WELCOME, CHERRY_WATERMELON: CHERRY_WATERMELON, CHERRY_MISSION: CHERRY_MISSION,
       CHERRY_GO_CAP: CHERRY_GO_CAP, CHERRY_GO_MIN_SCORE: CHERRY_GO_MIN_SCORE, CHERRY_GO_MIN: CHERRY_GO_MIN,
       AD_REWARD: AD_REWARD, AD_DAILY_CAP: AD_DAILY_CAP, AD_DURATION_MS: AD_DURATION_MS, AD_BTN_LABEL: AD_BTN_LABEL, IAP_PREP_MSG: IAP_PREP_MSG,
-      SHOP_ITEMS: SHOP_ITEMS, IAP_PACKS: IAP_PACKS
+      SHOP_ITEMS: SHOP_ITEMS, IAP_PACKS: IAP_PACKS,
+      // v8.1
+      CHAIN_WINDOW: CHAIN_WINDOW, CHAIN_CRIT_MULS: CHAIN_CRIT_MULS, CHAIN_MEGA_AT: CHAIN_MEGA_AT,
+      CHAIN5_AT: CHAIN5_AT, CHAIN10_AT: CHAIN10_AT, CHAIN5_BONUS: CHAIN5_BONUS, CHAIN5_CHERRY: CHAIN5_CHERRY,
+      CHAIN10_BONUS: CHAIN10_BONUS, CHAIN10_CHERRY: CHAIN10_CHERRY, CHAIN10_TIME_BONUS: CHAIN10_TIME_BONUS,
+      CHAIN_BANNER_TIME: CHAIN_BANNER_TIME, CHAIN_GALLERY: CHAIN_GALLERY, CHAIN_CUT_TIME: CHAIN_CUT_TIME
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -6738,6 +7293,20 @@ if (typeof window !== 'undefined') {
       startRewardedAd: startRewardedAd, finishRewardedAd: finishRewardedAd, cancelRewardedAd: cancelRewardedAd,
       adRemaining: adRemaining, syncAdDay: syncAdDay, todayKey: todayKey, showShopNotice: showShopNotice,
       onShakeTap: onShakeTap, onSmashTap: onSmashTap, onChipTap: onChipTap, onChipAddTap: onChipAddTap, useOwnedSpecial: useOwnedSpecial,
+      // v8.1: 🔥 연쇄 업그레이드(연쇄 크리)
+      performMerge: performMerge, advanceChain: advanceChain, resetChain: resetChain,
+      critMultiplier: critMultiplier, critMultiplierFor: critMultiplierFor, critLabel: critLabel,
+      chainHudText: chainHudText, chainCritTag: chainCritTag, chainRewardPass: chainRewardPass,
+      awardChain5: awardChain5, awardChain10: awardChain10, grantChainSpecial: grantChainSpecial,
+      showChainBanner: showChainBanner, hideChainBanner: hideChainBanner, spawnCritBurst: spawnCritBurst,
+      sndCrit: sndCrit, sndChain5: sndChain5, sndChain10: sndChain10, sndChainUnlock: sndChainUnlock,
+      loadChainGallery: loadChainGallery, saveChainGallery: saveChainGallery, chainGalleryUnlocked: chainGalleryUnlocked,
+      chainGalleryCount: chainGalleryCount, chainCardHtml: chainCardHtml, chainSectionHtml: chainSectionHtml,
+      openChainPreview: openChainPreview, showChainCut: showChainCut, hideChainCut: hideChainCut,
+      checkChainGalleryUnlock: checkChainGalleryUnlock,
+      getChainGalleryState: function () {
+        return { unlocked: { ch5: !!state.chainGallery.ch5, ch10: !!state.chainGallery.ch10 }, cutT: state.chainCutT, cutKey: state.chainCutKey };
+      },
       getShopState: function () {
         return { open: state.shopOpen, paused: state.paused, tab: state.shopTab, focus: state.shopFocus,
           cherry: state.cherry, welcome: state.cherryWelcome, inv: normalizeInv(state.inv),

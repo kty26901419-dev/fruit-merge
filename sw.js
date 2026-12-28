@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v8.3 (🖼️ 내 화보 슬라이드 갤러리 — 내 화보만 필터 · 스와이프 슬라이드 · 자동 넘김) — Service Worker
+/* 🍉 과일 머지 v8.4 (⚡ LIVE 2D 루프 화보 ch_5·ch_10·ch_15 · ⚔️ 사이버 발키리 디바 UR · 🏆 세트 도감 완성 보상) — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v8-4).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v8-5).
  */
-const CACHE_NAME = 'fruit-merge-v8-3';
+const CACHE_NAME = 'fruit-merge-v8-4';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -34,8 +34,12 @@ const PRECACHE_URLS = [
   './assets/s_male.jpg',
   './assets/s_splash.jpg',
   './assets/ch_5.jpg',
+  './assets/ch_5_live.mp4',
   './assets/ch_10.jpg',
+  './assets/ch_10_live.mp4',
   './assets/ch_15.jpg',
+  './assets/ch_15_live.mp4',
+  './assets/ch_valk.jpg',
   './assets/f_1.jpg',
   './assets/f_2.jpg',
   './assets/f_3.jpg',

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3E2C3">
 <title>과일 머지</title>
 <style>
-/* 🍉 과일 머지 — 과일 상자(game)의 own-look
+/* 🍉 과일 머지 v9.3 (💜 퍼플 네온 퀸 UR · STAGE UR 정적 카드) — 과일 상자(game)의 own-look
    이 화면이 될 수 있는 것 셋:
    ① 햇살 드는 시장의 나무 과일 상자(옆판+크림 종이 안감, 과일 스티커와 못머리)
    ② 가게 앞 손글씨 가격 팻말이 꽂힌 철제 과일 진열대
@@ -1434,6 +1434,31 @@ img{-webkit-user-drag:none}
 .encore-card.chain-cut.tennis .encore-title{color:#FFF4EE; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(255,80,110,.95), 0 2px 0 rgba(40,2,10,.9)}
 .encore-card.chain-cut.tennis .encore-name{color:#FFE0D6}
 .encore-card.chain-cut.tennis .encore-skin{color:#4A0814; background:linear-gradient(90deg,#FFE9A8,#FF8A8A,#FFD36E); box-shadow:0 2px 0 rgba(120,20,40,.55)}
+/* ── v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님 · 앙코르 아래 full-width 가로 쇼케이스) ── */
+.purple-card{background:linear-gradient(180deg,#1B0838,#0C0320) padding-box, linear-gradient(120deg,#C084FC,#FF6BE6,#8B5CF6,#F0ABFC,#FF4FD8,#C084FC) border-box;
+  box-shadow:0 3px 0 #5B1E9E, 0 0 20px rgba(190,110,255,.66)}
+.purple-card .spec-badge{background:linear-gradient(90deg,#E9D5FF,#C084FC,#FF8AF0,#F0ABFC,#C084FC); color:#2E0A5C; max-width:calc(100% - 42px)}
+.purple-card .spec-meta{background:linear-gradient(180deg,#180734,#0B021C)}
+.purple-card .spec-name{color:#F6ECFF}
+.purple-card .spec-cond{color:#D9B2FF}
+.purple-card .spec-cond.ok{color:#8CF7C0}
+.purple-card.locked .spec-name{color:#8E72B8}
+.lb-img.gr-UR.purple{border:3px solid transparent;
+  background:linear-gradient(#180734,#0B021C) padding-box, linear-gradient(120deg,#C084FC,#FF6BE6,#8B5CF6,#F0ABFC,#FF4FD8,#C084FC) border-box;
+  background-size:100% 100%, 260% 100%; animation:valkBorder 2.6s linear infinite;
+  box-shadow:0 0 0 2px rgba(233,213,255,.5), 0 0 34px rgba(170,90,255,.72), 0 0 66px rgba(255,100,230,.5)}
+.grade-badge.gr-UR.purple{color:#2E0A5C; background:linear-gradient(90deg,#E9D5FF,#C084FC,#FFF1FF,#FF6BE6,#E9D5FF); background-size:250% 100%; animation:urBadge 1.6s linear infinite; letter-spacing:.04em}
+/* 💜 퍼플 네온 퀸 — 네온 퍼플-마젠타 글로우 컷인 */
+.encore-card.chain-cut.purple{background:linear-gradient(180deg, rgba(28,8,56,.98), rgba(12,2,28,.98)) padding-box,
+    linear-gradient(120deg,#C084FC,#FF6BE6,#8B5CF6,#F0ABFC,#FF4FD8,#C084FC) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(10,0,28,.84), 0 0 46px rgba(180,90,255,.76), 0 0 76px rgba(255,90,230,.58)}
+.encore-card.chain-cut.purple::before{background:conic-gradient(from 0deg, rgba(192,132,252,.38), rgba(255,107,230,.34), rgba(139,92,246,.34), rgba(240,171,252,.3), rgba(192,132,252,.38))}
+.encore-card.chain-cut.purple .encore-badge{color:#2E0A5C; background:linear-gradient(90deg,#E9D5FF,#C084FC,#FFF1FF,#FF6BE6,#E9D5FF); background-size:220% 100%}
+.encore-card.chain-cut.purple .encore-photo{border-color:transparent; background:linear-gradient(#1A0838,#1A0838) padding-box, linear-gradient(120deg,#C084FC,#FF6BE6,#8B5CF6,#F0ABFC) border-box}
+.encore-card.chain-cut.purple .encore-title{color:#FBF2FF; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(190,110,255,.95), 0 2px 0 rgba(30,4,60,.9)}
+.encore-card.chain-cut.purple .encore-name{color:#E9D5FF}
+.encore-card.chain-cut.purple .encore-skin{color:#2E0A5C; background:linear-gradient(90deg,#E9D5FF,#C084FC,#FF8AF0); box-shadow:0 2px 0 rgba(90,30,150,.55)}
 @media (max-width:350px){
   .set-name{font-size:14px}
   .lb-live-btn{padding:0 10px; font-size:12.5px}
@@ -1832,7 +1857,7 @@ img{-webkit-user-drag:none}
 </div>
 <script>
 /* ============================================================
-   🍉 과일 머지 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   🍉 과일 머지 v9.3 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -2105,6 +2130,16 @@ var ENCORE_CARD = {
   title: '🎤 앙코르 블랙 테니스 UR', en: 'ENCORE BLACK TENNIS UR',
   hint: '30연쇄 달성 · 🏆 5세트 완성 · 최고 500,000점 달성 시 해금', okTxt: '30연쇄 · 5세트 · 최고 500,000점',
   cutName: '🏆 5세트 완성! 🎤 앙코르 블랙 테니스 UR 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
+};
+// ── v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님 · 35연쇄 또는 🏆 5세트 보상 수령 또는 최고 800,000점 · 새 저장 키 없이 기존 chainGallery/setsClaimed/best 재사용) ──
+var PURPLE_CHAIN_AT = 35;         // 35연쇄 달성으로 💜 퍼플 네온 퀸 UR 해금 (fruitmerge.chainGallery 'ch35')
+var PURPLE_SETS_AT  = 5;          // 🏆 세트 도감 5세트 보상 수령으로 해금
+var PURPLE_BEST_AT  = 800000;     // 최고 800,000점 달성으로 해금
+var PURPLE_CARD = {
+  key: 'purple', img: 'assets/ch_purple.jpg', grade: 'UR', badge: 'STAGE UR', cls: 'purple', wide: true, live: false,
+  title: '💜 퍼플 네온 퀸 UR', en: 'PURPLE NEON QUEEN UR',
+  hint: '35연쇄 달성 · 🏆 5세트 완성 · 최고 800,000점 달성 시 해금', okTxt: '35연쇄 · 5세트 · 최고 800,000점',
+  cutName: '🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
 };
 var SETS = [
   { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '현재 테마(여신/남신) 기본 화보 10 / 10' },
@@ -3308,7 +3343,10 @@ var state = {
   poolChain22: false,           // 22연쇄 달성으로 풀사이드 해금 (fruitmerge.chainGallery 'ch22')
   poolCutShown: false, poolCutPending: false, poolCutMsg: '',
   encoreChain30: false,         // 30연쇄 달성으로 앙코르 해금 (fruitmerge.chainGallery 'ch30')
-  encoreCutShown: false, encoreCutPending: false, encoreCutMsg: ''
+  encoreCutShown: false, encoreCutPending: false, encoreCutMsg: '',
+  // ── v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 UR 카드 · 컷인만 메모리 상태 · 새 저장 키 없음) ──
+  purpleChain35: false,         // 35연쇄 달성으로 퍼플 네온 퀸 해금 (fruitmerge.chainGallery 'ch35')
+  purpleCutShown: false, purpleCutPending: false, purpleCutMsg: ''
 };
 
 // ── 동적 배열 ──
@@ -3685,6 +3723,9 @@ function chainRewardPass(x, y, critMul) {
   checkRashguardUnlock('🏆 2세트 완성! 🏖️ 스카이블루 래쉬가드 디바 해금');
   checkPoolUnlock('🏆 3세트 완성! 💦 풀사이드 썸머 퀸 해금');
   checkEncoreUnlock('🏆 5세트 완성! 🎤 앙코르 블랙 테니스 UR 해금');
+  // v9.3: 💜 퍼플 네온 퀸 UR (35연쇄) 해금 (컷인은 한 번만)
+  checkPurpleChainUnlock();
+  checkPurpleUnlock('🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금');
   return res;
 }
 
@@ -4578,6 +4619,8 @@ function doGameOver(timeUp) {
   checkRashguardUnlock('🏆 최고 150,000점 달성! 🏖️ 스카이블루 래쉬가드 디바 해금');
   checkPoolUnlock('🏆 최고 300,000점 달성! 💦 풀사이드 썸머 퀸 해금');
   checkEncoreUnlock('🏆 최고 500,000점 달성! 🎤 앙코르 블랙 테니스 UR 해금');
+  // v9.3: 게임 오버로 최고 800,000점을 넘겼으면 💜 퍼플 네온 퀸 UR 해금 컷인 (처음 한 번만)
+  checkPurpleUnlock('🏆 최고 800,000점 달성! 💜 퍼플 네온 퀸 UR 해금');
   hideEncore(true);
   if (timeUp) sndTimeUp(); else sndGameOver();
   buzz([35, 50, 35]);
@@ -5614,6 +5657,9 @@ function loadSaved() {
   state.poolCutShown = poolUnlocked();
   state.encoreCutPending = false; state.encoreCutMsg = '';
   state.encoreCutShown = encoreUnlocked();
+  // v9.3: 💜 퍼플 네온 퀸 UR 해금 컷인도 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
+  state.purpleCutPending = false; state.purpleCutMsg = '';
+  state.purpleCutShown = purpleUnlocked();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -6015,6 +6061,8 @@ function collectMyPhotos() {
   if (rashguardUnlocked()) out.push({ kind: 'rashguard' });
   if (poolUnlocked()) out.push({ kind: 'pool' });
   if (encoreUnlocked()) out.push({ kind: 'encore' });
+  // v9.3: 💜 퍼플 네온 퀸 UR (해금 시 내 화보 맨 끝에 합류)
+  if (purpleUnlocked()) out.push({ kind: 'purple' });
   return out;
 }
 // 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
@@ -6031,6 +6079,7 @@ function myPhotoCount() {
   if (rashguardUnlocked()) n++;
   if (poolUnlocked()) n++;
   if (encoreUnlocked()) n++;
+  if (purpleUnlocked()) n++;
   return n;
 }
 // 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
@@ -6203,6 +6252,20 @@ function slideItemView(it) {
       live: true,
       liveVideo: en.liveVideo || '',
       liveImg: en.liveImg || ''
+    };
+  }
+  // v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님 — live/liveVideo/liveImg 없음)
+  if (it.kind === 'purple') {
+    var pq = PURPLE_CARD;
+    return {
+      key: 'purple',
+      img: pq.img, imgCls: 'lb-img gr-UR purple', alt: pq.title,
+      gradeText: 'UR', gradeCls: 'grade-badge gr-UR purple lb-grade',
+      badge: pq.badge, badgeCls: 'grade-badge gr-UR purple',
+      title: pq.title,
+      sub: 'STAGE UR · ' + pq.en + ' · 35연쇄 달성 또는 🏆 5세트 완성 해금 · ' + pq.badge,
+      col: '💜 스테이지 UR',
+      cond: '35연쇄 · 5세트 · 최고 800,000점'
     };
   }
   return null;
@@ -6710,6 +6773,7 @@ function loadChainGallery() {
   state.rashguardChain18 = false; state.rashguardCutShown = false; state.rashguardCutPending = false; state.rashguardCutMsg = '';
   state.poolChain22 = false; state.poolCutShown = false; state.poolCutPending = false; state.poolCutMsg = '';
   state.encoreChain30 = false; state.encoreCutShown = false; state.encoreCutPending = false; state.encoreCutMsg = '';
+  state.purpleChain35 = false; state.purpleCutShown = false; state.purpleCutPending = false; state.purpleCutMsg = '';
   if (els.chainCutVeil) els.chainCutVeil.hidden = true;
   try {
     var raw = sget(K8.chainGallery);
@@ -6724,6 +6788,7 @@ function loadChainGallery() {
           else if (k === 'ch18') state.rashguardChain18 = true;
           else if (k === 'ch22') state.poolChain22 = true;
           else if (k === 'ch30') state.encoreChain30 = true;
+          else if (k === 'ch35') state.purpleChain35 = true;
         }
       }
     }
@@ -6740,6 +6805,7 @@ function saveChainGallery() {
   if (state.rashguardChain18) out.push('ch18');
   if (state.poolChain22) out.push('ch22');
   if (state.encoreChain30) out.push('ch30');
+  if (state.purpleChain35) out.push('ch35');
   sset(K8.chainGallery, JSON.stringify(out));
 }
 function chainGalleryUnlocked(def) {
@@ -6867,6 +6933,17 @@ function hideChainCut() {
     if (!state.encoreCutShown && encoreUnlocked()) {
       state.encoreCutShown = true;
       showChainCut(encoreCutDef(emsg));
+      return;
+    }
+  }
+  // v9.3: 그다음 예약된 💜 퍼플 네온 퀸 UR 컷인을 이어서
+  if (state.purpleCutPending) {
+    var qmsg = state.purpleCutMsg || PURPLE_CARD.cutName;
+    state.purpleCutPending = false;
+    state.purpleCutMsg = '';
+    if (!state.purpleCutShown && purpleUnlocked()) {
+      state.purpleCutShown = true;
+      showChainCut(purpleCutDef(qmsg));
       return;
     }
   }
@@ -7040,7 +7117,7 @@ function checkValkChainUnlock() {
 }
 // v9.2: 🏖️ 스카이블루 래쉬가드 디바 해금: 18연쇄(rashguardChain18 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 2세트 보상 수령 OR 최고 150,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function rashguardUnlocked() {
-  if (state.rashguardChain18 || state.valkChain20 || state.poolChain22 || state.santoriniChain25 || state.encoreChain30) return true;   // 18연쇄 이상 저장값이면 모두 18연쇄도 넘긴 것
+  if (state.rashguardChain18 || state.valkChain20 || state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35) return true;   // 18연쇄 이상 저장값이면 모두 18연쇄도 넘긴 것
   if (state.chainCount >= RASHGUARD_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= RASHGUARD_SETS_AT) return true;
   if (state.best >= RASHGUARD_BEST_AT) return true;
@@ -7080,7 +7157,7 @@ function checkRashguardChainUnlock() {
 }
 // v9.2: 💦 풀사이드 썸머 퀸 해금: 22연쇄(poolChain22 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 3세트 보상 수령 OR 최고 300,000점
 function poolUnlocked() {
-  if (state.poolChain22 || state.santoriniChain25 || state.encoreChain30) return true;   // 22연쇄 이상 저장값이면 모두 22연쇄도 넘긴 것
+  if (state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35) return true;   // 22연쇄 이상 저장값이면 모두 22연쇄도 넘긴 것
   if (state.chainCount >= POOL_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= POOL_SETS_AT) return true;
   if (state.best >= POOL_BEST_AT) return true;
@@ -7120,7 +7197,7 @@ function checkPoolChainUnlock() {
 }
 // v9.2: 🎤 앙코르 블랙 테니스 UR 해금: 30연쇄(encoreChain30) OR 🏆 세트 도감 5세트 보상 수령 OR 최고 500,000점
 function encoreUnlocked() {
-  if (state.encoreChain30) return true;
+  if (state.encoreChain30 || state.purpleChain35) return true;   // 35연쇄 저장값이면 30연쇄도 넘긴 것
   if (state.chainCount >= ENCORE_STAGE_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= ENCORE_STAGE_SETS_AT) return true;
   if (state.best >= ENCORE_STAGE_BEST_AT) return true;
@@ -7156,6 +7233,46 @@ function checkEncoreChainUnlock() {
   }
   state.encoreCutShown = true;
   showChainCut(encoreCutDef('30연쇄 달성! 🎤 앙코르 블랙 테니스 UR 해금'));
+  return true;
+}
+// v9.3: 💜 퍼플 네온 퀸 UR 해금: 35연쇄(purpleChain35 · 'ch35') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 800,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
+function purpleUnlocked() {
+  if (state.purpleChain35) return true;
+  if (state.chainCount >= PURPLE_CHAIN_AT) return true;
+  if (state.setsClaimed && state.setsClaimed.length >= PURPLE_SETS_AT) return true;
+  if (state.best >= PURPLE_BEST_AT) return true;
+  return false;
+}
+function purpleCutDef(cutName) {
+  return { key: 'purple', cls: 'purple', badge: PURPLE_CARD.badge, img: PURPLE_CARD.img, title: PURPLE_CARD.title,
+    cutName: cutName || PURPLE_CARD.cutName, cutHint: PURPLE_CARD.cutHint };
+}
+function checkPurpleUnlock(cutName) {
+  if (!purpleUnlocked()) return false;
+  if (state.purpleCutShown || state.purpleCutPending) return false;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'purple') {
+    state.purpleCutPending = true;
+    state.purpleCutMsg = cutName || PURPLE_CARD.cutName;
+    return false;
+  }
+  state.purpleCutShown = true;
+  showChainCut(purpleCutDef(cutName || PURPLE_CARD.cutName));
+  return true;
+}
+function checkPurpleChainUnlock() {
+  if (state.chainCount < PURPLE_CHAIN_AT) return false;
+  if (state.purpleChain35) return false;
+  state.purpleChain35 = true;
+  saveChainGallery();
+  if (state.modal === 'gallery') renderGallery();
+  if (state.purpleCutShown || state.purpleCutPending) return true;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'purple') {
+    state.purpleCutPending = true;
+    state.purpleCutMsg = '35연쇄 달성! 💜 퍼플 네온 퀸 UR 해금';
+    return true;
+  }
+  state.purpleCutShown = true;
+  showChainCut(purpleCutDef('35연쇄 달성! 💜 퍼플 네온 퀸 UR 해금'));
   return true;
 }
 function showSetNotice(text) {
@@ -7230,6 +7347,8 @@ function claimSet(id) {
   checkRashguardUnlock('🏆 2세트 완성! 🏖️ 스카이블루 래쉬가드 디바 해금');
   checkPoolUnlock('🏆 3세트 완성! 💦 풀사이드 썸머 퀸 해금');
   checkEncoreUnlock('🏆 5세트 완성! 🎤 앙코르 블랙 테니스 UR 해금');
+  // v9.3: 🏆 5세트 완성 보상 시 💜 퍼플 네온 퀸 UR 해금 컷인 (앞 컷인이 떠 있으면 닫힐 때 이어서)
+  checkPurpleUnlock('🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금');
   showSetNotice('🎉 ' + def.label + ' 완성! +' + def.reward + '🍒 · 칭호 「' + def.title + '」 획득' + (gotValk ? ' · ⚔️ 사이버 발키리 디바 해금!' : ''));
   spawnSetConfetti();
   renderGallery();
@@ -7250,7 +7369,7 @@ function onSetListClick(e) {
 }
 // v9.0: 👑 스페셜 · 마스터 쇼케이스 카드 공통 마크업 (⚔️ 발키리 · 🐇 바니 — 둘 다 LIVE 2D)
 function specCardHtml(card, un, kind, viewHtml, lockHint) {
-  var liveTag = '<span class="live-badge spec-live" aria-label="LIVE 2D 움직이는 화보"><i></i>LIVE</span>';
+  var liveTag = (card.live === false) ? '' : '<span class="live-badge spec-live" aria-label="LIVE 2D 움직이는 화보"><i></i>LIVE</span>';   // v9.3: 정적 UR 카드(purple)는 LIVE 배지 없음
   if (un) {
     return '<button type="button" class="spec-card ' + card.cls + '-card' + (card.wide ? ' wide' : '') + ' on" data-' + kind + '="1" aria-label="' + card.title + ' ' + card.badge + ' 크게 보기">' +
       '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
@@ -7290,11 +7409,15 @@ function poolCardHtml() {
 function tennisCardHtml() {
   return specCardHtml(ENCORE_CARD, encoreUnlocked(), 'tennis', '', ENCORE_CARD.hint);
 }
+// 💜 퍼플 네온 퀸 UR 쇼케이스 카드 (v9.3: 앙코르 아래 full-width 가로 쇼케이스 · STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님)
+function purpleCardHtml() {
+  return specCardHtml(PURPLE_CARD, purpleUnlocked(), 'purple', '', PURPLE_CARD.hint);
+}
 function valkSectionHtml() {
   var h = '';
   h += '<div class="world-block special-block">';
-  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>6종 LIVE · 연쇄 · 세트 보상</small></div>';
-  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 6종">' + valkCardHtml() + bunnyCardHtml() + santoriniCardHtml() + rashguardCardHtml() + poolCardHtml() + tennisCardHtml() + '</div></div>';
+  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>7종 · 연쇄 · 세트 보상</small></div>';
+  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 7종">' + valkCardHtml() + bunnyCardHtml() + santoriniCardHtml() + rashguardCardHtml() + poolCardHtml() + tennisCardHtml() + purpleCardHtml() + '</div></div>';
   return h;
 }
 function openValkPreview() {
@@ -7357,6 +7480,17 @@ function openEncoreCardPreview() {
   var list = collectMyPhotos();
   var pos = -1;
   for (var i = 0; i < list.length; i++) if (list[i].kind === 'encore') { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
+}
+// v9.3: 💜 퍼플 네온 퀸 UR 카드 탭 → 전체화면 정적 UR 슬라이드 뷰어 (LIVE 아님 · LIVE 토글 없음)
+function openPurplePreview() {
+  if (!purpleUnlocked()) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'purple') { pos = i; break; }
   if (pos < 0) return false;
   var ok = openSlideViewer(list, pos);
   if (ok) sndEncore();
@@ -7614,6 +7748,12 @@ function onMasterRowClick(e) {
       return;
     }
     if (t.dataset && t.dataset.tennisLocked !== undefined) { sndUi(); return; }
+    // v9.3: 💜 퍼플 네온 퀸 UR 카드 탭
+    if (t.dataset && t.dataset.purple !== undefined) {
+      if (purpleUnlocked()) openPurplePreview(); else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.purpleLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -9252,7 +9392,9 @@ if (typeof window !== 'undefined') {
       // v9.2
       RASHGUARD_CHAIN_AT: RASHGUARD_CHAIN_AT, RASHGUARD_SETS_AT: RASHGUARD_SETS_AT, RASHGUARD_BEST_AT: RASHGUARD_BEST_AT, RASHGUARD_CARD: RASHGUARD_CARD,
       POOL_CHAIN_AT: POOL_CHAIN_AT, POOL_SETS_AT: POOL_SETS_AT, POOL_BEST_AT: POOL_BEST_AT, POOL_CARD: POOL_CARD,
-      ENCORE_STAGE_CHAIN_AT: ENCORE_STAGE_CHAIN_AT, ENCORE_STAGE_SETS_AT: ENCORE_STAGE_SETS_AT, ENCORE_STAGE_BEST_AT: ENCORE_STAGE_BEST_AT, ENCORE_CARD: ENCORE_CARD
+      ENCORE_STAGE_CHAIN_AT: ENCORE_STAGE_CHAIN_AT, ENCORE_STAGE_SETS_AT: ENCORE_STAGE_SETS_AT, ENCORE_STAGE_BEST_AT: ENCORE_STAGE_BEST_AT, ENCORE_CARD: ENCORE_CARD,
+      // v9.3
+      PURPLE_CHAIN_AT: PURPLE_CHAIN_AT, PURPLE_SETS_AT: PURPLE_SETS_AT, PURPLE_BEST_AT: PURPLE_BEST_AT, PURPLE_CARD: PURPLE_CARD
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -9331,6 +9473,15 @@ if (typeof window !== 'undefined') {
           rashguardCutShown: !!state.rashguardCutShown, rashguardCutPending: !!state.rashguardCutPending, rashguardCutMsg: state.rashguardCutMsg || '',
           poolCutShown: !!state.poolCutShown, poolCutPending: !!state.poolCutPending, poolCutMsg: state.poolCutMsg || '',
           encoreCutShown: !!state.encoreCutShown, encoreCutPending: !!state.encoreCutPending, encoreCutMsg: state.encoreCutMsg || '',
+          chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT, setsClaimed: state.setsClaimed.slice(), setsDone: setsCompletedCount(),
+          best: state.best, my: myPhotoCount() };
+      },
+      // v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님)
+      purpleUnlocked: purpleUnlocked, checkPurpleUnlock: checkPurpleUnlock, checkPurpleChainUnlock: checkPurpleChainUnlock,
+      openPurplePreview: openPurplePreview, purpleCardHtml: purpleCardHtml, purpleCutDef: purpleCutDef, PURPLE_CARD: PURPLE_CARD,
+      getV93State: function () {
+        return { purple: purpleUnlocked(), purpleChain35: !!state.purpleChain35,
+          purpleCutShown: !!state.purpleCutShown, purpleCutPending: !!state.purpleCutPending, purpleCutMsg: state.purpleCutMsg || '',
           chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT, setsClaimed: state.setsClaimed.slice(), setsDone: setsCompletedCount(),
           best: state.best, my: myPhotoCount() };
       },

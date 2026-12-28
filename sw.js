@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v9.2 (💎 AAA 리마스터 20장 · ⚡ LIVE 2D 화보 9종 ch_5·ch_10·ch_15·⚔️ 발키리·🐇 바니·🌅 산토리니·🏖️ 래쉬가드·💦 풀사이드·🎤 앙코르 · 👑 스페셜 · 마스터 쇼케이스 6종 · 🏆 세트 도감 보상) — Service Worker
+/* 🍉 과일 머지 v9.3 (💎 AAA 리마스터 20장 · ⚡ LIVE 2D 화보 9종 ch_5·ch_10·ch_15·⚔️ 발키리·🐇 바니·🌅 산토리니·🏖️ 래쉬가드·💦 풀사이드·🎤 앙코르 · 💜 퍼플 네온 퀸 UR 정적 STAGE UR · 👑 스페셜 · 마스터 쇼케이스 7종 · 🏆 세트 도감 보상) — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·영상·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v9-2).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v9-3).
  */
-const CACHE_NAME = 'fruit-merge-v9-2';
+const CACHE_NAME = 'fruit-merge-v9-3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -51,6 +51,7 @@ const PRECACHE_URLS = [
   './assets/ch_pool_live.mp4',
   './assets/ch_encore.jpg',
   './assets/ch_encore_live.mp4',
+  './assets/ch_purple.jpg',
   './assets/f_1.jpg',
   './assets/f_2.jpg',
   './assets/f_3.jpg',

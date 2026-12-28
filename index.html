@@ -1330,6 +1330,37 @@ img{-webkit-user-drag:none}
 .encore-card.chain-cut.bunny .encore-title{color:#FFF0F6; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(255,140,190,.95), 0 2px 0 rgba(50,4,24,.9)}
 .encore-card.chain-cut.bunny .encore-name{color:#FFE3F2}
 .encore-card.chain-cut.bunny .encore-skin{color:#4A0A2E; background:linear-gradient(90deg,#FFE9B8,#FF9AD0,#FFD9A0); box-shadow:0 2px 0 rgba(130,30,80,.55)}
+/* ── v9.1: 🌅 산토리니 석양 테라스 (VIP LIVE · 3번째 스페셜 카드 — 2열 아래 full-width 가로 쇼케이스) ── */
+.spec-card.wide{grid-column:1 / -1; flex-direction:row; flex-wrap:nowrap; align-items:stretch}
+.spec-card.wide .spec-img{width:44%; flex:0 0 44%; aspect-ratio:3/4; min-width:0}
+.spec-card.wide .spec-meta{flex:1 1 56%; min-width:0; padding:10px 10px 11px; justify-content:center; gap:5px}
+.spec-card.wide .spec-name{font-size:16px; line-height:1.28}
+.spec-card.wide .spec-cond{font-size:11px}
+.spec-card.wide .spec-lock{top:50%; left:22%}
+.santorini-card{background:linear-gradient(180deg,#3A1622,#24101C) padding-box, linear-gradient(120deg,#FFD36E,#FF8A4C,#FFC27A,#FF6F61,#FFE9A8,#FFD36E) border-box;
+  box-shadow:0 3px 0 #A2442E, 0 0 20px rgba(255,150,90,.6)}
+.santorini-card .spec-badge{background:linear-gradient(90deg,#FFE9A8,#FFB25B,#FF8A6B,#FFE9A8); color:#4A1A08; max-width:calc(100% - 42px)}
+.santorini-card .spec-meta{background:linear-gradient(180deg,#341324,#1E0C16)}
+.santorini-card .spec-name{color:#FFF1DA}
+.santorini-card .spec-cond{color:#FFD0A8}
+.santorini-card .spec-cond.ok{color:#8CF7C0}
+.santorini-card.locked .spec-name{color:#C09A8A}
+.lb-img.gr-VIP.santorini, .lb-video.gr-VIP.santorini{border:3px solid transparent;
+  background:linear-gradient(#2A1220,#1A0A14) padding-box, linear-gradient(120deg,#FFD36E,#FF8A4C,#FFC27A,#FF6F61,#FFE9A8,#FFD36E) border-box;
+  background-size:100% 100%, 260% 100%; animation:valkBorder 2.6s linear infinite;
+  box-shadow:0 0 0 2px rgba(255,225,170,.5), 0 0 34px rgba(255,140,80,.72), 0 0 66px rgba(255,210,120,.5)}
+.grade-badge.gr-VIP.santorini{color:#4A1A08; background:linear-gradient(90deg,#FFE9A8,#FFB25B,#FFF1CC,#FF8A6B,#FFE9A8); background-size:250% 100%; animation:urBadge 1.6s linear infinite; letter-spacing:.04em}
+/* 🌅 산토리니 석양 테라스 — 선셋-골드 컷인 */
+.encore-card.chain-cut.santorini{background:linear-gradient(180deg, rgba(46,18,16,.98), rgba(24,8,10,.98)) padding-box,
+    linear-gradient(120deg,#FFE9A8,#FFB25B,#FF6F61,#FFD36E,#FF8A4C,#FFE9A8) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(40,8,4,.82), 0 0 46px rgba(255,140,70,.72), 0 0 76px rgba(255,210,120,.55)}
+.encore-card.chain-cut.santorini::before{background:conic-gradient(from 0deg, rgba(255,211,110,.38), rgba(255,138,76,.34), rgba(255,233,168,.32), rgba(255,111,97,.34), rgba(255,211,110,.38))}
+.encore-card.chain-cut.santorini .encore-badge{color:#4A1A08; background:linear-gradient(90deg,#FFE9A8,#FFB25B,#FFF1CC,#FF8A6B,#FFE9A8); background-size:220% 100%}
+.encore-card.chain-cut.santorini .encore-photo{border-color:transparent; background:linear-gradient(#2A1008,#2A1008) padding-box, linear-gradient(120deg,#FFE9A8,#FFB25B,#FF6F61,#FFD36E) border-box}
+.encore-card.chain-cut.santorini .encore-title{color:#FFF6E4; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(255,150,80,.95), 0 2px 0 rgba(50,14,4,.9)}
+.encore-card.chain-cut.santorini .encore-name{color:#FFE4C4}
+.encore-card.chain-cut.santorini .encore-skin{color:#4A1A08; background:linear-gradient(90deg,#FFE9A8,#FFB25B,#FFD9A0); box-shadow:0 2px 0 rgba(140,60,20,.55)}
 @media (max-width:350px){
   .set-name{font-size:14px}
   .lb-live-btn{padding:0 10px; font-size:12.5px}
@@ -1337,6 +1368,11 @@ img{-webkit-user-drag:none}
   .spec-card .spec-badge{font-size:8.5px; padding:2px 5px 1px; max-width:calc(100% - 10px)}
   .spec-card .spec-view{display:none}
   .spec-card .spec-cond{font-size:9.5px}
+  .spec-card.wide .spec-name{font-size:14px}
+  .spec-card.wide .spec-cond{font-size:10px}
+  .spec-card.wide .spec-meta{padding:8px 7px 9px}
+  .master-sub.special{gap:1px 4px; padding:3px 6px 2px; flex-wrap:wrap; white-space:normal}
+  .master-sub.special small{font-size:8.5px; line-height:1.25}
 }
 @media (max-width:350px){
   .gal-filter-tab{font-size:13px}
@@ -1954,6 +1990,16 @@ var BUNNY_CARD = {
   title: '🐇 클래식 바니 무대 디바', en: 'CLASSIC BUNNY STAGE DIVA',
   hint: '20연쇄 달성 또는 🏆 세트 도감 3세트 완성 시 해금', okTxt: '20연쇄 · 3세트 완성',
   cutName: '🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
+};
+// ── v9.1: 🌅 산토리니 석양 테라스 (VIP LIVE · 25연쇄 또는 🏆 4세트 보상 수령 · 새 저장 키 없이 기존 chainGallery/setsClaimed 재사용) ──
+var SANTORINI_CHAIN_AT = 25;   // 25연쇄 달성으로 🌅 산토리니 석양 테라스 해금
+var SANTORINI_SETS_AT  = 4;    // 🏆 세트 도감 4세트 보상 수령으로 🌅 산토리니 석양 테라스 해금
+var SANTORINI_CARD = {
+  key: 'santorini', img: 'assets/ch_santorini.jpg', grade: 'VIP', badge: '🌅 VIP LIVE', cls: 'santorini', wide: true,
+  liveVideo: 'assets/ch_santorini_live.mp4', liveImg: 'assets/ch_santorini_live.webp',
+  title: '🌅 산토리니 석양 테라스', en: 'SANTORINI SUNSET TERRACE',
+  hint: '25연쇄 달성 또는 🏆 세트 도감 4세트 보상 수령 시 해금', okTxt: '25연쇄 · 4세트 완성',
+  cutName: '🏆 4세트 완성! 🌅 산토리니 석양 테라스 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
 };
 var SETS = [
   { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '현재 테마(여신/남신) 기본 화보 10 / 10' },
@@ -3145,7 +3191,12 @@ var state = {
   // ── v9.0: 🐇 클래식 바니 무대 디바 (컷인만 메모리 상태 · 새 저장 키 없음) ──
   bunnyCutShown: false,         // 이번 세션에 바니 해금 컷인을 이미 보여 줬는지
   bunnyCutPending: false,       // 발키리 컷인 뒤에 바니 컷인을 이어서 보여 줄 예약
-  bunnyCutMsg: ''               // 예약된 바니 컷인 문구
+  bunnyCutMsg: '',              // 예약된 바니 컷인 문구
+  // ── v9.1: 🌅 산토리니 석양 테라스 (컷인만 메모리 상태 · 새 저장 키 없음) ──
+  santoriniChain25: false,      // 25연쇄 달성으로 산토리니 해금 (fruitmerge.chainGallery 'ch25')
+  santoriniCutShown: false,     // 이번 세션에 산토리니 해금 컷인을 이미 보여 줬는지
+  santoriniCutPending: false,   // 다른 컷인 뒤에 산토리니 컷인을 이어서 보여 줄 예약
+  santoriniCutMsg: ''           // 예약된 산토리니 컷인 문구
 };
 
 // ── 동적 배열 ──
@@ -3512,6 +3563,9 @@ function chainRewardPass(x, y, critMul) {
   checkValkChainUnlock();
   // v9.0: 🐇 클래식 바니 무대 디바 해금 (20연쇄 또는 🏆 3세트 완성 · 컷인은 한 번만)
   checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
+  // v9.1: 🌅 산토리니 석양 테라스 해금 (25연쇄 또는 🏆 4세트 완성 · 컷인은 한 번만)
+  checkSantoriniChainUnlock();
+  checkSantoriniUnlock('🏆 4세트 완성! 🌅 산토리니 석양 테라스 해금');
   return res;
 }
 
@@ -4399,6 +4453,8 @@ function doGameOver(timeUp) {
   hideChainCut();
   // v9.0: 게임 오버로 🏆 세트 도감 3세트가 완성됐으면 🐇 바니 해금 컷인 (처음 한 번만)
   checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
+  // v9.1: 게임 오버로 🏆 세트 도감 4세트가 완성됐으면 🌅 산토리니 해금 컷인 (처음 한 번만)
+  checkSantoriniUnlock('🏆 4세트 완성! 🌅 산토리니 석양 테라스 해금');
   hideEncore(true);
   if (timeUp) sndTimeUp(); else sndGameOver();
   buzz([35, 50, 35]);
@@ -5425,6 +5481,9 @@ function loadSaved() {
   // v9.0: 🐇 바니 해금 컷인은 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
   state.bunnyCutPending = false; state.bunnyCutMsg = '';
   state.bunnyCutShown = bunnyUnlocked();
+  // v9.1: 🌅 산토리니 해금 컷인도 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
+  state.santoriniCutPending = false; state.santoriniCutMsg = '';
+  state.santoriniCutShown = santoriniUnlocked();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -5820,6 +5879,8 @@ function collectMyPhotos() {
   if (valkUnlocked()) out.push({ kind: 'valk' });
   // v9.0: 🐇 클래식 바니 무대 디바 (해금 시 발키리 바로 뒤에 합류)
   if (bunnyUnlocked()) out.push({ kind: 'bunny' });
+  // v9.1: 🌅 산토리니 석양 테라스 (해금 시 내 화보 맨 끝에 합류)
+  if (santoriniUnlocked()) out.push({ kind: 'santorini' });
   return out;
 }
 // 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
@@ -5832,6 +5893,7 @@ function myPhotoCount() {
   for (i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) n++;
   if (valkUnlocked()) n++;
   if (bunnyUnlocked()) n++;
+  if (santoriniUnlocked()) n++;
   return n;
 }
 // 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
@@ -5936,6 +5998,23 @@ function slideItemView(it) {
       live: true,
       liveVideo: bn.liveVideo || '',
       liveImg: bn.liveImg || ''
+    };
+  }
+  // v9.1: 🌅 산토리니 석양 테라스 (VIP LIVE)
+  if (it.kind === 'santorini') {
+    var sn = SANTORINI_CARD;
+    return {
+      key: 'santorini',
+      img: sn.img, imgCls: 'lb-img gr-VIP santorini', alt: sn.title,
+      gradeText: 'VIP', gradeCls: 'grade-badge gr-VIP santorini lb-grade',
+      badge: sn.badge, badgeCls: 'grade-badge gr-VIP santorini',
+      title: sn.title,
+      sub: '🌅 VIP LIVE · ' + sn.en + ' · 25연쇄 달성 또는 🏆 4세트 완성 해금 · ' + sn.badge,
+      col: '🌅 스페셜 LIVE',
+      cond: '25연쇄 · 4세트 완성',
+      live: true,
+      liveVideo: sn.liveVideo || '',
+      liveImg: sn.liveImg || ''
     };
   }
   return null;
@@ -6439,6 +6518,7 @@ function loadChainGallery() {
   state.valkChain20 = false;
   state.chainCutT = -1; state.chainCutKey = '';
   state.bunnyCutShown = false; state.bunnyCutPending = false; state.bunnyCutMsg = '';
+  state.santoriniChain25 = false; state.santoriniCutShown = false; state.santoriniCutPending = false; state.santoriniCutMsg = '';
   if (els.chainCutVeil) els.chainCutVeil.hidden = true;
   try {
     var raw = sget(K8.chainGallery);
@@ -6449,6 +6529,7 @@ function loadChainGallery() {
           var k = String(arr[i]);
           if (k === 'ch5' || k === 'ch10' || k === 'ch15') state.chainGallery[k] = true;
           else if (k === 'ch20') state.valkChain20 = true;
+          else if (k === 'ch25') state.santoriniChain25 = true;
         }
       }
     }
@@ -6461,6 +6542,7 @@ function saveChainGallery() {
     if (state.chainGallery && state.chainGallery[d.key]) out.push(d.key);
   }
   if (state.valkChain20) out.push('ch20');
+  if (state.santoriniChain25) out.push('ch25');
   sset(K8.chainGallery, JSON.stringify(out));
 }
 function chainGalleryUnlocked(def) {
@@ -6546,6 +6628,17 @@ function hideChainCut() {
     if (!state.bunnyCutShown && bunnyUnlocked()) {
       state.bunnyCutShown = true;
       showChainCut(bunnyCutDef(bmsg));
+      return;
+    }
+  }
+  // v9.1: 그다음 예약된 🌅 산토리니 컷인이 있으면 이어서 보여 준다
+  if (state.santoriniCutPending) {
+    var smsg = state.santoriniCutMsg || SANTORINI_CARD.cutName;
+    state.santoriniCutPending = false;
+    state.santoriniCutMsg = '';
+    if (!state.santoriniCutShown && santoriniUnlocked()) {
+      state.santoriniCutShown = true;
+      showChainCut(santoriniCutDef(smsg));
     }
   }
 }
@@ -6660,6 +6753,47 @@ function checkBunnyUnlock(cutName) {
   showChainCut(bunnyCutDef(cutName || BUNNY_CARD.cutName));
   return true;
 }
+// v9.1: 🌅 산토리니 석양 테라스 해금: 25연쇄(santoriniChain25 / chainCount>=25 · 'ch25') OR 🏆 세트 도감 4세트 보상 수령 (기존 chainGallery/setsClaimed 재사용 · 새 저장 키 없음)
+function santoriniUnlocked() {
+  if (state.santoriniChain25) return true;
+  if (state.chainCount >= SANTORINI_CHAIN_AT) return true;
+  if (state.setsClaimed && state.setsClaimed.length >= SANTORINI_SETS_AT) return true;
+  return false;
+}
+function santoriniCutDef(cutName) {
+  return { key: 'santorini', cls: 'santorini', badge: SANTORINI_CARD.badge, img: SANTORINI_CARD.img, title: SANTORINI_CARD.title,
+    cutName: cutName || SANTORINI_CARD.cutName, cutHint: SANTORINI_CARD.cutHint };
+}
+// 🌅 산토리니 첫 해금 순간 선셋-골드 컷인 (다른 컷인이 떠 있으면 닫힐 때 이어서 표시)
+function checkSantoriniUnlock(cutName) {
+  if (!santoriniUnlocked()) return false;
+  if (state.santoriniCutShown || state.santoriniCutPending) return false;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'santorini') {
+    state.santoriniCutPending = true;
+    state.santoriniCutMsg = cutName || SANTORINI_CARD.cutName;
+    return false;
+  }
+  state.santoriniCutShown = true;
+  showChainCut(santoriniCutDef(cutName || SANTORINI_CARD.cutName));
+  return true;
+}
+// 25연쇄 달성 첫 순간: 영구 해금 저장(fruitmerge.chainGallery 'ch25') + 선셋-골드 컷인
+function checkSantoriniChainUnlock() {
+  if (state.chainCount < SANTORINI_CHAIN_AT) return false;
+  if (state.santoriniChain25) return false;
+  state.santoriniChain25 = true;
+  saveChainGallery();
+  if (state.modal === 'gallery') renderGallery();
+  if (state.santoriniCutShown || state.santoriniCutPending) return true;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'santorini') {
+    state.santoriniCutPending = true;
+    state.santoriniCutMsg = '25연쇄 달성! 🌅 산토리니 석양 테라스 해금';
+    return true;
+  }
+  state.santoriniCutShown = true;
+  showChainCut(santoriniCutDef('25연쇄 달성! 🌅 산토리니 석양 테라스 해금'));
+  return true;
+}
 // 20연쇄 달성 첫 순간: 영구 해금 저장(fruitmerge.chainGallery 'ch20') + 로즈골드/네온 컷인
 function checkValkChainUnlock() {
   if (state.chainCount < VALK_CHAIN_AT) return false;
@@ -6741,6 +6875,8 @@ function claimSet(id) {
   if (gotValk) showChainCut(valkCutDef(VALK_CARD.cutName));
   // v9.0: 🏆 3세트 완성 보상 시 🐇 바니 해금 컷인 (발키리 컷인이 떠 있으면 닫힐 때 이어서)
   checkBunnyUnlock('🏆 3세트 완성! 🐇 클래식 바니 무대 디바 해금');
+  // v9.1: 🏆 4세트 완성 보상 시 🌅 산토리니 해금 컷인 (앞 컷인이 떠 있으면 닫힐 때 이어서)
+  checkSantoriniUnlock('🏆 4세트 완성! 🌅 산토리니 석양 테라스 해금');
   showSetNotice('🎉 ' + def.label + ' 완성! +' + def.reward + '🍒 · 칭호 「' + def.title + '」 획득' + (gotValk ? ' · ⚔️ 사이버 발키리 디바 해금!' : ''));
   spawnSetConfetti();
   renderGallery();
@@ -6763,14 +6899,14 @@ function onSetListClick(e) {
 function specCardHtml(card, un, kind, viewHtml, lockHint) {
   var liveTag = '<span class="live-badge spec-live" aria-label="LIVE 2D 움직이는 화보"><i></i>LIVE</span>';
   if (un) {
-    return '<button type="button" class="spec-card ' + card.cls + '-card on" data-' + kind + '="1" aria-label="' + card.title + ' ' + card.badge + ' 크게 보기">' +
+    return '<button type="button" class="spec-card ' + card.cls + '-card' + (card.wide ? ' wide' : '') + ' on" data-' + kind + '="1" aria-label="' + card.title + ' ' + card.badge + ' 크게 보기">' +
       '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
       '<img class="spec-img" src="' + card.img + '" alt="' + card.title + '" draggable="false">' +
       '<span class="spec-view">보기</span>' +
       '<span class="spec-meta"><span class="spec-name">' + card.title + '</span>' +
       '<span class="spec-cond ok">✓ ' + card.okTxt + '</span></span></button>';
   }
-  return '<div class="spec-card ' + card.cls + '-card locked" data-' + kind + '-locked="1" role="img" aria-label="' + card.title + ' 잠금 · ' + lockHint + '">' +
+  return '<div class="spec-card ' + card.cls + '-card' + (card.wide ? ' wide' : '') + ' locked" data-' + kind + '-locked="1" role="img" aria-label="' + card.title + ' 잠금 · ' + lockHint + '">' +
     '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
     '<img class="spec-img" src="' + card.img + '" alt="" aria-hidden="true" draggable="false">' +
     '<span class="spec-lock" aria-hidden="true">🔒</span>' +
@@ -6785,11 +6921,15 @@ function valkCardHtml() {
 function bunnyCardHtml() {
   return specCardHtml(BUNNY_CARD, bunnyUnlocked(), 'bunny', '', BUNNY_CARD.hint);
 }
+// 🌅 산토리니 석양 테라스 쇼케이스 카드 (v9.1: 2열 아래 full-width 가로 쇼케이스 · VIP LIVE)
+function santoriniCardHtml() {
+  return specCardHtml(SANTORINI_CARD, santoriniUnlocked(), 'santorini', '', SANTORINI_CARD.hint);
+}
 function valkSectionHtml() {
   var h = '';
   h += '<div class="world-block special-block">';
-  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>⚔️ 발키리 · 🐇 바니 LIVE</small></div>';
-  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 2종">' + valkCardHtml() + bunnyCardHtml() + '</div></div>';
+  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>⚔️ 발키리 · 🐇 바니 · 🌅 산토리니 LIVE</small></div>';
+  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 3종">' + valkCardHtml() + bunnyCardHtml() + santoriniCardHtml() + '</div></div>';
   return h;
 }
 function openValkPreview() {
@@ -6808,6 +6948,17 @@ function openBunnyPreview() {
   var list = collectMyPhotos();
   var pos = -1;
   for (var i = 0; i < list.length; i++) if (list[i].kind === 'bunny') { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
+}
+// v9.1: 🌅 산토리니 석양 테라스 카드 탭 → 전체화면 LIVE 슬라이드 뷰어
+function openSantoriniPreview() {
+  if (!santoriniUnlocked()) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'santorini') { pos = i; break; }
   if (pos < 0) return false;
   var ok = openSlideViewer(list, pos);
   if (ok) sndEncore();
@@ -7043,6 +7194,12 @@ function onMasterRowClick(e) {
       return;
     }
     if (t.dataset && t.dataset.bunnyLocked !== undefined) { sndUi(); return; }
+    // v9.1: 🌅 산토리니 석양 테라스 카드 탭
+    if (t.dataset && t.dataset.santorini !== undefined) {
+      if (santoriniUnlocked()) openSantoriniPreview(); else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.santoriniLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -8675,7 +8832,9 @@ if (typeof window !== 'undefined') {
       // v8.3
       SLIDE_AUTO_SEC: SLIDE_AUTO_SEC, SWIPE_THRESHOLD: SWIPE_THRESHOLD,
       // v8.4
-      VALK_CHAIN_AT: VALK_CHAIN_AT, VALK_CARD: VALK_CARD, SETS: SETS, SETS_CLAIMED_KEY: SETS_CLAIMED_KEY
+      VALK_CHAIN_AT: VALK_CHAIN_AT, VALK_CARD: VALK_CARD, SETS: SETS, SETS_CLAIMED_KEY: SETS_CLAIMED_KEY,
+      // v9.1
+      SANTORINI_CHAIN_AT: SANTORINI_CHAIN_AT, SANTORINI_SETS_AT: SANTORINI_SETS_AT, SANTORINI_CARD: SANTORINI_CARD
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -8733,6 +8892,14 @@ if (typeof window !== 'undefined') {
       // v9.0: 🐇 클래식 바니 무대 디바 SPECIAL LIVE · 👑 스페셜 · 마스터 쇼케이스
       bunnyUnlocked: bunnyUnlocked, checkBunnyUnlock: checkBunnyUnlock, openBunnyPreview: openBunnyPreview, bunnyCardHtml: bunnyCardHtml,
       bunnyCutDef: bunnyCutDef, specCardHtml: specCardHtml, BUNNY_CARD: BUNNY_CARD, BUNNY_SETS_AT: BUNNY_SETS_AT, VALK_CARD: VALK_CARD,
+      // v9.1: 🌅 산토리니 석양 테라스 VIP LIVE
+      santoriniUnlocked: santoriniUnlocked, checkSantoriniUnlock: checkSantoriniUnlock, checkSantoriniChainUnlock: checkSantoriniChainUnlock,
+      openSantoriniPreview: openSantoriniPreview, santoriniCardHtml: santoriniCardHtml, santoriniCutDef: santoriniCutDef, SANTORINI_CARD: SANTORINI_CARD,
+      getV91State: function () {
+        return { santorini: santoriniUnlocked(), santoriniChain25: !!state.santoriniChain25, santoriniCutShown: !!state.santoriniCutShown,
+          santoriniCutPending: !!state.santoriniCutPending, santoriniCutMsg: state.santoriniCutMsg || '', chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT,
+          setsClaimed: state.setsClaimed.slice(), setsDone: setsCompletedCount(), bunnyCutPending: !!state.bunnyCutPending, bunnyCutShown: !!state.bunnyCutShown, valk20: state.valkChain20 };
+      },
       getV90State: function () {
         return { bunny: bunnyUnlocked(), valk: valkUnlocked(), bunnyCutShown: !!state.bunnyCutShown, bunnyCutPending: !!state.bunnyCutPending,
           bunnyCutMsg: state.bunnyCutMsg || '', chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT, setsDone: setsCompletedCount(),

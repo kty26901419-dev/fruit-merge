@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v8.1 (🔥 연쇄 크리 + 연쇄 히든 화보) — Service Worker
+/* 🍉 과일 머지 v8.2 (🔥 연쇄 크리 + 🥂 15연쇄 VIP 히든 화보) — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v8-2).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v8-3).
  */
-const CACHE_NAME = 'fruit-merge-v8-1';
+const CACHE_NAME = 'fruit-merge-v8-2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
   './assets/s_splash.jpg',
   './assets/ch_5.jpg',
   './assets/ch_10.jpg',
+  './assets/ch_15.jpg',
   './assets/f_1.jpg',
   './assets/f_2.jpg',
   './assets/f_3.jpg',

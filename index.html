@@ -1093,6 +1093,131 @@ img{-webkit-user-drag:none}
   62%{transform:scale(1.04) rotate(-2deg) translateX(-3px)}
   78%{transform:scale(1.02) rotate(1deg) translateX(2px)}
   100%{transform:scale(1) rotate(0) translateX(0); opacity:1}}
+
+/* ── v8.3: 🖼️ 내 화보 슬라이드 갤러리 ── */
+/* 시작 화면 「🖼️ 내 화보」 버튼 */
+.start-gal-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; margin:0 0 8px;
+  border-radius:18px; background:linear-gradient(180deg,#FFF0F4 0%,#FFC6D6 100%); border:2px solid #F29DB1; box-shadow:0 4px 0 #D9738C;
+  color:#8E1F3A; transition:transform .07s, box-shadow .07s}
+.start-gal-btn .sgb-main{font-family:Jua,Pretendard,sans-serif; font-size:19px; letter-spacing:.01em; line-height:1}
+.start-gal-btn .sgb-cnt{display:inline-flex; align-items:center; min-height:25px; padding:2px 10px 1px; border-radius:999px;
+  background:#fff; color:#B02A44; font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:15px; line-height:1.2;
+  box-shadow:inset 0 0 0 1.5px #F2B8C6; font-variant-numeric:tabular-nums}
+.start-gal-btn:active{transform:translateY(2px); box-shadow:0 2px 0 #D9738C}
+
+/* 갤러리 모달: ✨ 내 화보만 / 📚 전체 도감 필터 */
+.gal-filter{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:3px; margin:0 0 8px; border-radius:15px;
+  background:#FFE7D1; border:1.5px solid #F2B784; box-shadow:inset 0 1px 2px rgba(120,70,30,.12)}
+.gal-filter-tab{min-height:44px; border-radius:11px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8A6440;
+  display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; transition:background .15s, color .15s, box-shadow .15s}
+.gal-filter-tab.on{background:#FFF8EA; color:#B4431E; box-shadow:0 2px 0 #D9A567, 0 0 0 1px #D9A567}
+.gal-filter-tab:active{transform:scale(.97)}
+.gal-mine-pane, .gal-all-pane{min-width:0}
+.gal-mine-bar{display:flex; align-items:center; gap:8px; margin:0 0 9px; padding:8px 9px 8px 12px; border-radius:18px;
+  background:linear-gradient(90deg,#FFF3D6 0%,#FFE3EC 100%); border:2px solid #F2C66B; box-shadow:0 3px 0 #E0B15A; text-align:left}
+.gal-mine-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; line-height:1.25}
+.gal-mine-info b{font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:17px; color:#8E1F3A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gal-mine-info small{font-size:11.5px; font-weight:800; color:#8A6440; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gal-slide-btn{flex:0 0 auto; min-height:44px; padding:0 13px; border-radius:14px; white-space:nowrap;
+  background:linear-gradient(180deg,#FF8A72 0%,#E4475E 100%); color:#fff; font-family:Jua,Pretendard,sans-serif; font-size:16px;
+  box-shadow:0 3px 0 #A82B43; text-shadow:0 1px 0 rgba(140,20,40,.3); transition:transform .07s, box-shadow .07s}
+.gal-slide-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #A82B43}
+.gal-mine-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px}
+.gal-mine-card{position:relative; display:block; width:100%; text-align:left; border-radius:16px; overflow:hidden; padding:0;
+  background:#FFF1DA; border:2px solid #F2B8C6; box-shadow:0 3px 0 #E58BA0}
+.gal-mine-card:active{transform:translateY(2px); box-shadow:0 1px 0 #E58BA0}
+.gal-mine-card .gmc-img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#16202E}
+.gal-mine-card .gmc-badge{position:absolute; left:6px; top:6px; z-index:3; max-width:calc(100% - 12px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.gal-mine-card .gmc-no{position:absolute; right:6px; top:6px; z-index:3; font-family:Jua,Pretendard,sans-serif; font-size:11px; color:#fff;
+  background:rgba(24,14,8,.62); border-radius:999px; padding:2px 7px 1px; line-height:1.35}
+.gal-mine-card .gmc-meta{display:block; padding:6px 8px 7px; background:#FFF8EA}
+.gal-mine-card .gmc-title{display:block; font-family:Jua,sans-serif; font-size:13.5px; color:#4A2E1C; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gal-mine-card .gmc-sub{display:block; font-size:10.5px; font-weight:800; color:#8A6440; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gal-mine-empty{padding:20px 14px 18px; border-radius:20px; background:#FFF3DA; border:2px dashed #E0B15A; margin:0 0 12px;
+  font-size:13.5px; font-weight:800; color:#7A5A3E; line-height:1.6; word-break:keep-all}
+.gal-mine-empty b{display:block; font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:19px; color:#B4431E; margin-bottom:2px}
+
+/* 전체화면 스와이프 슬라이드 감상 */
+#lightbox{position:fixed; inset:0; z-index:95; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; overflow:hidden;
+  padding-top:calc(6px + env(safe-area-inset-top)); padding-bottom:calc(6px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 50% 28%, rgba(46,20,12,.97) 0%, rgba(16,7,4,.985) 64%, rgba(8,3,2,.99) 100%)}
+.lb-top{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 12px; min-height:48px}
+.lb-counter{display:inline-flex; align-items:center; min-height:32px; padding:3px 13px 2px; border-radius:999px; background:rgba(255,248,234,.14);
+  border:1.5px solid rgba(255,228,190,.4); color:#FFF3D6; font-family:Jua,Pretendard,sans-serif; font-size:15.5px; letter-spacing:.02em;
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+.lb-x{flex:0 0 auto; width:48px; height:48px; border-radius:999px; background:rgba(255,248,234,.14); border:1.5px solid rgba(255,228,190,.4);
+  color:#FFF8EA; font-family:Pretendard,sans-serif; font-size:19px; font-weight:900; line-height:1; display:grid; place-items:center;
+  transition:transform .07s, background .12s}
+.lb-x:active{transform:scale(.92); background:rgba(255,248,234,.28)}
+.lb-viewport{position:relative; flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center;
+  padding:2px 46px; touch-action:pan-y; overflow:hidden}
+.lb-slide{position:relative; width:100%; max-width:360px; max-height:100%; display:flex; flex-direction:column; align-items:center; text-align:center;
+  will-change:transform, opacity; user-select:none; -webkit-user-select:none}
+.lb-slide .lb-img{max-width:100%; max-height:50vh; max-height:50dvh; width:auto; height:auto; border-radius:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,.5); object-fit:contain; display:block; -webkit-user-drag:none; pointer-events:none}
+.lb-meta{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; margin:10px 0 0; min-height:24px; max-width:100%}
+#lightbox .lb-grade{margin-top:0; flex:0 0 auto}
+.lb-col{display:inline-flex; align-items:center; min-height:24px; padding:2px 9px 1px; border-radius:999px; background:rgba(255,248,234,.14);
+  border:1.5px solid rgba(255,228,190,.35); color:#FFE9C4; font-size:11.5px; font-weight:900; line-height:1.3; white-space:nowrap}
+.lb-cond{display:inline-flex; align-items:center; min-height:24px; padding:2px 9px 1px; border-radius:999px; background:rgba(46,150,100,.28);
+  border:1.5px solid rgba(140,230,180,.55); color:#BFF3D4; font-size:11.5px; font-weight:900; line-height:1.3; white-space:nowrap}
+#lightbox .lb-title{margin:8px 0 2px; font-size:20px; line-height:1.25; word-break:keep-all}
+#lightbox .lb-sub{margin:0; font-size:12px; line-height:1.45; word-break:keep-all}
+.lb-nav{position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:999px; z-index:3;
+  background:rgba(255,248,234,.16); border:1.5px solid rgba(255,228,190,.45); color:#FFF8EA; font-size:30px; line-height:1;
+  font-family:Pretendard,sans-serif; display:grid; place-items:center; padding:0 0 4px; transition:transform .07s, background .12s}
+.lb-nav:active{transform:translateY(-50%) scale(.92); background:rgba(255,248,234,.32)}
+.lb-prev{left:4px}
+.lb-next{right:4px}
+.lb-controls{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 12px 4px}
+.lb-auto{min-height:44px; padding:0 16px; border-radius:999px; background:rgba(255,248,234,.16); border:1.5px solid rgba(255,228,190,.45);
+  color:#FFF3D6; font-family:Jua,Pretendard,sans-serif; font-size:15px; white-space:nowrap; transition:transform .07s, background .12s}
+.lb-auto.on{background:linear-gradient(180deg,#FFE08A,#FFB52E); color:#6B3E00; border-color:#FFF3C4; box-shadow:0 0 16px rgba(255,200,70,.55)}
+.lb-auto:active{transform:translateY(2px)}
+.lb-close{min-height:44px; padding:0 22px; border-radius:999px; background:#FFF8EA; color:#B02A44; font-family:Jua,Pretendard,sans-serif;
+  font-size:16px; box-shadow:0 4px 0 #C9861A}
+.lb-close:active{transform:translateY(2px); box-shadow:0 2px 0 #C9861A}
+.lb-strip-wrap{flex:0 0 auto; width:100%; min-width:0; padding:2px 0 0}
+.lb-strip{display:flex; gap:7px; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; touch-action:pan-x;
+  padding:4px 12px 8px; scrollbar-width:thin}
+.lb-thumb{position:relative; flex:0 0 auto; width:52px; height:70px; padding:0; border-radius:11px; overflow:hidden;
+  border:2px solid rgba(255,228,190,.28); background:#20120C; opacity:.62; transition:transform .12s, opacity .12s, border-color .12s, box-shadow .12s}
+.lb-thumb img{display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none}
+.lb-thumb .lb-thumb-no{position:absolute; left:4px; bottom:2px; font-family:Jua,Pretendard,sans-serif; font-size:10px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.9); line-height:1}
+.lb-thumb.on{opacity:1; border-color:#FFD34E; box-shadow:0 0 0 2px rgba(255,211,78,.45), 0 0 12px rgba(255,190,60,.6); transform:translateY(-2px) scale(1.06)}
+.lb-thumb:active{transform:scale(.95)}
+@keyframes lbInNext{0%{opacity:.15; transform:translateX(34px) scale(.97)}100%{opacity:1; transform:translateX(0) scale(1)}}
+@keyframes lbInPrev{0%{opacity:.15; transform:translateX(-34px) scale(.97)}100%{opacity:1; transform:translateX(0) scale(1)}}
+@keyframes lbInFade{0%{opacity:0; transform:scale(.97)}100%{opacity:1; transform:scale(1)}}
+.lb-slide.lb-in-next{animation:lbInNext .2s ease-out both}
+.lb-slide.lb-in-prev{animation:lbInPrev .2s ease-out both}
+.lb-slide.lb-in-fade{animation:lbInFade .18s ease-out both}
+@media (max-width:350px){
+  .gal-filter-tab{font-size:13px}
+  .gal-mine-info b{font-size:15px}
+  .gal-slide-btn{font-size:14px; padding:0 10px}
+  .gal-mine-card .gmc-title{font-size:12.5px}
+  .lb-viewport{padding:2px 44px}
+  .lb-nav{width:44px; height:44px; font-size:26px}
+  #lightbox .lb-title{font-size:18px}
+}
+@media (max-height:660px){
+  .lb-slide .lb-img{max-height:40vh; max-height:40dvh}
+  .lb-thumb{width:44px; height:58px}
+  .lb-top{min-height:44px}
+  .lb-x{width:44px; height:44px}
+}
+/* 시작 화면이 길어지면(대부분의 폰) 🖼️ 내 화보 버튼까지 한 화면에 들어오도록 여백을 쫙 압축 */
+@media (max-height:900px){
+  .start-card{padding:20px 18px 16px}
+  .start-icon{width:82px; height:82px; margin-bottom:8px}
+  .start-tagline{margin-bottom:8px}
+  .start-pills{margin-bottom:10px}
+  .start-chain-tip{margin-bottom:7px; padding:5px 8px}
+  .start-label{margin-bottom:5px}
+  .start-modes{margin-bottom:8px}
+  .start-best{margin-bottom:6px}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1248,6 +1373,7 @@ img{-webkit-user-drag:none}
     </div>
     <p class="start-best" id="startBest">첫 수박에 도전해 보세요!</p>
     <button type="button" class="start-btn" id="startBtn">시작하기</button>
+    <button type="button" class="start-gal-btn" id="startGalleryBtn" aria-label="🖼️ 내 화보 열기"><span class="sgb-main">🖼️ 내 화보</span><b class="sgb-cnt" id="startGalleryCount">0장</b></button>
     <button type="button" class="btn-rank" id="startRankBtn">🏆 랭킹 보기 / 기록 등록</button>
     <button type="button" class="btn-shop" id="startShopBtn">🍒 앵두 상점 보기</button>
     <p class="start-note">최고 기록과 열린 화보는 그대로 이어져요</p>
@@ -1302,13 +1428,31 @@ img{-webkit-user-drag:none}
       <h2 id="galTitle">📸 아이돌 화보</h2>
       <span class="gal-count" id="galProgress">0 / 10</span>
     </div>
+    <div class="gal-filter" role="tablist" aria-label="화보 보기 방식">
+      <button type="button" class="gal-filter-tab on" id="galFilterMine" role="tab" aria-selected="true">✨ 내 화보만 (0)</button>
+      <button type="button" class="gal-filter-tab" id="galFilterAll" role="tab" aria-selected="false">📚 전체 도감</button>
+    </div>
     <div class="gal-tabs" role="tablist" aria-label="화보 테마 선택">
       <button type="button" class="gal-tab on" id="galTabFemale" role="tab" aria-selected="true" data-theme="female">👩 여신</button>
       <button type="button" class="gal-tab" id="galTabMale" role="tab" aria-selected="false" data-theme="male">👨 남신</button>
     </div>
-    <p class="gal-desc">점수를 올리면 2D K-POP 아이돌 화보 10장이 열려요! 여신·남신 화보를 언제든 바꿔 볼 수 있어요.</p>
-    <div class="master-row" id="masterRow"></div>
-    <div class="gal-grid" id="galGrid"></div>
+    <div class="gal-mine-pane" id="galMinePane">
+      <div class="gal-mine-bar" id="galMineBar">
+        <span class="gal-mine-info"><b id="galMineTitle">✨ 내 화보만</b><small id="galMineSub">모은 화보를 슬라이드로 이어서 감상해 보세요</small></span>
+        <button type="button" class="gal-slide-btn" id="btnSlidePlay">▶ 슬라이드 감상</button>
+      </div>
+      <div class="gal-mine-grid" id="galMineGrid"></div>
+      <div class="gal-mine-empty" id="galMineEmpty" hidden>
+        <b>🖼️ 아직 해금된 화보가 없어요!</b>
+        플레이하거나 5연쇄에 도전해 보세요
+        <button type="button" class="btn-primary" id="btnMineStart" style="margin-top:12px">🚀 시작하기</button>
+      </div>
+    </div>
+    <div class="gal-all-pane" id="galAllPane" hidden>
+      <p class="gal-desc">점수를 올리면 2D K-POP 아이돌 화보 10장이 열려요! 여신·남신 화보를 언제든 바꿔 볼 수 있어요.</p>
+      <div class="master-row" id="masterRow"></div>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
     <button type="button" class="btn-primary" id="btnGalClose">닫기</button>
   </section>
 
@@ -1327,12 +1471,32 @@ img{-webkit-user-drag:none}
   </section>
 </div>
 
-<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="화보 크게 보기">
-  <img class="lb-img" id="lbImg" alt="" src="">
-  <span class="grade-badge gr-R lb-grade" id="lbGrade">R</span>
-  <div class="lb-title" id="lbTitle"></div>
-  <div class="lb-sub" id="lbSub"></div>
-  <button type="button" class="lb-close" id="lbClose">닫기</button>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="내 화보 슬라이드 감상">
+  <div class="lb-top">
+    <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <button type="button" class="lb-x" id="lbX" aria-label="화보 감상 닫기">✕</button>
+  </div>
+  <div class="lb-viewport" id="lbViewport">
+    <div class="lb-slide" id="lbSlide">
+      <img class="lb-img" id="lbImg" alt="" src="" draggable="false">
+      <div class="lb-meta">
+        <span class="grade-badge gr-R lb-grade" id="lbGrade">R</span>
+        <span class="lb-col" id="lbCol"></span>
+        <span class="lb-cond" id="lbCond"></span>
+      </div>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-sub" id="lbSub"></div>
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전 화보 보기">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 화보 보기">›</button>
+  </div>
+  <div class="lb-controls">
+    <button type="button" class="lb-auto" id="lbAuto" aria-pressed="false">▶ 자동</button>
+    <button type="button" class="lb-close" id="lbClose">닫기</button>
+  </div>
+  <div class="lb-strip-wrap">
+    <div class="lb-strip" id="lbStrip" role="tablist" aria-label="내 화보 목록"></div>
+  </div>
 </div>
 
 <div id="rankModal" hidden role="dialog" aria-modal="true" aria-labelledby="rankTitle">
@@ -2778,7 +2942,14 @@ var state = {
   // ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 · 15연쇄 VIP · 영구 해금) ──
   chainGallery: { ch5: false, ch10: false, ch15: false }, // 영구 저장 fruitmerge.chainGallery
   chainCutT: -1,                // 해금 컷인 나이(초), -1=숨김
-  chainCutKey: ''               // 컷인으로 보여 준 화보 키
+  chainCutKey: '',              // 컷인으로 보여 준 화보 키
+  // ── v8.3: 🖼️ 내 화보 슬라이드 갤러리 ──
+  galFilter: 'all',             // 갤러리 필터 'mine'(✨ 내 화보만) | 'all'(📚 전체 도감)
+  lightboxList: [],             // 슬라이드 감상 중인 내 화보 목록 [{kind, idx|mIdx|wIdx|sIdx|cIdx}]
+  lightboxPos: -1,              // 현재 슬라이드 위치 (0-based)
+  lightboxAuto: false,          // ▶ 자동 넘김 켜짐 여부
+  slideTimer: 0,                // 자동 넘김까지 누적 시간(초)
+  slideDir: 0                   // 마지막 슬라이드 전환 방향 (+1 다음 / -1 이전 / 0 첫 표시)
 };
 
 // ── 동적 배열 ──
@@ -4197,6 +4368,8 @@ function updateTimeAttack(dt) {
 
 // ────────────────────────── 업데이트 ──────────────────────────
 function update(dt) {
+  // v8.3: ▶ 자동 슬라이드 넘김은 갤러리 모달/시작 화면으로 게임이 일시정지 중이어도 돌아야 한다
+  if (state.lightbox && state.lightboxAuto) updateSlideAuto(dt);
   if (state.paused) return;
   if (!(dt > 0)) return;
   state.time += dt;
@@ -4952,7 +5125,11 @@ function initEls() {
     'startShopBtn', 'btnOverShop', 'ovCherry',
     // v8.1: 🔥 연쇄 크리 HUD · 5/10연쇄 배너 · 연쇄 히든 해금 컷인
     'chainHud', 'chainHudTxt', 'chainHudFill', 'chainBanner', 'chainBannerTitle', 'chainBannerSub',
-    'chainCutVeil', 'chainCutCard', 'chainCutBadge', 'chainCutImg', 'chainCutTitle', 'chainCutName', 'chainCutHint'];
+    'chainCutVeil', 'chainCutCard', 'chainCutBadge', 'chainCutImg', 'chainCutTitle', 'chainCutName', 'chainCutHint',
+    // v8.3: 🖼️ 내 화보 버튼 · 갤러리 필터 탭 · 슬라이드 감상 뷰어
+    'startGalleryBtn', 'startGalleryCount', 'galFilterMine', 'galFilterAll', 'galMinePane', 'galAllPane',
+    'galMineTitle', 'galMineSub', 'btnSlidePlay', 'galMineGrid', 'galMineEmpty', 'btnMineStart',
+    'lbCounter', 'lbX', 'lbViewport', 'lbSlide', 'lbPrev', 'lbNext', 'lbCol', 'lbCond', 'lbAuto', 'lbStrip'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -5409,13 +5586,367 @@ function refreshRevealCard() {
 }
 function refreshLightbox() {
   if (!state.lightbox) return;
-  var idx = state.lightboxIdx;
-  if (idx < 0 || idx >= GAL_N) return;
-  var gi = galItem(idx);
-  if (els.lbImg) { els.lbImg.src = gi.img; els.lbImg.alt = gi.title; applyGradeClass(els.lbImg, gi.grade); }
-  if (els.lbGrade) { els.lbGrade.textContent = gi.grade; applyGradeClass(els.lbGrade, gi.grade); }
-  if (els.lbTitle) els.lbTitle.textContent = gi.title;
-  if (els.lbSub) els.lbSub.textContent = themeInfo().label + ' 화보 ' + (idx + 1) + ' / ' + GAL_N + ' · ' + gi.grade + ' · ' + fmt(gi.pts) + '점 달성 · ' + gi.tag;
+  var list = state.lightboxList || [];
+  if (!list.length || state.lightboxPos < 0 || state.lightboxPos >= list.length) return;
+  renderSlide();
+}
+
+// ────────────────────────── v8.3: 🖼️ 내 화보 슬라이드 갤러리 ──────────────────────────
+var SLIDE_AUTO_SEC = 3.5;   // ▶ 자동 넘김 간격(초)
+var SWIPE_THRESHOLD = 42;   // 이만큼(px) 밀면 다음/이전 화보로 넘어감
+var slideDrag = { active: false, x0: 0, y0: 0, dx: 0, moved: false };
+
+// 마일스톤(앙콜·사이버 UR·MYTHIC·EX) 해금 여부 — 갤러리 카드(masterCardHtml)와 같은 기준
+function milestoneUnlocked(m) { return !!(m && (isMilestoneUnlocked(m.pts) || state.score >= m.pts)); }
+
+// 내가 얻은 화보 전체를 한 줄로 모은다 (현재 테마 기준 기본 화보 → 앙콜/사이버 UR/MYTHIC/EX → 월드 → 썸머 → 연쇄 히든)
+function collectMyPhotos() {
+  var out = [], i;
+  for (i = 0; i < GAL_N; i++) if (state.gallery[i]) out.push({ kind: 'base', idx: i });
+  for (i = 0; i < MILESTONES.length; i++) if (milestoneUnlocked(MILESTONES[i])) out.push({ kind: 'milestone', mIdx: i });
+  for (i = 0; i < WORLD_EDITION.length; i++) if (worldUnlocked(WORLD_EDITION[i])) out.push({ kind: 'world', wIdx: i });
+  for (i = 0; i < SUMMER_RESORT.length; i++) if (worldUnlocked(SUMMER_RESORT[i])) out.push({ kind: 'summer', sIdx: i });
+  for (i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) out.push({ kind: 'chain', cIdx: i });
+  return out;
+}
+// 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
+function myPhotoCount() {
+  var n = 0, i;
+  for (i = 0; i < GAL_N; i++) if (state.gallery[i]) n++;
+  for (i = 0; i < MILESTONES.length; i++) if (milestoneUnlocked(MILESTONES[i])) n++;
+  for (i = 0; i < WORLD_EDITION.length; i++) if (worldUnlocked(WORLD_EDITION[i])) n++;
+  for (i = 0; i < SUMMER_RESORT.length; i++) if (worldUnlocked(SUMMER_RESORT[i])) n++;
+  for (i = 0; i < CHAIN_GALLERY.length; i++) if (chainGalleryUnlocked(CHAIN_GALLERY[i])) n++;
+  return n;
+}
+// 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
+function slideItemView(it) {
+  if (!it) return null;
+  if (it.kind === 'base') {
+    var gi = galItem(it.idx);
+    if (!gi) return null;
+    var th = themeInfo();
+    return {
+      key: 'base:' + it.idx,
+      img: gi.img, imgCls: 'lb-img ' + gi.cls, alt: gi.title,
+      gradeText: gi.grade, gradeCls: 'grade-badge ' + gi.cls + ' lb-grade',
+      badge: gi.grade, badgeCls: 'grade-badge ' + gi.cls,
+      title: gi.title,
+      sub: th.label + ' 화보 ' + (it.idx + 1) + ' / ' + GAL_N + ' · ' + gi.grade + ' · ' + fmt(gi.pts) + '점 달성 · ' + gi.tag,
+      col: (themeKey() === 'male' ? '👨 ' : '👩 ') + th.label + ' 화보',
+      cond: fmt(gi.pts) + '점 달성'
+    };
+  }
+  if (it.kind === 'milestone') {
+    var def = MILESTONES[it.mIdx];
+    if (!def) return null;
+    var grd = def.exhidden ? 'EX' : (def.mythic ? 'MYTHIC' : (def.cyber ? 'UR' : 'SSR'));
+    var variantCls = def.exhidden ? ' ex' : (def.mythic ? ' mythic' : (def.cyber ? ' cyber' : ''));
+    var colName = def.exhidden ? '🌑 EX 히든' : (def.mythic ? '🔥 MYTHIC 신화' : (def.cyber ? '🌌 사이버 UR' : '★ 스페셜 앙콜'));
+    return {
+      key: 'ms:' + def.pts,
+      img: def.img, imgCls: 'lb-img gr-' + grd + variantCls, alt: def.enTitle || '골든 앙콜',
+      gradeText: grd, gradeCls: 'grade-badge gr-' + grd + ' lb-grade' + variantCls,
+      badge: grd, badgeCls: 'grade-badge gr-' + grd + variantCls,
+      title: (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앙콜'),
+      sub: '★ ENCORE · ' + fmt(def.pts) + '점 달성 · ' + (def.skinCallout || '골든 앙콜 무대!'),
+      col: colName,
+      cond: fmt(def.pts) + '점 달성'
+    };
+  }
+  if (it.kind === 'world' || it.kind === 'summer') {
+    var summer = (it.kind === 'summer');
+    var w = summer ? SUMMER_RESORT[it.sIdx] : WORLD_EDITION[it.wIdx];
+    if (!w) return null;
+    var grdW = summer ? 'SUMMER' : 'WORLD';
+    var clsW = summer ? ' summer' : ' world';
+    var badgeW = summer ? '🏖️ SUMMER SSR' : '🌍 WORLD UR';
+    return {
+      key: it.kind + ':' + w.key,
+      img: w.img, imgCls: 'lb-img gr-' + grdW + clsW, alt: w.flag + ' ' + w.name,
+      gradeText: badgeW, gradeCls: 'grade-badge gr-' + grdW + ' lb-grade' + clsW,
+      badge: badgeW, badgeCls: 'grade-badge gr-' + grdW + clsW,
+      title: w.flag + ' ' + w.name,
+      sub: (summer ? '🏖️ 썸머 리조트' : '🌍 월드 에디션') + ' · ' + w.condTxt + ' 달성! · ' + (summer ? 'SUMMER SSR' : 'WORLD UR'),
+      col: summer ? '🏖️ 썸머 리조트' : '🌍 월드 에디션',
+      cond: w.condTxt + ' 달성'
+    };
+  }
+  if (it.kind === 'chain') {
+    var c = CHAIN_GALLERY[it.cIdx];
+    if (!c) return null;
+    return {
+      key: 'chain:' + c.key,
+      img: c.img, imgCls: 'lb-img gr-' + c.grade + ' chain', alt: c.title,
+      gradeText: c.badge, gradeCls: 'grade-badge gr-' + c.grade + ' lb-grade chain',
+      badge: c.badge, badgeCls: 'grade-badge gr-' + c.grade + ' chain',
+      title: c.title,
+      sub: '🔥 연쇄 히든 · ' + c.okTxt + ' ✓ · ' + c.en + ' · ' + c.badge,
+      col: '🔥 연쇄 히든',
+      cond: c.okTxt
+    };
+  }
+  return null;
+}
+// 시작 화면 「🖼️ 내 화보」 버튼의 해금 총 개수 뱃지
+function updateStartGalleryBadge() {
+  var n = myPhotoCount();
+  var txt = n + '장';
+  if (els.startGalleryCount && els.startGalleryCount.textContent !== txt) els.startGalleryCount.textContent = txt;
+  if (els.startGalleryBtn && els.startGalleryBtn.setAttribute) els.startGalleryBtn.setAttribute('aria-label', '🖼️ 내 화보 ' + n + '장 열기');
+  return n;
+}
+// 현재 슬라이드 그리기 (이미지·등급·컬렉션·해금 조건·카운터·썸네일 스트립)
+function renderSlide() {
+  var list = state.lightboxList || [];
+  var n = list.length;
+  var pos = state.lightboxPos;
+  if (pos < 0 || pos >= n) return false;
+  var it = list[pos];
+  var v = slideItemView(it);
+  if (!v) return false;
+  if (els.lbImg) {
+    els.lbImg.src = v.img;
+    els.lbImg.alt = v.alt;
+    if (it.kind === 'world' || it.kind === 'summer') {
+      // 월드/썸머는 기존부터 쓰던 클래스 조합 그대로 (gr-WORLD world / gr-SUMMER summer)
+      var wsum = (it.kind === 'summer');
+      var grd = wsum ? 'SUMMER' : 'WORLD';
+      var cls = wsum ? ' summer' : ' world';
+      els.lbImg.className = 'lb-img gr-' + grd + cls;
+    } else {
+      els.lbImg.className = v.imgCls;
+    }
+  }
+  if (els.lbGrade) { els.lbGrade.textContent = v.gradeText; els.lbGrade.className = v.gradeCls; }
+  if (els.lbCol) els.lbCol.textContent = v.col;
+  if (els.lbCond) els.lbCond.textContent = '✓ ' + v.cond;
+  if (els.lbTitle) els.lbTitle.textContent = v.title;
+  if (els.lbSub) els.lbSub.textContent = v.sub;
+  if (els.lbCounter) els.lbCounter.textContent = (pos + 1) + ' / ' + n;
+  if (els.lbStrip) {
+    var h = '';
+    for (var i = 0; i < n; i++) {
+      var tv = slideItemView(list[i]);
+      if (!tv) continue;
+      h += '<button type="button" class="lb-thumb' + (i === pos ? ' on' : '') + '" data-slide="' + i + '" role="tab" aria-selected="' + (i === pos ? 'true' : 'false') + '"' +
+        (i === pos ? ' aria-current="true"' : '') + ' aria-label="' + (i + 1) + '번째 화보 ' + escHtml(tv.title) + '">' +
+        '<img src="' + tv.img + '" alt="" draggable="false"><span class="lb-thumb-no">' + (i + 1) + '</span></button>';
+    }
+    els.lbStrip.innerHTML = h;
+  }
+  return true;
+}
+// 슬라이드 등장 방향 애니메이션 (dir > 0 다음 → 오른쪽에서, dir < 0 이전 → 왼쪽에서, 0 첫 표시 → 페이드)
+function animateSlide(dir) {
+  var sl = els.lbSlide;
+  if (!sl || !sl.classList) return;
+  sl.classList.remove('lb-in-next', 'lb-in-prev', 'lb-in-fade');
+  if (sl.style) {
+    if (sl.style.transition) sl.style.transition = '';
+    if (sl.style.transform) sl.style.transform = '';
+  }
+  try { void sl.offsetWidth; } catch (e) {}
+  if (dir > 0) sl.classList.add('lb-in-next');
+  else if (dir < 0) sl.classList.add('lb-in-prev');
+  else sl.classList.add('lb-in-fade');
+}
+function scrollActiveThumb() {
+  try {
+    if (!els.lbStrip || typeof els.lbStrip.querySelector !== 'function') return;
+    var on = els.lbStrip.querySelector('.lb-thumb.on');
+    if (on && typeof on.scrollIntoView === 'function') on.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  } catch (e) {}
+}
+
+// 슬라이드 위치 이동 ( 끝↔처음 순환)
+function showSlide(pos, dir) {
+  var list = state.lightboxList || [];
+  var n = list.length;
+  if (!n) return false;
+  pos = ((pos % n) + n) % n;
+  state.lightboxPos = pos;
+  state.slideDir = dir || 0;
+  var it = list[pos];
+  state.lightboxIdx = (it && it.kind === 'base') ? it.idx : -1;
+  renderSlide();
+  animateSlide(dir || 0);
+  scrollActiveThumb();
+  return true;
+}
+// 이전/다음 (isAuto 아니면 자동 넘김 중지 · 사운드)
+function stepSlide(delta, isAuto) {
+  if (!state.lightbox) return false;
+  var n = (state.lightboxList || []).length;
+  if (n < 2) return false;
+  var d = (delta >= 0) ? 1 : -1;
+  if (!isAuto) {
+    stopSlideAuto();
+    sndUi();
+  }
+  return showSlide(state.lightboxPos + d, d);
+}
+// 썸네일 1탭 점프
+function jumpToSlide(i) {
+  if (!state.lightbox) return false;
+  var n = (state.lightboxList || []).length;
+  i = parseInt(i, 10);
+  if (!isFinite(i) || i < 0 || i >= n) return false;
+  stopSlideAuto();
+  if (i === state.lightboxPos) return true;
+  showSlide(i, i > state.lightboxPos ? 1 : -1);
+  sndUi();
+  return true;
+}
+// ▶ 자동 / ⏸ 정지 토글
+function stopSlideAuto() {
+  state.lightboxAuto = false;
+  state.slideTimer = 0;
+  if (els.lbAuto) {
+    if (els.lbAuto.textContent !== '▶ 자동') els.lbAuto.textContent = '▶ 자동';
+    els.lbAuto.setAttribute('aria-pressed', 'false');
+    els.lbAuto.classList.remove('on');
+  }
+}
+function startSlideAuto() {
+  state.lightboxAuto = true;
+  state.slideTimer = 0;
+  if (els.lbAuto) {
+    els.lbAuto.textContent = '⏸ 정지';
+    els.lbAuto.setAttribute('aria-pressed', 'true');
+    els.lbAuto.classList.add('on');
+  }
+}
+function toggleSlideAuto() {
+  if (!state.lightbox) return false;
+  if (state.lightboxAuto) { stopSlideAuto(); sndUi(); return false; }
+  startSlideAuto(); sndUi(); return true;
+}
+// update()가 매 프레임 부른다 (일시정지 중에도 돌도록 update 맨 위에서 호출)
+function updateSlideAuto(dt) {
+  if (!state.lightbox || !state.lightboxAuto) return;
+  if ((state.lightboxList || []).length < 2) return;
+  state.slideTimer += dt;
+  if (state.slideTimer >= SLIDE_AUTO_SEC) {
+    state.slideTimer = 0;
+    showSlide(state.lightboxPos + 1, 1);
+  }
+}
+
+// 스와이프 (pointer + 터치 폴백) — 임계값 넘게 밀면 넘기고, 아니면 제자리로 스냅백
+function slideSwipeStart(x, y) {
+  if (!state.lightbox) return;
+  slideDrag.active = true;
+  slideDrag.x0 = x || 0; slideDrag.y0 = y || 0; slideDrag.dx = 0; slideDrag.moved = false;
+  if (state.lightboxAuto) stopSlideAuto();
+  if (els.lbSlide && els.lbSlide.style) els.lbSlide.style.transition = 'none';
+}
+function slideSwipeMove(x, y) {
+  if (!slideDrag.active || !state.lightbox) return false;
+  var dx = (x || 0) - slideDrag.x0;
+  var dy = (y || 0) - slideDrag.y0;
+  slideDrag.dx = dx;
+  if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+    slideDrag.moved = true;
+    if (els.lbSlide && els.lbSlide.style) {
+      var w = 360;
+      try { if (els.lbViewport && els.lbViewport.offsetWidth) w = els.lbViewport.offsetWidth; } catch (e) {}
+      var lim = w * 0.5;
+      var tx = Math.max(-lim, Math.min(lim, dx)) * 0.85;
+      els.lbSlide.style.transform = 'translateX(' + Math.round(tx) + 'px)';
+    }
+    return true;
+  }
+  return false;
+}
+function slideSwipeEnd(x) {
+  if (!slideDrag.active) return false;
+  slideDrag.active = false;
+  if (!state.lightbox) return false;
+  var dx = (x === undefined || x === null) ? slideDrag.dx : (x - slideDrag.x0);
+  var sl = els.lbSlide;
+  if (Math.abs(dx) >= SWIPE_THRESHOLD) {
+    if (sl && sl.style) { sl.style.transition = ''; sl.style.transform = ''; }
+    return stepSlide(dx < 0 ? 1 : -1, false);
+  }
+  if (sl && sl.style && slideDrag.moved) {
+    sl.style.transition = 'transform .16s ease-out';
+    sl.style.transform = 'translateX(0)';
+  }
+  return false;
+}
+function slideSwipeCancel() {
+  slideDrag.active = false;
+  if (els.lbSlide && els.lbSlide.style) { els.lbSlide.style.transition = ''; els.lbSlide.style.transform = ''; }
+}
+function onSlidePointerDown(e) {
+  if (!e || e.isPrimary === false) return;
+  var tg = e.target;
+  if (tg && tg.tagName === 'BUTTON') return;
+  if (tg && typeof tg.closest === 'function' && tg.closest('.lb-nav')) return;
+  slideSwipeStart(Number(e.clientX) || 0, Number(e.clientY) || 0);
+  try { if (els.lbViewport && els.lbViewport.setPointerCapture && e.pointerId !== undefined) els.lbViewport.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function onSlidePointerMove(e) {
+  if (!e) return;
+  if (slideSwipeMove(Number(e.clientX) || 0, Number(e.clientY) || 0)) {
+    if (e.preventDefault) e.preventDefault();
+  }
+}
+function onSlidePointerUp(e) {
+  if (!e) return;
+  var cx = (typeof e.clientX === 'number' && isFinite(e.clientX)) ? e.clientX : null;
+  slideSwipeEnd(cx);
+}
+function onSlideTouchStart(e) {
+  if (!e || !e.touches || !e.touches.length) return;
+  var tg = e.target;
+  if (tg && tg.tagName === 'BUTTON') return;
+  slideSwipeStart(Number(e.touches[0].clientX) || 0, Number(e.touches[0].clientY) || 0);
+}
+function onSlideTouchMove(e) {
+  if (!e || !e.touches || !e.touches.length) return;
+  if (slideSwipeMove(Number(e.touches[0].clientX) || 0, Number(e.touches[0].clientY) || 0)) {
+    if (e.preventDefault) e.preventDefault();
+  }
+}
+function onSlideTouchEnd(e) {
+  if (!e) return;
+  var t = (e.changedTouches && e.changedTouches.length) ? e.changedTouches[0] : null;
+  var cx = (t && typeof t.clientX === 'number') ? t.clientX : null;
+  slideSwipeEnd(cx);
+}
+function onLbStripClick(e) {
+  var t = e && e.target;
+  while (t && t !== els.lbStrip) {
+    if (t.dataset && t.dataset.slide !== undefined) {
+      var i = parseInt(t.dataset.slide, 10);
+      if (isFinite(i)) jumpToSlide(i);
+      return;
+    }
+    t = t.parentNode;
+  }
+}
+
+// 슬라이드 감상 시작: 목록과 시작 위치를 받아 전체화면 뷰어를 연다
+function openSlideViewer(list, pos, opts) {
+  if (!list || !list.length) return false;
+  var n = list.length;
+  pos = parseInt(pos, 10);
+  if (!isFinite(pos)) pos = 0;
+  pos = ((pos % n) + n) % n;
+  state.lightboxList = list.slice();
+  state.lightbox = true;
+  state.lightboxPos = pos;
+  var it = state.lightboxList[pos];
+  state.lightboxIdx = (it && it.kind === 'base') ? it.idx : -1;
+  slideDrag.active = false; slideDrag.moved = false;
+  stopSlideAuto();
+  if (els.lightbox) els.lightbox.hidden = false;
+  renderSlide();
+  animateSlide(0);
+  scrollActiveThumb();
+  return true;
 }
 // 여신 ↔ 남신 전환(영구 저장 fruitmerge.theme, 기본 'female')
 function setTheme(theme, opts) {
@@ -5449,6 +5980,7 @@ function updateGalleryHud(pulse) {
   var n = galleryCount();
   if (els.galCount) els.galCount.textContent = n + '/' + GAL_N;
   if (els.galProgress) els.galProgress.textContent = n + ' / ' + GAL_N;
+  updateStartGalleryBadge();
   var ni = nextGalleryIndex();
   if (ni < 0) {
     // v3: 화보 10장을 모두 모아도 진행 바는 살아 있다 — 다음 황금 러시(10,000점 단위)까지!
@@ -5630,17 +6162,21 @@ function worldSectionHtml() {
 function openWorldPreview(w) {
   if (!w || !worldUnlocked(w)) return false;
   var summer = (w.kind === 'summer');
-  var badgeTxt = summer ? '🏖️ SUMMER SSR' : '🌍 WORLD UR';
-  var grd = summer ? 'SUMMER' : 'WORLD';
-  var cls = summer ? ' summer' : ' world';
-  if (els.lbImg) { els.lbImg.src = w.img; els.lbImg.alt = w.flag + ' ' + w.name; els.lbImg.className = 'lb-img gr-' + grd + cls; }
-  if (els.lbGrade) { els.lbGrade.textContent = badgeTxt; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade' + cls; }
-  if (els.lbTitle) els.lbTitle.textContent = w.flag + ' ' + w.name;
-  if (els.lbSub) els.lbSub.textContent = (summer ? '🏖️ 썸머 리조트' : '🌍 월드 에디션') + ' · ' + w.condTxt + ' 달성! · ' + (summer ? 'SUMMER SSR' : 'WORLD UR');
-  state.lightbox = true; state.lightboxIdx = -1;
-  if (els.lightbox) els.lightbox.hidden = false;
-  sndUi();
-  return true;
+  var wlist = summer ? SUMMER_RESORT : WORLD_EDITION;
+  var wi = -1;
+  for (var i = 0; i < wlist.length; i++) if (wlist[i].key === w.key) { wi = i; break; }
+  if (wi < 0) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var j = 0; j < list.length; j++) {
+    var it = list[j];
+    if (summer && it.kind === 'summer' && it.sIdx === wi) { pos = j; break; }
+    if (!summer && it.kind === 'world' && it.wIdx === wi) { pos = j; break; }
+  }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndUi();
+  return ok;
 }
 
 // ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 달성 전용 · 새 저장 키 fruitmerge.chainGallery) ──
@@ -5707,15 +6243,16 @@ function chainSectionHtml() {
 }
 function openChainPreview(c) {
   if (!c || !chainGalleryUnlocked(c)) return false;
-  var grd = c.grade;
-  if (els.lbImg) { els.lbImg.src = c.img; els.lbImg.alt = c.title; els.lbImg.className = 'lb-img gr-' + grd + ' chain'; }
-  if (els.lbGrade) { els.lbGrade.textContent = c.badge; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade chain'; }
-  if (els.lbTitle) els.lbTitle.textContent = c.title;
-  if (els.lbSub) els.lbSub.textContent = '🔥 연쇄 히든 · ' + c.okTxt + ' ✓ · ' + c.en + ' · ' + c.badge;
-  state.lightbox = true; state.lightboxIdx = -1;
-  if (els.lightbox) els.lightbox.hidden = false;
-  sndUi();
-  return true;
+  var ci = -1;
+  for (var i = 0; i < CHAIN_GALLERY.length; i++) if (CHAIN_GALLERY[i].key === c.key) { ci = i; break; }
+  if (ci < 0) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var j = 0; j < list.length; j++) if (list[j].kind === 'chain' && list[j].cIdx === ci) { pos = j; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndUi();
+  return ok;
 }
 function showChainCut(def) {
   if (!def) return false;
@@ -5822,16 +6359,15 @@ function onSkinRowClick(e) {
 }
 function openEncorePreview(def) {
   if (!def) return false;
-  var grd = def.exhidden ? 'EX' : (def.mythic ? 'MYTHIC' : (def.cyber ? 'UR' : 'SSR'));
-  var variantCls = def.exhidden ? ' ex' : (def.mythic ? ' mythic' : (def.cyber ? ' cyber' : ''));
-  if (els.lbImg) { els.lbImg.src = def.img; els.lbImg.alt = def.enTitle || '골든 앵콜'; els.lbImg.className = 'lb-img gr-' + grd + variantCls; }
-  if (els.lbGrade) { els.lbGrade.textContent = grd; els.lbGrade.className = 'grade-badge gr-' + grd + ' lb-grade' + variantCls; }
-  if (els.lbTitle) els.lbTitle.textContent = (def.title ? def.title + ' · ' : '') + (def.enTitle || '골든 앵콜');
-  if (els.lbSub) els.lbSub.textContent = '★ ENCORE · ' + fmt(def.pts) + '점 달성 · ' + (def.skinCallout || '골든 앵콜 무대!');
-  state.lightbox = true; state.lightboxIdx = -1;
-  if (els.lightbox) els.lightbox.hidden = false;
-  sndEncore();
-  return true;
+  var mIdx = milestoneIndex(def.pts);
+  if (mIdx < 0) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'milestone' && list[i].mIdx === mIdx) { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
 }
 function onMasterRowClick(e) {
   var t = e && e.target;
@@ -5868,12 +6404,8 @@ function onMasterRowClick(e) {
 }
 
 var galleryReturn = null;
-function renderGallery() {
-  var n = galleryCount();
-  if (els.galProgress) els.galProgress.textContent = n + ' / ' + GAL_N;
-  if (els.galCount) els.galCount.textContent = n + '/' + GAL_N;
-  syncThemeUI();
-  renderMasterRow();
+// 📚 전체 도감: 기본 화보 10장 그리드 (기존과 동일한 카드)
+function renderGalGrid() {
   if (!els.galGrid) return;
   var h = '';
   for (var i = 0; i < GAL_N; i++) {
@@ -5896,11 +6428,115 @@ function renderGallery() {
   }
   els.galGrid.innerHTML = h;
 }
+// ✨ 내 화보만: 해금된 화보만 모아 보여 주는 그리드 (+ 0장이면 빈 상태)
+function renderMinePane(list) {
+  var mine = list || collectMyPhotos();
+  var n = mine.length;
+  if (els.galMineTitle) els.galMineTitle.textContent = '✨ 내 화보만';
+  if (els.galMineSub) els.galMineSub.textContent = n > 0 ? ('모은 화보 ' + n + '장 · 탭해서 감상') : '아직 모은 화보가 없어요';
+  if (els.btnSlidePlay) els.btnSlidePlay.hidden = (n <= 0);
+  if (els.galMineEmpty) els.galMineEmpty.hidden = (n > 0);
+  if (!els.galMineGrid) return;
+  var h = '';
+  for (var i = 0; i < n; i++) {
+    var v = slideItemView(mine[i]);
+    if (!v) continue;
+    h += '<button type="button" class="gal-mine-card" data-mine="' + i + '" aria-label="' + escHtml(v.title) + ' 슬라이드로 크게 보기">' +
+      '<span class="' + v.badgeCls + ' gmc-badge">' + v.badge + '</span>' +
+      '<span class="gmc-no">' + (i + 1) + '</span>' +
+      '<img class="gmc-img" src="' + v.img + '" alt="' + escHtml(v.title) + '" draggable="false">' +
+      '<span class="gmc-meta"><span class="gmc-title">' + escHtml(v.title) + '</span>' +
+      '<span class="gmc-sub">' + v.col + ' · ✓ ' + v.cond + '</span></span></button>';
+  }
+  els.galMineGrid.innerHTML = h;
+}
+function renderGallery() {
+  var n = galleryCount();
+  if (els.galProgress) els.galProgress.textContent = n + ' / ' + GAL_N;
+  if (els.galCount) els.galCount.textContent = n + '/' + GAL_N;
+  var mine = collectMyPhotos();
+  var mc = mine.length;
+  updateStartGalleryBadge();
+  if (els.galFilterMine) {
+    var mtxt = '✨ 내 화보만 (' + mc + ')';
+    if (els.galFilterMine.textContent !== mtxt) els.galFilterMine.textContent = mtxt;
+  }
+  if (els.galFilterAll) els.galFilterAll.textContent = '📚 전체 도감';
+  var mineOn = (state.galFilter === 'mine');
+  if (els.galFilterMine) {
+    els.galFilterMine.classList.toggle('on', mineOn);
+    els.galFilterMine.setAttribute('aria-selected', mineOn ? 'true' : 'false');
+  }
+  if (els.galFilterAll) {
+    els.galFilterAll.classList.toggle('on', !mineOn);
+    els.galFilterAll.setAttribute('aria-selected', mineOn ? 'false' : 'true');
+  }
+  if (els.galMinePane) els.galMinePane.hidden = !mineOn;
+  if (els.galAllPane) els.galAllPane.hidden = mineOn;
+  syncThemeUI();
+  if (mineOn) {
+    renderMinePane(mine);
+  } else {
+    renderMasterRow();
+    renderGalGrid();
+  }
+}
+// 갤러리 안 필터 탭 전환 (✨ 내 화보만 ↔ 📚 전체 도감)
+function setGalFilter(f) {
+  if (f !== 'mine' && f !== 'all') return false;
+  if (state.galFilter === f) return false;
+  state.galFilter = f;
+  renderGallery();
+  sndUi();
+  return true;
+}
+// 내 화보만 그리드의 카드 탭 → 그 위치부터 슬라이드 감상
+function openMyPhotoAt(pos) {
+  var list = collectMyPhotos();
+  if (!list.length) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndUi();
+  return ok;
+}
+// 헤더의 「▶ 슬라이드 감상」 → 첫 번째 내 화보부터 슬라이드 감상
+function startSlideFromMine() {
+  var list = collectMyPhotos();
+  if (!list.length) { sndUi(); return false; }
+  var ok = openSlideViewer(list, 0);
+  if (ok) sndUi();
+  return ok;
+}
+function onGalMineClick(e) {
+  var t = e && e.target;
+  while (t && t !== els.galMineGrid) {
+    if (t.dataset && t.dataset.mine !== undefined) {
+      var pos = parseInt(t.dataset.mine, 10);
+      if (isFinite(pos)) openMyPhotoAt(pos);
+      return;
+    }
+    t = t.parentNode;
+  }
+}
+// 0장 빈 상태의 「🚀 시작하기」 — 시작 화면에서 왔으면 바로 게임 시작, 게임 중이면 갤러리만 닫기
+function onMineStartClick() {
+  if (state.modal !== 'gallery') return false;
+  if (galleryReturn === 'start') {
+    galleryReturn = null;
+    hideOverlays();
+    dismissStartScreen();
+    return true;
+  }
+  closeGallery();
+  return true;
+}
 
-function openGallery() {
+function openGallery(opts) {
   if (state.modal === 'gallery') return;
   hideChainCut();
-  galleryReturn = (state.phase === 'over') ? 'over' : null;
+  var fromStart = !!(opts && opts.from === 'start' && els.startVeil && !els.startVeil.hidden);
+  galleryReturn = fromStart ? 'start' : ((state.phase === 'over') ? 'over' : null);
+  state.galFilter = (opts && opts.tab === 'mine') ? 'mine' : 'all';
+  if (fromStart && els.startVeil) els.startVeil.hidden = true;
   renderGallery();
   sndUi();
   openModal('gallery');
@@ -5908,6 +6544,14 @@ function openGallery() {
 function closeGallery() {
   if (state.modal !== 'gallery') return;
   if (galleryReturn === 'over') { galleryReturn = null; openModal('over'); sndUi(); return; }
+  if (galleryReturn === 'start') {
+    // 시작 화면의 「🖼️ 내 화보」로 열었으면 닫을 때 시작 화면으로 돌아간다
+    galleryReturn = null;
+    hideOverlays();
+    openStartScreen();
+    sndUi();
+    return;
+  }
   galleryReturn = null;
   hideOverlays();
   if (state.revealQueue.length) { showNextReveal(); return; }
@@ -5916,15 +6560,22 @@ function closeGallery() {
 
 function openLightbox(idx) {
   if (idx < 0 || idx >= GAL_N || !state.gallery[idx]) return false;
-  state.lightbox = true; state.lightboxIdx = idx;
-  refreshLightbox();
-  if (els.lightbox) els.lightbox.hidden = false;
-  sndUi();
-  return true;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'base' && list[i].idx === idx) { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndUi();
+  return ok;
 }
 function closeLightbox() {
   if (!state.lightbox) return;
+  stopSlideAuto();
+  slideDrag.active = false;
   state.lightbox = false;
+  state.lightboxIdx = -1;
+  state.lightboxPos = -1;
+  state.lightboxList = [];
   if (els.lightbox) els.lightbox.hidden = true;
   sndUi();
 }
@@ -6873,6 +7524,7 @@ function updateChipUI(chip, cntEl, kind) {
 function syncStartScreen() {
   var isTime = (startChoice === MODE_TIME);
   syncThemeUI();
+  updateStartGalleryBadge();
   if (els.startClassic) {
     if (isTime) { els.startClassic.classList.remove('on'); els.startClassic.setAttribute('aria-pressed', 'false'); }
     else { els.startClassic.classList.add('on'); els.startClassic.setAttribute('aria-pressed', 'true'); }
@@ -6935,7 +7587,9 @@ function hideOverlays() {
   if (els.modalGallery) els.modalGallery.hidden = true;
   if (els.modalReveal) els.modalReveal.hidden = true;
   if (els.lightbox) els.lightbox.hidden = true;
-  state.lightbox = false; state.lightboxIdx = -1;
+  stopSlideAuto();
+  slideDrag.active = false;
+  state.lightbox = false; state.lightboxIdx = -1; state.lightboxPos = -1; state.lightboxList = [];
   state.modal = null;
   state.paused = false;
 }
@@ -7084,6 +7738,14 @@ function onPointerCancel(e) {
 }
 function onKeyDown(e) {
   if (!e) return;
+  // v8.3: 슬라이드 감상 중에는 ←/→ 이전·다음, Esc 닫기
+  if (state.lightbox) {
+    var kl = e.key;
+    if (kl === 'Escape' || kl === 'Esc') { if (e.preventDefault) e.preventDefault(); closeLightbox(); return; }
+    if (kl === 'ArrowLeft') { if (e.preventDefault) e.preventDefault(); stepSlide(-1, false); return; }
+    if (kl === 'ArrowRight') { if (e.preventDefault) e.preventDefault(); stepSlide(1, false); return; }
+    return;
+  }
   if (state.shopOpen) {
     if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); closeShop(); }
     return;
@@ -7130,6 +7792,8 @@ function bindEvents() {
   onClick(els.startClassic, function () { chooseStartMode(MODE_CLASSIC); });
   onClick(els.startTime, function () { chooseStartMode(MODE_TIME); });
   onClick(els.startBtn, function () { dismissStartScreen(); });
+  // v8.3: 시작 화면 「🖼️ 내 화보」 → 내 화보만 탭으로 갤러리 열기
+  onClick(els.startGalleryBtn, function () { openGallery({ tab: 'mine', from: 'start' }); });
   // v4: 여신/남신 화보 토글(시작 화면 · 갤러리 상단)
   onClick(els.startThemeFemale, function () { setTheme('female'); });
   onClick(els.startThemeMale, function () { setTheme('male'); });
@@ -7161,9 +7825,32 @@ function bindEvents() {
   onClick(els.galleryBtn, function () { openGallery(); });
   onClick(els.btnGalClose, function () { closeGallery(); });
   onClick(els.btnOverGallery, function () { openGallery(); });
-  onClick(els.btnRevealGallery, function () { galleryReturn = null; renderGallery(); sndUi(); openModal('gallery'); });
+  onClick(els.btnRevealGallery, function () { galleryReturn = null; state.galFilter = 'all'; renderGallery(); sndUi(); openModal('gallery'); });
   onClick(els.btnRevealKeep, function () { closeReveal(); });
+  // v8.3: 슬라이드 감상 뷰어 — 이전/다음 · 자동 · 닫기 · 썸네일 점프 · 갤러리 필터/내 화보 카드
   onClick(els.lbClose, function () { closeLightbox(); });
+  onClick(els.lbX, function () { closeLightbox(); });
+  onClick(els.lbPrev, function () { stepSlide(-1, false); });
+  onClick(els.lbNext, function () { stepSlide(1, false); });
+  onClick(els.lbAuto, function () { toggleSlideAuto(); });
+  if (els.lbStrip && els.lbStrip.addEventListener) els.lbStrip.addEventListener('click', onLbStripClick);
+  if (els.lbViewport && els.lbViewport.addEventListener) {
+    els.lbViewport.addEventListener('pointerdown', onSlidePointerDown);
+    els.lbViewport.addEventListener('pointermove', onSlidePointerMove);
+    els.lbViewport.addEventListener('pointerup', onSlidePointerUp);
+    els.lbViewport.addEventListener('pointercancel', slideSwipeCancel);
+    if (typeof window !== 'undefined' && !('PointerEvent' in window)) {
+      els.lbViewport.addEventListener('touchstart', onSlideTouchStart);
+      els.lbViewport.addEventListener('touchmove', onSlideTouchMove);
+      els.lbViewport.addEventListener('touchend', onSlideTouchEnd);
+      els.lbViewport.addEventListener('touchcancel', slideSwipeCancel);
+    }
+  }
+  onClick(els.galFilterMine, function () { setGalFilter('mine'); });
+  onClick(els.galFilterAll, function () { setGalFilter('all'); });
+  onClick(els.btnSlidePlay, function () { startSlideFromMine(); });
+  onClick(els.btnMineStart, function () { onMineStartClick(); });
+  if (els.galMineGrid && els.galMineGrid.addEventListener) els.galMineGrid.addEventListener('click', onGalMineClick);
   // v7: 스킨 선택(시작 화면 · 갤러리 마스터 행) · 골든 앵콜 컷인 닫기
   if (els.skinRow && els.skinRow.addEventListener) els.skinRow.addEventListener('click', onSkinRowClick);
   if (els.masterRow && els.masterRow.addEventListener) els.masterRow.addEventListener('click', onMasterRowClick);
@@ -7210,7 +7897,17 @@ function bindEvents() {
     els.shopModal.addEventListener('click', function (e) { if (e && e.target === els.shopModal) closeShop(); });
   }
   if (els.lightbox && els.lightbox.addEventListener) {
-    els.lightbox.addEventListener('click', function (e) { if (e && e.target === els.lightbox) closeLightbox(); });
+    els.lightbox.addEventListener('click', function (e) {
+      if (!e) return;
+      if (!e.target || e.target === els.lightbox) closeLightbox();  // 카드 바강 기슭 탭 → 닫기
+    });
+  }
+  if (els.lbViewport && els.lbViewport.addEventListener) {
+    els.lbViewport.addEventListener('click', function (e) {
+      if (!e) return;
+      if (slideDrag.moved) { slideDrag.moved = false; return; }  // 스와이프 직후의 클릭은 무시
+      if (!e.target || e.target === els.lbViewport) closeLightbox();  // 슬라이드 카드 바깥 여백 탭 → 닫기
+    });
   }
   if (els.overlay && els.overlay.addEventListener) {
     els.overlay.addEventListener('click', function (e) {
@@ -7302,7 +7999,9 @@ if (typeof window !== 'undefined') {
       CHAIN5_AT: CHAIN5_AT, CHAIN10_AT: CHAIN10_AT, CHAIN5_BONUS: CHAIN5_BONUS, CHAIN5_CHERRY: CHAIN5_CHERRY,
       CHAIN10_BONUS: CHAIN10_BONUS, CHAIN10_CHERRY: CHAIN10_CHERRY, CHAIN10_TIME_BONUS: CHAIN10_TIME_BONUS,
       CHAIN15_AT: CHAIN15_AT, CHAIN15_BONUS: CHAIN15_BONUS, CHAIN15_CHERRY: CHAIN15_CHERRY, CHAIN15_TIME_BONUS: CHAIN15_TIME_BONUS,
-      CHAIN_BANNER_TIME: CHAIN_BANNER_TIME, CHAIN_GALLERY: CHAIN_GALLERY, CHAIN_CUT_TIME: CHAIN_CUT_TIME
+      CHAIN_BANNER_TIME: CHAIN_BANNER_TIME, CHAIN_GALLERY: CHAIN_GALLERY, CHAIN_CUT_TIME: CHAIN_CUT_TIME,
+      // v8.3
+      SLIDE_AUTO_SEC: SLIDE_AUTO_SEC, SWIPE_THRESHOLD: SWIPE_THRESHOLD
     },
     state: state,
     fx: { particles: particles, floats: floats, rings: rings },
@@ -7342,6 +8041,21 @@ if (typeof window !== 'undefined') {
       openGallery: openGallery, closeGallery: closeGallery, renderGallery: renderGallery,
       showNextReveal: showNextReveal, closeReveal: closeReveal,
       openLightbox: openLightbox, closeLightbox: closeLightbox, onGalGridClick: onGalGridClick,
+      // v8.3: 🖼️ 내 화보 슬라이드 갤러리
+      collectMyPhotos: collectMyPhotos, myPhotoCount: myPhotoCount, slideItemView: slideItemView, renderSlide: renderSlide,
+      openSlideViewer: openSlideViewer, showSlide: showSlide, stepSlide: stepSlide, jumpToSlide: jumpToSlide,
+      toggleSlideAuto: toggleSlideAuto, startSlideAuto: startSlideAuto, stopSlideAuto: stopSlideAuto, updateSlideAuto: updateSlideAuto,
+      setGalFilter: setGalFilter, renderMinePane: renderMinePane, renderGalGrid: renderGalGrid, openMyPhotoAt: openMyPhotoAt,
+      startSlideFromMine: startSlideFromMine, onGalMineClick: onGalMineClick, onMineStartClick: onMineStartClick, onLbStripClick: onLbStripClick,
+      onSlidePointerDown: onSlidePointerDown, onSlidePointerMove: onSlidePointerMove, onSlidePointerUp: onSlidePointerUp,
+      slideSwipeStart: slideSwipeStart, slideSwipeMove: slideSwipeMove, slideSwipeEnd: slideSwipeEnd,
+      updateStartGalleryBadge: updateStartGalleryBadge,
+      getSlideState: function () {
+        return { open: state.lightbox, pos: state.lightboxPos, count: (state.lightboxList || []).length, auto: state.lightboxAuto,
+          timer: state.slideTimer, idx: state.lightboxIdx, dir: state.slideDir, filter: state.galFilter,
+          drag: { active: slideDrag.active, moved: slideDrag.moved, dx: slideDrag.dx },
+          keys: (state.lightboxList || []).map(function (it) { var v = slideItemView(it); return v ? v.key : ''; }) };
+      },
       addScore: addScore,
       // v3
       rankFor: rankFor, checkRankUp: checkRankUp, triggerGoldRush: triggerGoldRush,

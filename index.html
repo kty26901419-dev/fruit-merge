@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3E2C3">
 <title>과일 머지</title>
 <style>
-/* 🍉 과일 머지 v9.7 (👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
+/* 🍉 과일 머지 v9.8 (🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
    이 화면이 될 수 있는 것 셋:
    ① 햇살 드는 시장의 나무 과일 상자(옆판+크림 종이 안감, 과일 스티커와 못머리)
    ② 가게 앞 손글씨 가격 팻말이 꽂힌 철제 과일 진열대
@@ -201,6 +201,8 @@ img{-webkit-user-drag:none}
   color:var(--hud-sub,#8A6440); white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:3px;
   transition:background .15s, color .15s, box-shadow .15s}
 .mode-tab.on{background:var(--hud-on-bg,#FFF8EA); color:var(--hud-on-fg,#B4431E); box-shadow:0 2px 0 var(--hud-on-line,#D9A567), 0 0 0 1px var(--hud-on-line,#D9A567)}
+.mode-tab.chal{color:#A0202F}
+.mode-tab.chal.on{background:linear-gradient(180deg,#FFF6D8,#FFD9C2); color:#A81E2E; box-shadow:0 2px 0 #E58BA0, 0 0 0 1px #E4475E}
 .mode-tab:active{transform:scale(.97)}
 .gal-btn{flex:0 0 auto; height:44px; padding:0 8px; border-radius:14px; background:#FFF7E6; border:1.5px solid #E7A9B8;
   box-shadow:0 2px 0 #E58BA0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
@@ -210,6 +212,12 @@ img{-webkit-user-drag:none}
 .gal-btn.pulse{animation:galBtnPulse .9s cubic-bezier(.2,1.6,.4,1)}
 @keyframes galBtnPulse{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
 
+.chal-row{display:flex; align-items:center; gap:6px; margin-top:5px; min-height:24px; padding:0 2px; min-width:0}
+.chal-badge{flex:0 0 auto; display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px;
+  background:linear-gradient(180deg,#FFE27A,#FF9F3C 68%,#E4475E); color:#5A1300; border:1.5px solid #fff;
+  font-family:Jua,Pretendard,sans-serif; font-size:12px; line-height:1; white-space:nowrap;
+  box-shadow:0 2px 0 rgba(180,40,30,.45), 0 0 10px rgba(255,170,60,.45)}
+.chal-rule{flex:1 1 auto; min-width:0; font-size:11px; font-weight:900; color:#B0202F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
 .ta-row{position:relative; display:flex; align-items:center; gap:7px; margin-top:5px; min-height:28px}
 .ta-time{flex:0 0 auto; display:flex; align-items:center; gap:3px; font-family:Jua,sans-serif; font-size:15px; color:#1F7A4D;
   font-variant-numeric:tabular-nums; line-height:1}
@@ -403,6 +411,8 @@ img{-webkit-user-drag:none}
   background:#FFF1DA; border:1.5px solid #ECD3AC; color:#B87333}
 .ov-legend{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 10px 2px; border-radius:999px;
   background:#FFF6D8; border:1.5px solid #F2CF7A; color:#A66A00}
+.ov-chal{display:inline-block; font-size:12.5px; font-weight:900; padding:3px 11px 2px; border-radius:999px;
+  background:linear-gradient(180deg,#FFE27A,#FF9F3C); border:1.5px solid #E4475E; color:#5A1300; box-shadow:0 2px 0 rgba(180,40,30,.35)}
 
 /* ── 시작 화면: 2단 모찌 아이콘 · 모드 선택 ── */
 .start-veil{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center;
@@ -423,14 +433,19 @@ img{-webkit-user-drag:none}
 .start-pills span{display:inline-flex; align-items:center; min-height:28px; padding:4px 10px; border-radius:999px;
   background:#EAF6EE; border:1.5px solid #B9DEC8; color:#315F4B; font-size:11.5px; font-weight:800; white-space:nowrap}
 .start-label{font-size:12px; font-weight:900; color:#8A6440; letter-spacing:.04em; margin:0 0 7px; text-align:left; padding-left:4px}
-.start-modes{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px}
-.start-mode{min-height:60px; padding:8px 6px 7px; border-radius:17px; background:#FFF9EC; border:2px solid #D9C7A8;
+.start-modes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 8px}
+.start-mode{min-height:60px; padding:8px 4px 7px; border-radius:17px; background:#FFF9EC; border:2px solid #D9C7A8;
   color:#6B4A2E; box-shadow:0 3px 0 rgba(170,125,76,.22); transition:transform .07s, box-shadow .07s, background .12s, border-color .12s}
-.start-mode b{display:block; font-family:Jua,sans-serif; font-weight:400; font-size:17px; line-height:1.2; white-space:nowrap}
-.start-mode small{display:block; margin-top:3px; font-size:11px; font-weight:700; color:#8A6440; line-height:1.25}
+.start-mode b{display:block; font-family:Jua,sans-serif; font-weight:400; font-size:15px; line-height:1.2; white-space:nowrap}
+.start-mode small{display:block; margin-top:3px; font-size:10.5px; font-weight:700; color:#8A6440; line-height:1.25}
 .start-mode:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(170,125,76,.22)}
 .start-mode.on{background:#E8F7EE; border-color:#5DA883; color:#23583F; box-shadow:0 3px 0 #8CC5A5}
 .start-mode.on small{color:#3F765E}
+.start-mode.chal.on{background:linear-gradient(180deg,#FFF6D8,#FFD6C2); border-color:#E4475E; color:#A0202F; box-shadow:0 3px 0 #E58BA0}
+.start-mode.chal.on small{color:#B0304A}
+.start-chal-tip{margin:0 0 8px; font-size:11.5px; font-weight:800; color:#8A3A1A; line-height:1.4; word-break:keep-all;
+  background:linear-gradient(90deg,#FFF3D6,#FFE1D6); border:1.5px solid #F2B36B; border-radius:12px; padding:5px 8px}
+.start-chal-tip b{font-family:Jua,Pretendard,sans-serif; font-weight:400; color:#B0202F}
 .start-best{font-size:12.5px; font-weight:800; color:#6B4A2E; margin:0 0 10px; min-height:18px}
 .start-btn{display:block; width:100%; min-height:58px; border-radius:20px; color:#fff; font-family:Jua,sans-serif;
   font-size:23px; letter-spacing:.02em; text-shadow:0 1px 0 rgba(15,65,42,.35);
@@ -797,7 +812,9 @@ img{-webkit-user-drag:none}
   .start-card{padding:22px 14px 18px}
   .start-icon{width:84px; height:84px}
   .start-card h2{font-size:30px}
-  .start-mode b{font-size:15px}
+  .start-mode b{font-size:13px}
+  .start-mode small{font-size:10px}
+  .mode-tab{font-size:11.5px}
   .next canvas{width:38px; height:38px}
   .ov-score strong{font-size:44px}
   .sheet{padding:16px 14px 14px}
@@ -1672,8 +1689,13 @@ img{-webkit-user-drag:none}
     <div class="mode-row">
       <div class="mode-tabs" role="tablist" aria-label="게임 모드 선택">
         <button type="button" class="mode-tab on" id="tabClassic" role="tab" aria-selected="true">♾️ 클래식</button>
-        <button type="button" class="mode-tab" id="tabTime" role="tab" aria-selected="false">⏱️ 타임어택 60초</button>
+        <button type="button" class="mode-tab" id="tabTime" role="tab" aria-selected="false">⏱️ 타임어택</button>
+        <button type="button" class="mode-tab chal" id="tabChallenge" role="tab" aria-selected="false">🔥 챌린지</button>
       </div>
+    </div>
+    <div class="chal-row" id="chalRow" hidden>
+      <span class="chal-badge" id="chalBadge">🔥 챌린지</span>
+      <span class="chal-rule" id="chalRule">60초 상한 · 아이템 제한 · 앵두 ×1.5</span>
     </div>
     <div class="ta-row" id="taRow" hidden>
       <span class="ta-time" id="timerBox">⏱ <b id="timerTxt">60.0</b>초</span>
@@ -1717,7 +1739,7 @@ img{-webkit-user-drag:none}
     <div class="supernova-glow" id="supernovaGlow" hidden></div>
     <div class="god-glow" id="godGlow" hidden></div>
     <div class="rank-row" id="rankRow"><span class="rank-badge" id="rankBadge">🥉 브론즈</span><span class="legend-badge" id="legendBadge" hidden>레전드 ★0</span><span class="title-badge" id="titleBadge" hidden></span></div>
-    <div class="gold-pill" id="goldPill" hidden>🔥 GOLD RUSH ×3<small id="goldSec">10.0s</small></div>
+    <div class="gold-pill" id="goldPill" hidden><span id="goldLabel">🔥 GOLD RUSH ×3</span><small id="goldSec">10.0s</small></div>
     <div class="mult-pill" id="multBadge" hidden><span id="multTxt">×5 SUPERNOVA</span></div>
     <div class="combo-pill" id="comboPill" hidden aria-live="polite">2 COMBO!</div>
     <div class="chain-hud" id="chainHud" hidden aria-live="polite"><span class="ch-ico" aria-hidden="true">🔥</span><b id="chainHudTxt">2연쇄 CRIT ×1.5</b><i class="ch-bar" aria-hidden="true"><em id="chainHudFill"></em></i></div>
@@ -1795,9 +1817,11 @@ img{-webkit-user-drag:none}
     <div class="skin-row" id="skinRow" role="group" aria-label="과일 스킨 선택"></div>
     <p class="start-label">플레이 모드</p>
     <div class="start-modes" role="group" aria-label="플레이 모드 선택">
-      <button type="button" class="start-mode on" id="startClassic" aria-pressed="true"><b>♾️ 클래식</b><small>천천히 무한 도전</small></button>
-      <button type="button" class="start-mode" id="startTime" aria-pressed="false"><b>⏱️ 타임어택 60초</b><small>스피드 점수 도전</small></button>
+      <button type="button" class="start-mode on" id="startClassic" aria-pressed="true"><b>♾️ 클래식</b><small>무한 도전</small></button>
+      <button type="button" class="start-mode" id="startTime" aria-pressed="false"><b>⏱️ 타임어택</b><small>60초 스피드</small></button>
+      <button type="button" class="start-mode chal" id="startChallenge" aria-pressed="false"><b>🔥 챌린지</b><small>하드코어 60초</small></button>
     </div>
+    <p class="start-chal-tip" id="startChalTip">🔥 <b>챌린지 룰</b> · 60초 상한 · 아이템 제한 · 앵두 ×1.5</p>
     <p class="start-best" id="startBest">첫 수박에 도전해 보세요!</p>
     <button type="button" class="start-btn" id="startBtn">시작하기</button>
     <button type="button" class="start-gal-btn" id="startGalleryBtn" aria-label="🖼️ 내 화보 열기"><span class="sgb-main">🖼️ 내 화보</span><b class="sgb-cnt" id="startGalleryCount">0장</b></button>
@@ -1813,7 +1837,7 @@ img{-webkit-user-drag:none}
     <h2 id="ovTitle">게임 오버!</h2>
     <p class="ov-sub" id="ovSub"></p>
     <div class="ov-score"><strong id="ovScore">0</strong><span>점</span></div>
-    <div class="ov-badges"><span class="ov-rank" id="ovRank">🥉 브론즈 티어</span><span class="ov-legend" id="ovLegend"></span><span class="ov-legend" id="ovTitleBadge" hidden></span></div>
+    <div class="ov-badges"><span class="ov-chal" id="ovChalBadge" hidden>🔥 챌린지</span><span class="ov-rank" id="ovRank">🥉 브론즈 티어</span><span class="ov-legend" id="ovLegend"></span><span class="ov-legend" id="ovTitleBadge" hidden></span></div>
     <div class="ov-stats">
       <div class="stat"><span>최고 기록</span><b id="ovBest">0점</b></div>
       <div class="stat"><span>만든 가장 큰 과일</span><b class="stat-fruit"><img id="ovBigImg" alt="" src=""><span id="ovBigName">아직 없음</span></b></div>
@@ -2005,7 +2029,7 @@ img{-webkit-user-drag:none}
 </div>
 <script>
 /* ============================================================
-   🍉 과일 머지 v9.7 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   🍉 과일 머지 v9.8 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -2076,6 +2100,19 @@ var MODE_TIME     = 'timeattack';
 var TA_TIME       = 60.0;   // 타임어택 제한 시간(초)
 var TA_HURRY      = 10.0;   // 마지막 10초 긴장 연출
 var TA_MAX        = 999.0;  // 시간 보너스 상한(초)
+// ── v9.8: 🔥 하드코어 챌린지 모드 (60초 상한 · 아이템 제한 · 앵두 ×1.5) ──
+var MODE_CHALLENGE        = 'challenge';
+var CHALLENGE_TIME        = 60.0;  // 챌린지 제한 시간(초) = 하드캡
+var CHALLENGE_TIME_CAP    = 60.0;  // 챌린지 시간 상한(초) — 시간 보너스로도 60.0 초과 불가
+var CHALLENGE_TIME_BONUS_MAX = 2;  // 챌린지 시간 보너스 1회 최대 +2초 (연쇄·머지 모두)
+var CHALLENGE_DEADLINE_FACTOR = 0.65; // 데드라인 초과 유예 = 2.2초 × 0.65 = 1.43초
+var CHALLENGE_CRIT_MULS   = [1, 1.25, 1.5, 1.65, 1.8]; // 2연쇄 ×1.25 → 3연쇄 ×1.5 → 4연쇄 ×1.65 → 5연쇄+ MEGA ×1.8 (상한 1.8)
+var CHALLENGE_MULT_CAP    = 2;     // 챌린지 점수 배율 상한 ×2 (×5 슈퍼노바 · ×10 갓모드 비활성)
+var CHALLENGE_SLOT_MAX    = 1;     // 챌린지 세션 슬롯 — 무지개 최대 1 · 폭탄 최대 1 (연쇄 10 달성 시에만 +1 리필)
+var CHALLENGE_ITEM_FREE   = 1;     // 챌린지 섞기 · 터뜨리기 판당 무료 1회 (인벤토리 사용 불가)
+var CHALLENGE_CHERRY_MULT = 1.5;   // 게임 오버 완주 앵두 보상 ×1.5
+var CHALLENGE_BADGE_TXT   = '🔥 챌린지';
+var CHALLENGE_RULE_TXT    = '60초 상한 · 아이템 제한 · 앵두 ×1.5';
 // 머지로 새로 만든 단계별 시간 보너스(초): 한라봉·감 +1 / 사과·배 +2 / 복숭아·파인애플 +3 / 멜론 +4 / 수박 +5
 var TIME_BONUS    = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 5];
 var TIME_BONUS_EXPLODE = 10; // 수박 대폭발 +10초
@@ -2320,7 +2357,7 @@ var EX_HIDDEN_PTS      = [10000000];                            // v7.3 갤러�
 var WORLD_EDITION = [
   { key: 'hanbok',   kind: 'world',  flag: '🇰🇷', name: '달빛 퓨전 한복',           img: 'assets/w_hanbok.jpg',   cond: 'plays',  need: 1, condTxt: '1판 플레이' },
   { key: 'kimono',   kind: 'world',  flag: '🇯🇵', name: '교토 사파이어 기모노',     img: 'assets/w_kimono.jpg',   cond: 'melons', need: 1, condTxt: '수박 1개' },
-  { key: 'qipao',    kind: 'world',  flag: '🇨🇳', name: '상하이 크림슨 치파오',     img: 'assets/w_qipao.jpg',    cond: 'plays',  need: 3, condTxt: '3판 플레이' },
+  { key: 'qipao',    kind: 'world',  flag: '🇨🇳', name: '상하이 크림슨 치파오',     img: 'assets/w_qipao.jpg',    cond: 'plays',  need: 3, condTxt: '3판 or 5만 점' },
   { key: 'aodai',    kind: 'world',  flag: '🇻🇳', name: '호이안 연꽃 아오자이',     img: 'assets/w_aodai.jpg',    cond: 'melons', need: 3, condTxt: '수박 3개' },
   { key: 'chutthai', kind: 'world',  flag: '🇹🇭', name: '황금사원 에메랄드 추타이', img: 'assets/w_chutthai.jpg', cond: 'melons', need: 5, condTxt: '수박 5개' }
 ];
@@ -2477,7 +2514,7 @@ var K = {
   plays:   'fruitmerge.plays',       // 총 플레이(게임 오버까지 간 판) 수
   sound:   'fruitmerge.sound',       // '1' / '0'
   seen:    'fruitmerge.seen',        // 진화 도감 발견 단계 JSON 배열
-  mode:    'fruitmerge.mode',        // 'classic' | 'timeattack'
+  mode:    'fruitmerge.mode',        // 'classic' | 'timeattack' | 'challenge'
   bestTA:  'fruitmerge.best.timeattack', // 타임어택 60초 최고 점수
   gallery: 'fruitmerge.gallery',     // 해금한 화보 인덱스 JSON 배열
   legends: 'fruitmerge.legends',     // v3: 누적 레전드 ★(황금 러시 돌파) 횟수
@@ -2497,6 +2534,8 @@ var K8 = {
 };
 // ── v8.4: 🏆 세트 도감 보상 수령 기록 — 새 저장 키 1개만 추가(기존 19키 그대로) ──
 var SETS_CLAIMED_KEY = 'fruitmerge.setsClaimed'; // JSON 배열: 수령한 세트 보상 ID (예: ["world","chain_hidden"])
+// ── v9.8: 🔥 챌린지 전용 최고 기록 저장 키 — 새 키 1개만 추가(K 14키 · K8 5키 · setsClaimed 그대로) ──
+var K_CHALLENGE = 'fruitmerge.best.challenge';
 var CHERRY_WELCOME      = 300;   // 첫 방문 웰컴 앵두(한 번만 · 기존 잔액은 절대 덮어쓰지 않음)
 var CHERRY_WATERMELON   = 30;    // 수박 완성 머지 보상
 var CHERRY_MISSION      = 20;    // 돌발 미션 성공 보상
@@ -4307,7 +4346,9 @@ var state = {
   dragging: false,
   pointerX: -100, pointerY: -100,
   // ── v2 ──
-  mode: MODE_CLASSIC,    // 'classic' | 'timeattack'
+  mode: MODE_CLASSIC,    // 'classic' | 'timeattack' | 'challenge'
+  bestChallenge: 0,      // v9.8: 챌린지 최고 점수 (영구 저장 fruitmerge.best.challenge)
+  chalSlots: { rainbow: 0, bomb: 0 }, // v9.8: 챌린지 세션 특수과일 슬롯 (무지개 최대 1 · 폭탄 최대 1 · 저장 안 함)
   timeLeft: TA_TIME,     // 타임어택 남은 시간(초)
   taStarted: false,      // 첫 과일 투하 전까지는 60.0초 대기
   hurry: false,          // 마지막 10초 긴장 연출
@@ -4540,8 +4581,8 @@ function tryDrop() {
   f.age = 0;
   fruits.push(f);
   state.dropped++;
-  // 타임어택: 첫 과일을 투하한 순간부터 60.0초 카운트 시작
-  if (state.mode === MODE_TIME && !state.taStarted) {
+  // 타임어택 · 챌린지: 첫 과일을 투하한 순간부터 60.0초 카운트 시작
+  if ((state.mode === MODE_TIME || state.mode === MODE_CHALLENGE) && !state.taStarted) {
     state.taStarted = true;
     state.lastTickSec = -1;
     state.timeLeft = TA_TIME;
@@ -4561,6 +4602,7 @@ function tryDrop() {
 
 // ────────────────────────── v7: 특수 과일 스폰 · 돌발 미션 · 배수 · 마일스톤 ──────────────────────────
 function specialSpawnChance(score) {
+  if (state.mode === MODE_CHALLENGE) return 0; // v9.8: 챌린지 — 랜덤 특수과일 스폰 0
   if (!(score >= SPECIAL_MIN_SCORE)) return 0;
   if (score < SUPERNOVA_PTS) return SPECIAL_SPAWN_CH[2];
   if (score < GOD_PTS) return SPECIAL_SPAWN_CH[3];
@@ -4580,9 +4622,29 @@ function rollNextQueue() {
   state.nextTier = q.tier;
   state.nextKind = q.kind;
 }
+// ── v9.8: 🔥 챌린지 세션 슬롯 (무지개 최대 1 · 폭탄 최대 1 · 저장 안 함 · 기존 인벤토리 무관) ──
+function challengeSlotCount(kind) {
+  if (state.mode !== MODE_CHALLENGE || !state.chalSlots) return 0;
+  return Math.max(0, toInt(state.chalSlots[kind], 0));
+}
+// 연쇄 10 달성 시에만 +1 리필: 빈 슬롯이 있으면 무지개 → 폭탄 순으로 채운다(최대 1씩)
+function challengeRefillSlot() {
+  if (!state.chalSlots) state.chalSlots = { rainbow: 0, bomb: 0 };
+  var kind = '';
+  if (challengeSlotCount('rainbow') < CHALLENGE_SLOT_MAX) kind = 'rainbow';
+  else if (challengeSlotCount('bomb') < CHALLENGE_SLOT_MAX) kind = 'bomb';
+  if (!kind) return { kind: '', queued: false, slot: true, blocked: true };
+  state.chalSlots[kind] = challengeSlotCount(kind) + 1;
+  updateChipUI(els.chipRainbow, els.chipRainbowCnt, 'rainbow');
+  updateChipUI(els.chipBomb, els.chipBombCnt, 'bomb');
+  hudDirty.any = true;
+  return { kind: kind, queued: false, slot: true, blocked: false };
+}
+
 // 보상: 다음 대기열에 특수 과일(🌈/💣)을 확정 지급
 function grantSpecial(kind, announce) {
   if (!SPECIAL_DEFS[kind]) kind = 'rainbow';
+  if (state.mode === MODE_CHALLENGE) return ''; // v9.8: 챌린지 — 특수과일은 세션 슬롯(연쇄 10 리필)으로만
   state.nextKind = kind;
   state.nextTier = SPECIAL_DEFS[kind].tier;
   drawNextPreview();
@@ -4597,6 +4659,11 @@ function grantSpecial(kind, announce) {
 }
 
 function multTier() {
+  // v9.8: 챌린지 — ×5 슈퍼노바 · ×10 갓모드 비활성, 피버·황금 러시도 ×2 상한
+  if (state.mode === MODE_CHALLENGE) {
+    if (state.goldRush > 0 || state.fever > 0) return 'fever';
+    return 'base';
+  }
   if (state.score >= GOD_PTS && (state.goldRush > 0 || state.missionStreak > 0)) return 'god';
   if (state.score >= SUPERNOVA_PTS || state.combo >= SUPERNOVA_COMBO) return 'supernova';
   if (state.goldRush > 0) return 'gold';
@@ -4604,6 +4671,12 @@ function multTier() {
   return 'base';
 }
 function scoreMultiplier() {
+  if (state.mode === MODE_CHALLENGE) {
+    var cm = 1;
+    if (state.fever > 0) cm = FEVER_MULT;
+    if (state.goldRush > 0) cm = Math.max(cm, 2);
+    return Math.min(CHALLENGE_MULT_CAP, cm);
+  }
   var t = multTier();
   if (t === 'god') return GOD_MULT;
   if (t === 'supernova') return SUPERNOVA_MULT;
@@ -4617,8 +4690,10 @@ function scoreMultiplier() {
 function critMultiplierFor(chain) {
   chain = Math.floor(Number(chain) || 0);
   if (chain < 2) return 1;
-  if (chain >= CHAIN_MEGA_AT) return CHAIN_CRIT_MULS[CHAIN_CRIT_MULS.length - 1];
-  return CHAIN_CRIT_MULS[Math.min(chain, CHAIN_CRIT_MULS.length) - 1];
+  // v9.8: 챌린지 — 2연쇄 ×1.25 → 3연쇄 ×1.5 → 4연쇄 ×1.65 → 5연쇄+ MEGA CRIT ×1.8 (상한 1.8)
+  var table = (state.mode === MODE_CHALLENGE) ? CHALLENGE_CRIT_MULS : CHAIN_CRIT_MULS;
+  if (chain >= CHAIN_MEGA_AT) return table[table.length - 1];
+  return table[Math.min(chain, table.length) - 1];
 }
 function critMultiplier() { return critMultiplierFor(state.chainCount); }
 function critLabel(chain) { return (chain >= CHAIN_MEGA_AT) ? 'MEGA CRIT' : 'CRIT'; }
@@ -4652,7 +4727,12 @@ function resetChain() {
 function randomSpecialKind() { return (Math.random() < 0.5) ? 'rainbow' : 'bomb'; }
 // 연쇄 보상 특수 과일: 다음 차례가 비어 있으면 예약하고, 이미 특수 과일이 예약돼 있으면
 // 덮어쓰지 않고 보유 아이템(inv)으로 차곡차곡 쌓는다.
-function grantChainSpecial(kind) {
+function grantChainSpecial(kind, chalRefill) {
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 연쇄 10 달성 리필만 세션 슬롯(+1)으로, 5·15연쇄 보상 특수과일은 지급하지 않는다
+    if (chalRefill) return challengeRefillSlot();
+    return { kind: '', queued: false, blocked: true };
+  }
   if (!SPECIAL_DEFS[kind]) kind = randomSpecialKind();
   if (state.nextKind === 'normal') {
     grantSpecial(kind, false);
@@ -4717,14 +4797,15 @@ function awardChain5(x, y, critMul) {
   addScore(bonus);
   addCherry(CHAIN5_CHERRY);
   var gr = grantChainSpecial(randomSpecialKind());
-  var def = SPECIAL_DEFS[gr.kind];
-  var toast = '🔥 5연쇄! +' + CHAIN5_CHERRY + '🍒 · 무료 특수과일!';
+  var hasSp = !!SPECIAL_DEFS[gr.kind];
+  var def = hasSp ? SPECIAL_DEFS[gr.kind] : null;
+  var toast = '🔥 5연쇄! +' + CHAIN5_CHERRY + '🍒' + (hasSp ? ' · 무료 특수과일!' : ' · ×1.8 CRIT!');
   showToast(toast);
-  showChainBanner('crit5', '🔥 5연쇄 MEGA CRIT!', '+' + fmt(bonus) + '점 · +' + CHAIN5_CHERRY + '🍒 · ' + def.icon + ' 무료 특수과일!');
+  showChainBanner('crit5', '🔥 5연쇄 MEGA CRIT!', '+' + fmt(bonus) + '점 · +' + CHAIN5_CHERRY + '🍒' + (hasSp ? ' · ' + def.icon + ' 무료 특수과일!' : ''));
   var fx = clamp(x, 96 * s, W - 96 * s);
   addFloat(fx, Math.max(64 * s, y - 118 * s), '+' + fmt(bonus) + '점', '#D98E00', 1.55);
   addFloat(fx, Math.max(40 * s, y - 144 * s), '+' + CHAIN5_CHERRY + '🍒', '#D81B60', 1.35);
-  addFloat(fx, Math.max(18 * s, y - 170 * s), def.icon + ' 무료 특수과일!', '#7C6BFF', 1.2);
+  if (hasSp) addFloat(fx, Math.max(18 * s, y - 170 * s), def.icon + ' 무료 특수과일!', '#7C6BFF', 1.2);
   addRing(x, y, 30 * s, 240 * s, '#FFD34E', 9, 0.7, 0.95);
   addRing(x, y, 20 * s, 190 * s, '#FF9A3C', 7, 0.62, 0.9);
   spawnCritBurst(x, y, true);
@@ -4741,19 +4822,21 @@ function awardChain10(x, y, critMul) {
   state.totalChains10++;
   addScore(bonus);
   addCherry(CHAIN10_CHERRY);
-  var gr = grantChainSpecial(randomSpecialKind());
-  var def = SPECIAL_DEFS[gr.kind];
+  var gr = grantChainSpecial(randomSpecialKind(), true);
+  var hasSp = !!SPECIAL_DEFS[gr.kind];
+  var def = hasSp ? SPECIAL_DEFS[gr.kind] : null;
+  var spTag = hasSp ? ((state.mode === MODE_CHALLENGE && gr.slot) ? '슬롯 +1' : '특수과일') : '슬롯 가득';
   var timeAdded = 0;
-  if (state.mode === MODE_TIME) {
+  if (state.mode === MODE_TIME || state.mode === MODE_CHALLENGE) {
     timeAdded = addTimeBonus(CHAIN10_TIME_BONUS, clamp(x, 70 * s, W - 70 * s), Math.max(70 * s, y - 150 * s));
   }
-  var toast = '⚡ 10연쇄! +' + CHAIN10_CHERRY + '🍒 · 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN10_TIME_BONUS + '초!' : '!');
+  var toast = '⚡ 10연쇄! +' + CHAIN10_CHERRY + '🍒 · ' + spTag + (timeAdded > 0 ? ' · +' + timeAdded + '초!' : '!');
   showToast(toast);
-  showChainBanner('crit10', '⚡ 10연쇄 달성!', '+' + fmt(bonus) + '점 · +' + CHAIN10_CHERRY + '🍒 · ' + def.icon + ' 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN10_TIME_BONUS + '초!' : '!'));
+  showChainBanner('crit10', '⚡ 10연쇄 달성!', '+' + fmt(bonus) + '점 · +' + CHAIN10_CHERRY + '🍒 · ' + (hasSp ? (def.icon + ' ') : '') + spTag + (timeAdded > 0 ? ' · +' + timeAdded + '초!' : '!'));
   var fx = clamp(x, 96 * s, W - 96 * s);
   addFloat(fx, Math.max(64 * s, y - 118 * s), '+' + fmt(bonus) + '점', '#C026D3', 1.7);
   addFloat(fx, Math.max(40 * s, y - 146 * s), '+' + CHAIN10_CHERRY + '🍒', '#D81B60', 1.45);
-  addFloat(fx, Math.max(18 * s, y - 174 * s), def.icon + ' 특수과일!' + (timeAdded > 0 ? ' +' + CHAIN10_TIME_BONUS + '초!' : ''), '#7C6BFF', 1.25);
+  if (hasSp) addFloat(fx, Math.max(18 * s, y - 174 * s), def.icon + ' ' + spTag + '!' + (timeAdded > 0 ? ' +' + timeAdded + '초!' : ''), '#7C6BFF', 1.25);
   addRing(x, y, 34 * s, 280 * s, '#3DE1FF', 10, 0.75, 0.95);
   addRing(x, y, 24 * s, 230 * s, '#FF4FD8', 8, 0.68, 0.92);
   addRing(x, y, 50 * s, 320 * s, '#FFE14D', 6, 0.8, 0.85);
@@ -4771,19 +4854,21 @@ function awardChain15(x, y, critMul) {
   state.totalChains15++;
   addScore(bonus);
   addCherry(CHAIN15_CHERRY);
-  var gr = grantChainSpecial(randomSpecialKind());
-  var def = SPECIAL_DEFS[gr.kind];
+  var gr = grantChainSpecial(randomSpecialKind(), false);
+  var hasSp = !!SPECIAL_DEFS[gr.kind];
+  var def = hasSp ? SPECIAL_DEFS[gr.kind] : null;
+  var spTag = hasSp ? '특수과일' : '슬롯 가득';
   var timeAdded = 0;
-  if (state.mode === MODE_TIME) {
+  if (state.mode === MODE_TIME || state.mode === MODE_CHALLENGE) {
     timeAdded = addTimeBonus(CHAIN15_TIME_BONUS, clamp(x, 70 * s, W - 70 * s), Math.max(70 * s, y - 150 * s));
   }
-  var toast = '🥂 15연쇄 VIP! +' + CHAIN15_CHERRY + '🍒 · 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN15_TIME_BONUS + '초!' : '!');
+  var toast = '🥂 15연쇄 VIP! +' + CHAIN15_CHERRY + '🍒 · ' + spTag + (timeAdded > 0 ? ' · +' + timeAdded + '초!' : '!');
   showToast(toast);
-  showChainBanner('crit15', '🥂 15연쇄 VIP 달성!', '+' + fmt(bonus) + '점 · +' + CHAIN15_CHERRY + '🍒 · ' + def.icon + ' 특수과일' + (timeAdded > 0 ? ' · +' + CHAIN15_TIME_BONUS + '초!' : '!'));
+  showChainBanner('crit15', '🥂 15연쇄 VIP 달성!', '+' + fmt(bonus) + '점 · +' + CHAIN15_CHERRY + '🍒 · ' + (hasSp ? (def.icon + ' ') : '') + spTag + (timeAdded > 0 ? ' · +' + timeAdded + '초!' : '!'));
   var fx = clamp(x, 96 * s, W - 96 * s);
   addFloat(fx, Math.max(64 * s, y - 118 * s), '+' + fmt(bonus) + '점', '#B8862B', 1.75);
   addFloat(fx, Math.max(40 * s, y - 146 * s), '+' + CHAIN15_CHERRY + '🍒', '#D81B60', 1.5);
-  addFloat(fx, Math.max(18 * s, y - 174 * s), def.icon + ' 특수과일!' + (timeAdded > 0 ? ' +' + CHAIN15_TIME_BONUS + '초!' : ''), '#7C6BFF', 1.25);
+  if (hasSp) addFloat(fx, Math.max(18 * s, y - 174 * s), def.icon + ' 특수과일!' + (timeAdded > 0 ? ' +' + timeAdded + '초!' : ''), '#7C6BFF', 1.25);
   addRing(x, y, 38 * s, 300 * s, '#FFF6D8', 11, 0.8, 0.95);
   addRing(x, y, 28 * s, 250 * s, '#E8C56B', 9, 0.72, 0.92);
   addRing(x, y, 56 * s, 340 * s, '#D4A537', 7, 0.86, 0.85);
@@ -5002,7 +5087,8 @@ function completeMission() {
   var px = state.lastGainX || W / 2, py = state.lastGainY || FLOOR * 0.42;
   addScore(bonus);
   var kind = (state.missionDone % 2 === 1) ? 'rainbow' : 'bomb';
-  grantSpecial(kind, true);
+  var gotSpecial = (state.mode !== MODE_CHALLENGE); // v9.8: 챌린지 — 미션 보상 특수과일은 지급하지 않는다(연쇄 10 리필만)
+  if (gotSpecial) grantSpecial(kind, true);
   if (state.mode === MODE_TIME && state.taStarted && state.phase === 'playing') addTimeBonus(MISSION_TIME_BONUS, px, py - 70 * s);
   state.flash = Math.max(state.flash, 0.26);
   state.shake = Math.max(state.shake, 4 * s);
@@ -5012,7 +5098,7 @@ function completeMission() {
   // v8.0: 미션 성공 보상 +20🍒
   addCherry(CHERRY_MISSION);
   addFloat(clamp(px, 86 * s, W - 86 * s), Math.max(96 * s, py - 122 * s), '+' + CHERRY_MISSION + '🍒', '#D81B60', 1.25);
-  showToast('🎯 미션 성공! +' + fmt(bonus) + '점 · +' + CHERRY_MISSION + '🍒 · ' + SPECIAL_DEFS[kind].icon + ' 특수 과일 획득!');
+  showToast('🎯 미션 성공! +' + fmt(bonus) + '점 · +' + CHERRY_MISSION + '🍒' + (gotSpecial ? (' · ' + SPECIAL_DEFS[kind].icon + ' 특수 과일 획득!') : ' · 🔥 챌린지'));
   sndMissionClear(); buzz([16, 24, 16, 24, 40]);
   hudDirty.any = true;
   return true;
@@ -5398,7 +5484,10 @@ function addScore(n) {
   if (state.mode === MODE_TIME) {
     if (state.score > state.bestTA) { state.bestTA = state.score; sset(K.bestTA, state.bestTA); }
   }
-  if (state.score > state.best) {
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 전용 최고 기록(fruitmerge.best.challenge)만 갱신, 기존 best/bestTA·랭킹 무변
+    if (state.score > state.bestChallenge) { state.bestChallenge = state.score; sset(K_CHALLENGE, state.bestChallenge); }
+  } else if (state.score > state.best) {
     state.best = state.score;
     sset(K.best, state.best);
   }
@@ -5420,7 +5509,7 @@ function addScore(n) {
     triggerMilestone(ep);
   }
   checkRankUp();
-  schedulePbUpload();
+  if (state.mode !== MODE_CHALLENGE) schedulePbUpload(); // v9.8: 챌린지 기록은 서버 랭킹(3탭)에 올리지 않는다
 }
 
 // v3: 랭크 승급 감지 → 토스트 + 차임
@@ -5452,10 +5541,16 @@ function triggerGoldRush(milestone) {
   addRing(px, py, 34 * s, 260 * s, '#FFD34E', 10, 0.7, 0.95);
   addRing(px, py, 20 * s, 180 * s, '#FFF3B0', 8, 0.6, 0.9);
   addRing(px, py, 50 * s, 300 * s, '#FF9A3C', 6, 0.75, 0.8);
-  addFloat(clamp(px, 84 * s, W - 84 * s), Math.max(70 * s, py - 58 * s), 'GOLD RUSH ×3!', '#D98E00', 1.65);
+  addFloat(clamp(px, 84 * s, W - 84 * s), Math.max(70 * s, py - 58 * s), (state.mode === MODE_CHALLENGE ? 'GOLD RUSH ×2!' : 'GOLD RUSH ×3!'), '#D98E00', 1.65);
   // 🎁 아이템 1회 자동 리필 — 둘 다 남아 있으면 타임어택 +10초
   var refill = '';
-  if (state.items.shake <= 0) { state.items.shake = 1; refill = '아이템 리필! 🔀 섞기'; }
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 아이템 리필 없음(판당 1회 유지) · 시간 보너스도 +2초 상한 · 60초 캡
+    if (state.items.shake > 0 && state.items.smash > 0 && state.taStarted && state.phase === 'playing') {
+      var cgold = addTimeBonus(GOLD_RUSH_TIME_BONUS, px, py - 84 * s);
+      refill = cgold > 0 ? ('타임 +' + cgold + '초!') : '';
+    }
+  } else if (state.items.shake <= 0) { state.items.shake = 1; refill = '아이템 리필! 🔀 섞기'; }
   else if (state.items.smash <= 0) { state.items.smash = 1; refill = '아이템 리필! 🔨 터뜨리기'; }
   else if (state.mode === MODE_TIME && state.taStarted && state.phase === 'playing') {
     addTimeBonus(GOLD_RUSH_TIME_BONUS, px, py - 84 * s);
@@ -5468,17 +5563,27 @@ function triggerGoldRush(milestone) {
   return { milestone: state.bannerMilestone, refill: refill };
 }
 
-// 타임어택 시간 보너스(초). 첫 투하 전·클래식에서는 지급하지 않음
+// 타임어택 · 챌린지 시간 보너스(초). 첫 투하 전·클래식에서는 지급하지 않음
 function addTimeBonus(sec, x, y) {
-  if (state.mode !== MODE_TIME || !state.taStarted || state.phase !== 'playing') return 0;
+  if ((state.mode !== MODE_TIME && state.mode !== MODE_CHALLENGE) || !state.taStarted || state.phase !== 'playing') return 0;
   if (!(sec > 0)) return 0;
-  state.timeLeft = Math.min(TA_MAX, state.timeLeft + sec);
-  state.timeBonusTotal += sec;
-  if (x !== undefined && x !== null) addFloat(x, y, '+' + sec + 's', '#1E9E5A', 1.15);
-  popTimerBonus(sec);
-  sndTimeBonus(sec);
+  var add = sec;
+  var cap = TA_MAX;
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 1회 최대 +2초(연쇄·머지 포함) · 남은 시간은 60.0초를 넘을 수 없다
+    if (add > CHALLENGE_TIME_BONUS_MAX) add = CHALLENGE_TIME_BONUS_MAX;
+    cap = CHALLENGE_TIME_CAP;
+  }
+  var before = state.timeLeft;
+  state.timeLeft = Math.min(cap, state.timeLeft + add);
+  var granted = state.timeLeft - before;
+  if (!(granted > 0)) return 0;
+  state.timeBonusTotal += granted;
+  if (x !== undefined && x !== null) addFloat(x, y, '+' + granted + 's', '#1E9E5A', 1.15);
+  popTimerBonus(granted);
+  sndTimeBonus(granted);
   hudDirty.any = true;
-  return sec;
+  return granted;
 }
 
 function triggerFever(x, y) {
@@ -5792,6 +5897,11 @@ function updateFx(dt) {
 }
 
 // ────────────────────────── 데드라인 & 게임 오버 ──────────────────────────
+// v9.8: 챌린지 — 데드라인 초과 유예를 일반 모드의 65%(2.2초 → 1.43초)로 줄여 긴장감 UP
+function deadlineTimeForMode() {
+  return (state.mode === MODE_CHALLENGE) ? (DEADLINE_TIME * CHALLENGE_DEADLINE_FACTOR) : DEADLINE_TIME;
+}
+
 function checkDeadline(dt) {
   var mx = 0, culprit = null;
   for (var i = 0; i < fruits.length; i++) {
@@ -5807,8 +5917,9 @@ function checkDeadline(dt) {
   }
   state.overTimeMax = mx;
   state.dangerFruit = culprit;
-  state.danger = mx > 0.03 ? Math.min(1, mx / DEADLINE_TIME) : 0;
-  if (mx >= DEADLINE_TIME) doGameOver();
+  var dlTime = deadlineTimeForMode();
+  state.danger = mx > 0.03 ? Math.min(1, mx / dlTime) : 0;
+  if (mx >= dlTime) doGameOver();
 }
 
 function doGameOver(timeUp) {
@@ -5824,16 +5935,24 @@ function doGameOver(timeUp) {
   state.newBest = (state.score > state.startBest && state.score > 0);
   // v8.0: 게임 오버 완주 보상 — min(100, floor(score/1000)), 100점 이상이면 최소 +5🍒
   var cgo = gameOverCherryReward(state.score);
+  if (state.mode === MODE_CHALLENGE && cgo > 0) cgo = Math.round(cgo * CHALLENGE_CHERRY_MULT); // v9.8: 챌린지 완주 보상 ×1.5
   state.lastCherryReward = cgo;
   if (cgo > 0) addCherry(cgo);
   if (state.mode === MODE_TIME) {
     if (state.score > state.bestTA) { state.bestTA = state.score; sset(K.bestTA, state.bestTA); }
   }
-  if (state.score > state.best) { state.best = state.score; sset(K.best, state.best); }
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 전용 최고 기록만 저장(기존 best/bestTA · TOP 10 · 서버 랭킹 3탭 무변)
+    if (state.score > state.bestChallenge) { state.bestChallenge = state.score; sset(K_CHALLENGE, state.bestChallenge); }
+  } else if (state.score > state.best) { state.best = state.score; sset(K.best, state.best); }
   // v7.2: 개인 TOP 10 기록 자동 저장 + (닉네임·실시간 연결 시) 실시간 랭킹에 자동 제출
   if (state.pbTimer) { try { clearTimeout(state.pbTimer); } catch (e) {} state.pbTimer = null; }
-  recordRun(state.score, state.mode);
-  submitScoreIfPossible(state.score, state.mode);
+  if (state.mode === MODE_CHALLENGE) {
+    state.pbTimer = null;
+  } else {
+    recordRun(state.score, state.mode);
+    submitScoreIfPossible(state.score, state.mode);
+  }
   state.revealQueue.length = 0;   // 게임 오버 모달을 가리지 않게 (화보는 이미 해금·저장됨)
   state.fever = 0;
   state.feverGauge = 0;
@@ -5881,7 +6000,7 @@ function resetGame() {
   nextId = 1;
   state.phase = 'playing'; state.paused = false; state.modal = null;
   state.score = 0;
-  state.startBest = (state.mode === MODE_TIME) ? state.bestTA : state.best;
+  state.startBest = (state.mode === MODE_TIME) ? state.bestTA : ((state.mode === MODE_CHALLENGE) ? state.bestChallenge : state.best);
   state.combo = 0; state.comboTimer = 0; state.maxCombo = 0;
   state.merges = 0; state.createdMax = -1; state.melonsThisGame = 0;
   state.cooldown = 0; state.acc = 0;
@@ -5903,6 +6022,7 @@ function resetGame() {
   state.revealQueue.length = 0; state.revealIdx = -1;
   // v7: 특수 과일 · 돌발 미션 · 골든 앙콜 초기화
   state.heldKind = 'normal'; state.nextKind = 'normal';
+  state.chalSlots = { rainbow: 0, bomb: 0 }; // v9.8: 챌린지 세션 슬롯 — 시작 무지개 0 · 폭탄 0
   state.mission = null; state.missionCooldown = MISSION_START_DELAY; state.lastMissionId = null;
   state.missionStreak = 0; state.missionWins = 0; state.missionDone = 0; state.specialCount = 0;
   state.nextEncore = 50000; state.encoreQueue.length = 0; state.encorePts = 0;
@@ -5941,7 +6061,10 @@ function useShake() {
   if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
   if (fruits.length === 0) return false;
   var free = state.items.shake > 0;
-  if (!free && invCount('shuffle') <= 0) return false;
+  if (!free) {
+    if (state.mode === MODE_CHALLENGE) return false; // v9.8: 챌린지 — 판당 1회 무료만, 인벤토리 사용 불가
+    if (invCount('shuffle') <= 0) return false;
+  }
   // v8.0: 판마다 1회 무료가 남아 있으면 무료를 먼저 쓰고, 다 썼으면 보유 아이템 1개(인벤토리)를 쓴다
   if (free) state.items.shake = 0;
   else { state.inv.shuffle = invCount('shuffle') - 1; saveInv(); }
@@ -5961,7 +6084,7 @@ function useShake() {
 
 function toggleSmashArm() {
   if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
-  if (state.items.smash <= 0 && invCount('hammer') <= 0) return false;
+  if (state.items.smash <= 0 && (state.mode === MODE_CHALLENGE || invCount('hammer') <= 0)) return false; // v9.8: 챌린지 인벤토리 사용 불가
   state.smashArmed = !state.smashArmed;
   if (state.smashArmed) sndUi();
   flushHud(true);
@@ -5984,14 +6107,14 @@ function fruitAt(x, y) {
 
 function smashAt(x, y) {
   if (state.phase !== 'playing' || state.modal || !state.smashArmed) return false;
-  if (state.items.smash <= 0 && invCount('hammer') <= 0) return false;
+  if (state.items.smash <= 0 && (state.mode === MODE_CHALLENGE || invCount('hammer') <= 0)) return false;
   var f = fruitAt(x, y);
   state.smashArmed = false;
   if (!f) { flushHud(true); return false; }
   f.alive = false;
-  // v8.0: 무료가 남아 있으면 무료를 먼저 쓰고, 없으면 보유 폭파 아이템 1개를 쓴다
+  // v8.0: 무료가 남아 있으면 무료를 먼저 쓰고, 없으면 보유 폭파 아이템 1개를 쓴다 (챌린지는 무료만)
   if (state.items.smash > 0) state.items.smash = 0;
-  else { state.inv.hammer = Math.max(0, invCount('hammer') - 1); saveInv(); }
+  else if (state.mode !== MODE_CHALLENGE) { state.inv.hammer = Math.max(0, invCount('hammer') - 1); saveInv(); }
   compactFruits();
   spawnBurst(f.x, f.y, f.tier, 14 + f.tier * 3, 1);
   addRing(f.x, f.y, f.r * 0.5, f.r * 2.0, '#FFFFFF', 5, 0.4, 0.85);
@@ -6004,7 +6127,7 @@ function smashAt(x, y) {
 
 // ────────────────────────── 타임어택 60초 타이머 ──────────────────────────
 function updateTimeAttack(dt) {
-  if (state.mode !== MODE_TIME || state.phase !== 'playing') { state.hurry = false; return; }
+  if ((state.mode !== MODE_TIME && state.mode !== MODE_CHALLENGE) || state.phase !== 'playing') { state.hurry = false; return; }
   if (state.paused) return;
   if (state.taStarted && state.timeLeft > 0) {
     state.timeLeft -= dt;
@@ -6781,7 +6904,7 @@ function drawDeadline(c) {
 }
 
 function drawDangerTag(c, f) {
-  var remain = Math.max(0, DEADLINE_TIME - f.overTime);
+  var remain = Math.max(0, deadlineTimeForMode() - f.overTime);
   var txt = '⚠ ' + remain.toFixed(1) + '초';
   var fs = Math.max(10, Math.round(11.5 * s));
   c.save();
@@ -7073,9 +7196,10 @@ function drawGoldRushBanner(c) {
   c.font = '400 ' + fs + 'px Jua, Pretendard, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
   c.strokeStyle = 'rgba(120,56,0,.9)'; c.lineWidth = Math.max(3, fs * 0.16);
-  if (c.strokeText) c.strokeText(GOLD_RUSH_TEXT, 0, 1);
+  var grTxt = (state.mode === MODE_CHALLENGE) ? 'GOLD RUSH ×2!' : GOLD_RUSH_TEXT; // v9.8: 챌린지는 ×2 상한
+  if (c.strokeText) c.strokeText(grTxt, 0, 1);
   c.fillStyle = '#FFFFFF';
-  c.fillText(GOLD_RUSH_TEXT, 0, 1);
+  c.fillText(grTxt, 0, 1);
   c.restore();
 }
 
@@ -7133,7 +7257,7 @@ function drawSupernovaFx(c) {
 }
 
 function drawHurryVignette(c) {
-  if (!(state.mode === MODE_TIME && state.taStarted && state.hurry && state.timeLeft <= TA_HURRY && state.timeLeft > 0 && state.phase === 'playing')) return;
+  if (!((state.mode === MODE_TIME || state.mode === MODE_CHALLENGE) && state.taStarted && state.hurry && state.timeLeft <= TA_HURRY && state.timeLeft > 0 && state.phase === 'playing')) return;
   var sp = 8 + (TA_HURRY - state.timeLeft) * 1.5;
   var a = 0.15 + 0.13 * (0.5 + 0.5 * Math.sin(state.time * sp));
   c.save();
@@ -7225,7 +7349,8 @@ function initEls() {
     'dexProgress', 'dexList', 'dexStats', 'btnDexClose', 'confirmScore', 'btnKeep',
     'btnConfirmRestart', 'btnPlayAgain', 'btnOverDex', 'stage',
     // v2: 모드 · 타이머 · 화보 갤러리
-    'tabClassic', 'tabTime', 'galleryBtn', 'galCount', 'taRow', 'timerBox', 'timerTxt', 'timerFill', 'taPop',
+    'tabClassic', 'tabTime', 'tabChallenge', 'chalRow', 'chalBadge', 'chalRule', 'goldLabel', 'ovChalBadge', 'startChallenge', 'startChalTip',
+    'galleryBtn', 'galCount', 'taRow', 'timerBox', 'timerTxt', 'timerFill', 'taPop',
     'galNextTxt', 'galFill', 'galGoalTxt', 'feverChip', 'feverFill', 'feverGlow', 'feverPill', 'feverSec',
     'cfTitle', 'cfBodyRestart', 'cfBodyMode',
     'modalGallery', 'galProgress', 'galGrid', 'btnGalClose',
@@ -7291,9 +7416,10 @@ function loadSaved() {
   } catch (e) {}
   // v2: 모드 · 타임어택 최고 · 화보 해금
   state.bestTA = toInt(sget(K.bestTA), 0);
+  state.bestChallenge = toInt(sget(K_CHALLENGE), 0); // v9.8: 챌린지 최고 기록 (없으면 0 · 저장소에 쓰지 않음)
   state.totalLegends = toInt(sget(K.legends), 0);
   var mv = sget(K.mode);
-  state.mode = (mv === MODE_TIME) ? MODE_TIME : MODE_CLASSIC;
+  state.mode = (mv === MODE_TIME) ? MODE_TIME : ((mv === MODE_CHALLENGE) ? MODE_CHALLENGE : MODE_CLASSIC);
   // v4: 화보 테마(기본 'female') — 없으면 저장소에 쓰지 않고 기본값으로만 읽는다
   var thv = sget(K.theme);
   state.theme = (thv === 'male') ? 'male' : 'female';
@@ -7536,7 +7662,7 @@ function flushHud(force) {
       els.score.classList.add('bump');
     }
   }
-  var modeBest = (state.mode === MODE_TIME) ? state.bestTA : state.best;
+  var modeBest = (state.mode === MODE_TIME) ? state.bestTA : ((state.mode === MODE_CHALLENGE) ? state.bestChallenge : state.best);
   var bestShown = Math.max(modeBest, state.score);
   if (els.best) els.best.textContent = fmt(bestShown);
   if (els.bestWrap) {
@@ -7552,7 +7678,7 @@ function flushHud(force) {
     if (els.timerTxt.textContent !== tstr) els.timerTxt.textContent = tstr;
     if (els.timerFill) els.timerFill.style.width = Math.max(0, Math.min(100, (tv / TA_TIME) * 100)).toFixed(1) + '%';
     if (els.taRow) {
-      var hurrying = state.mode === MODE_TIME && state.taStarted && state.phase === 'playing' && tv <= TA_HURRY && tv > 0;
+      var hurrying = (state.mode === MODE_TIME || state.mode === MODE_CHALLENGE) && state.taStarted && state.phase === 'playing' && tv <= TA_HURRY && tv > 0;
       if (hurrying) els.taRow.classList.add('hurry'); else els.taRow.classList.remove('hurry');
     }
   }
@@ -7605,6 +7731,7 @@ function flushHud(force) {
     if (state.goldRush > 0 && !hiTier) {
       els.goldPill.hidden = false;
       if (els.goldSec) els.goldSec.textContent = state.goldRush.toFixed(1) + 's';
+      if (els.goldLabel) els.goldLabel.textContent = (state.mode === MODE_CHALLENGE) ? '🔥 GOLD RUSH ×2' : '🔥 GOLD RUSH ×3';
     } else els.goldPill.hidden = true;
   }
   if (els.goldGlow) { if (state.goldRush > 0 && !hiTier) els.goldGlow.hidden = false; else els.goldGlow.hidden = true; }
@@ -7647,24 +7774,26 @@ function flushHud(force) {
   }
   // 아이템 버튼 (v8.0: 무료 → 보유 ×N → 0이면 탭해서 상점의 해당 아이템으로 · 버튼은 항상 누를 수 있음)
   if (els.shakeBtn) {
+    var chalBtn = (state.mode === MODE_CHALLENGE);
     var freeS = state.items.shake > 0;
-    var ownS = invCount('shuffle');
+    var ownS = chalBtn ? 0 : invCount('shuffle');
     els.shakeBtn.disabled = (state.phase !== 'playing');
     if (freeS) { els.shakeBtn.classList.remove('used'); els.shakeBtn.classList.add('free'); }
     else if (ownS > 0) { els.shakeBtn.classList.remove('used'); els.shakeBtn.classList.remove('free'); }
     else { els.shakeBtn.classList.add('used'); els.shakeBtn.classList.remove('free'); }
-    els.shakeBtn.setAttribute('aria-label', freeS ? '섞기 아이템 무료 사용' : (ownS > 0 ? '섞기 아이템 ' + ownS + '개 사용' : '섞기 아이템 상점에서 보기'));
+    els.shakeBtn.setAttribute('aria-label', freeS ? '섞기 아이템 무료 사용' : (chalBtn ? '섞기 1회 사용 완료 · 챌린지 잠금' : (ownS > 0 ? '섞기 아이템 ' + ownS + '개 사용' : '섞기 아이템 상점에서 보기')));
     if (els.shakeCnt) els.shakeCnt.textContent = freeS ? '무료' : ('×' + ownS);
   }
   if (els.smashBtn) {
+    var chalBtnM = (state.mode === MODE_CHALLENGE);
     var freeM = state.items.smash > 0;
-    var ownM = invCount('hammer');
+    var ownM = chalBtnM ? 0 : invCount('hammer');
     els.smashBtn.disabled = (state.phase !== 'playing');
     if (state.smashArmed) els.smashBtn.classList.add('armed'); else els.smashBtn.classList.remove('armed');
     if (freeM) { els.smashBtn.classList.remove('used'); els.smashBtn.classList.add('free'); }
     else if (ownM > 0) { els.smashBtn.classList.remove('used'); els.smashBtn.classList.remove('free'); }
     else { els.smashBtn.classList.add('used'); els.smashBtn.classList.remove('free'); }
-    els.smashBtn.setAttribute('aria-label', freeM ? '터뜨리기 아이템 무료 사용' : (ownM > 0 ? '터뜨리기 아이템 ' + ownM + '개 사용' : '터뜨리기 아이템 상점에서 보기'));
+    els.smashBtn.setAttribute('aria-label', freeM ? '터뜨리기 아이템 무료 사용' : (chalBtnM ? '터뜨리기 1회 사용 완료 · 챌린지 잠금' : (ownM > 0 ? '터뜨리기 아이템 ' + ownM + '개 사용' : '터뜨리기 아이템 상점에서 보기')));
     if (els.smashCnt) els.smashCnt.textContent = state.smashArmed ? '탭!' : (freeM ? '무료' : ('×' + ownM));
     if (els.smashLabel) els.smashLabel.textContent = state.smashArmed ? '취소' : '🔨 터뜨리기';
   }
@@ -7677,18 +7806,26 @@ function flushHud(force) {
 // ────────────────────────── v2: 모드 · 화보 갤러리 · 리빌 · 라이트박스 ──────────────────────────
 function updateModeUI() {
   var ta = state.mode === MODE_TIME;
+  var ch = state.mode === MODE_CHALLENGE;
+  var timed = ta || ch;
   if (els.tabClassic) {
-    if (ta) { els.tabClassic.classList.remove('on'); els.tabClassic.setAttribute('aria-selected', 'false'); }
+    if (ta || ch) { els.tabClassic.classList.remove('on'); els.tabClassic.setAttribute('aria-selected', 'false'); }
     else { els.tabClassic.classList.add('on'); els.tabClassic.setAttribute('aria-selected', 'true'); }
   }
   if (els.tabTime) {
     if (ta) { els.tabTime.classList.add('on'); els.tabTime.setAttribute('aria-selected', 'true'); }
     else { els.tabTime.classList.remove('on'); els.tabTime.setAttribute('aria-selected', 'false'); }
   }
-  if (els.taRow) els.taRow.hidden = !ta;
-  if (els.bestLbl) els.bestLbl.textContent = ta ? '타임 최고' : '최고';
+  if (els.tabChallenge) {
+    if (ch) { els.tabChallenge.classList.add('on'); els.tabChallenge.setAttribute('aria-selected', 'true'); }
+    else { els.tabChallenge.classList.remove('on'); els.tabChallenge.setAttribute('aria-selected', 'false'); }
+  }
+  if (els.taRow) els.taRow.hidden = !timed;
+  if (els.chalRow) els.chalRow.hidden = !ch;
+  if (els.bestLbl) els.bestLbl.textContent = ta ? '타임 최고' : (ch ? '챌린지 최고' : '최고');
   if (els.tip && state.dropped === 0) {
-    els.tip.textContent = ta ? '첫 과일을 놓는 순간 60초 시작! 머지하면 시간이 늘어나요' : '손가락으로 위치를 옮기고 놓으면 쏙! 같은 과일끼리 합쳐져요';
+    els.tip.textContent = ta ? '첫 과일을 놓는 순간 60초 시작! 머지하면 시간이 늘어나요'
+      : (ch ? '🔥 챌린지! 첫 과일을 놓으면 60초 시작 · 아이템 제한 · 앵두 ×1.5' : '손가락으로 위치를 옮기고 놓으면 쏙! 같은 과일끼리 합쳐져요');
   }
 }
 
@@ -8450,6 +8587,8 @@ function exBannerHtml() {
 // ── v7.3+: 🌍 월드 에디션 · 🏖️ 썸머 리조트 (기존 저장 키만으로 해금 판정) ──
 function worldUnlocked(w) {
   if (!w) return false;
+  // v9.8: 🇨🇳 상하이 크림슨 치파오 — 3판 플레이 또는 최고 50,000점 이상(클래식/타임어택 최고 포함)이면 해금
+  if (w.key === 'qipao') return state.totalPlays >= w.need || state.best >= 50000 || state.bestTA >= 50000;
   if (w.cond === 'plays') return state.totalPlays >= w.need;
   if (w.cond === 'melons') return state.totalMelons >= w.need;
   if (w.cond === 'bestTA') return state.bestTA >= w.need;
@@ -9880,7 +10019,8 @@ function setConfirmCopy(kind) {
   state.confirmKind = kind;
   if (kind === 'mode') {
     var toTA = state.pendingMode === MODE_TIME;
-    if (els.cfTitle) els.cfTitle.textContent = toTA ? '⏱️ 타임어택 60초로 바꿀까요?' : '♾️ 클래식으로 바꿀까요?';
+    var toCh = state.pendingMode === MODE_CHALLENGE;
+    if (els.cfTitle) els.cfTitle.textContent = toTA ? '⏱️ 타임어택 60초로 바꿀까요?' : (toCh ? '🔥 챌린지 모드로 바꿀까요?' : '♾️ 클래식으로 바꿀까요?');
     if (els.cfBodyRestart) els.cfBodyRestart.hidden = true;
     if (els.cfBodyMode) els.cfBodyMode.hidden = false;
     if (els.btnConfirmRestart) els.btnConfirmRestart.textContent = '모드 바꾸기';
@@ -9893,17 +10033,18 @@ function setConfirmCopy(kind) {
 }
 
 function applyMode(mode) {
-  if (mode !== MODE_CLASSIC && mode !== MODE_TIME) return false;
+  if (mode !== MODE_CLASSIC && mode !== MODE_TIME && mode !== MODE_CHALLENGE) return false;
   state.mode = mode;
   sset(K.mode, mode);
   updateModeUI();
   resetGame();
   sndRestart();
-  showToast(mode === MODE_TIME ? '⏱️ 타임어택 60초! 첫 과일을 놓으면 시작돼요' : '♾️ 클래식 모드');
+  showToast(mode === MODE_TIME ? '⏱️ 타임어택 60초! 첫 과일을 놓으면 시작돼요'
+    : (mode === MODE_CHALLENGE ? '🔥 하드코어 챌린지! 60초 상한 · 아이템 제한 · 앵두 ×1.5' : '♾️ 클래식 모드'));
   return true;
 }
 function requestMode(mode) {
-  if (mode !== MODE_CLASSIC && mode !== MODE_TIME) return false;
+  if (mode !== MODE_CLASSIC && mode !== MODE_TIME && mode !== MODE_CHALLENGE) return false;
   if (state.mode === mode) { sndUi(); return false; }
   if (state.phase === 'playing' && !state.modal && (state.score > 0 || state.merges > 0 || state.taStarted)) {
     state.pendingMode = mode;
@@ -9967,10 +10108,11 @@ function tierLabelFor(title, score) {
   var R = RANKS[Math.max(0, Math.min(RANK_N - 1, rankFor(score)))];
   return R.icon + ' ' + R.name;
 }
-function modeLabel(mode) { return mode === MODE_TIME ? '타임어택' : '클래식'; }
+function modeLabel(mode) { return mode === MODE_TIME ? '타임어택' : (mode === MODE_CHALLENGE ? '챌린지' : '클래식'); }
 
 // 한 판 기록을 내 기기 TOP 10 에 남긴다 (0점 판은 남기지 않는다)
 function recordRun(score, mode) {
+  if (mode === MODE_CHALLENGE) return false; // v9.8: 챌린지 기록은 전용 최고 기록(fruitmerge.best.challenge)에만 남긴다
   score = Math.floor(Number(score));
   if (!isFinite(score) || score <= 0) return false;
   var now = 0;
@@ -9999,6 +10141,7 @@ function seedHistoryFromBest() {
 }
 
 function bestForMode(mode) {
+  if (mode === MODE_CHALLENGE) return state.bestChallenge;
   var best = 0;
   for (var i = 0; i < state.history.length; i++) {
     var h = state.history[i];
@@ -10378,6 +10521,7 @@ function onRankNickSave() {
 
 // 게임 오버 · 신기록 돌파 시 실시간 랭킹으로 점수 올리기 (닉네임이 있어야 함)
 function submitScoreIfPossible(score, mode) {
+  if (mode === MODE_CHALLENGE) return null; // v9.8: 서버 랭킹은 기존 3탭(classic/timeattack/all) 그대로
   score = Math.floor(Number(score));
   if (!isFinite(score) || score <= 0) return null;
   if (!state.nick) return null;
@@ -10412,6 +10556,7 @@ function submitScoreIfPossible(score, mode) {
 
 // 신기록(personal best)을 처음 넘어섰을 때만, 1.8초 디바운스로 한 번 올린다
 function schedulePbUpload() {
+  if (state.mode === MODE_CHALLENGE) return; // v9.8: 챌린지 기록은 서버 랭킹에 올리지 않는다
   if (state.phase !== 'playing' || state.modal || state.rankOpen) return;
   if (!state.nick) return;
   if (state.rankServerKnown === false) return;
@@ -10743,6 +10888,13 @@ function cancelRewardedAd() {
 // 하단 🔀 섞기 / 🔨 터뜨리기 버튼 동작: 무료 → 보유 ×N → 0이면 상점의 해당 아이템으로
 function onShakeTap() {
   if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 판당 1회 무료만, 다 쓰면 잠금(인벤토리·상점 우회 불가)
+    if (state.items.shake > 0) { if (useShake()) return true; sndUi(); return false; }
+    sndDeny();
+    showToast('🔥 챌린지 — 섞기는 판당 1회만 무료예요');
+    return false;
+  }
   if (state.items.shake > 0 || invCount('shuffle') > 0) {
     if (useShake()) return true;
     sndUi();
@@ -10754,6 +10906,13 @@ function onShakeTap() {
 }
 function onSmashTap() {
   if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 판당 1회 무료만, 다 쓰면 잠금(인벤토리·상점 우회 불가)
+    if (state.items.smash > 0) { if (toggleSmashArm()) return true; sndUi(); return false; }
+    sndDeny();
+    showToast('🔥 챌린지 — 터뜨리기는 판당 1회만 무료예요');
+    return false;
+  }
   if (state.items.smash > 0 || invCount('hammer') > 0) {
     if (toggleSmashArm()) return true;
     sndUi();
@@ -10767,6 +10926,21 @@ function onSmashTap() {
 function useOwnedSpecial(kind) {
   if (kind !== 'rainbow' && kind !== 'bomb') return false;
   if (state.phase !== 'playing' || state.modal || state.shopOpen || state.rankOpen) return false;
+  if (state.mode === MODE_CHALLENGE) {
+    // v9.8: 챌린지 — 기존 인벤토리(무지개 ×19 등)는 절대 건드리지 않고 세션 슬롯만 소모한다
+    if (challengeSlotCount(kind) <= 0) return false;
+    state.chalSlots[kind] = challengeSlotCount(kind) - 1;
+    state.nextKind = kind;
+    state.nextTier = SPECIAL_DEFS[kind].tier;
+    drawNextPreview();
+    showToast(SPECIAL_DEFS[kind].icon + ' ' + SPECIAL_DEFS[kind].name + ' 사용! 다음 과일로 쏙!');
+    addFloat(clamp(state.lastGainX || W / 2, 80 * s, W - 80 * s), Math.max(64 * s, (state.lastGainY || FLOOR * 0.4) - 74 * s), SPECIAL_DEFS[kind].icon + ' ' + SPECIAL_DEFS[kind].name + '!', '#7C6BFF', 1.25);
+    sndRainbow();
+    updateChipUI(els.chipRainbow, els.chipRainbowCnt, 'rainbow');
+    updateChipUI(els.chipBomb, els.chipBombCnt, 'bomb');
+    hudDirty.any = true;
+    return true;
+  }
   if (invCount(kind) <= 0) return false;
   state.inv[kind] = invCount(kind) - 1;
   saveInv();
@@ -10776,6 +10950,12 @@ function useOwnedSpecial(kind) {
 }
 function onChipTap(kind) {
   if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.mode === MODE_CHALLENGE) {
+    if (challengeSlotCount(kind) > 0) return useOwnedSpecial(kind);
+    sndUi();
+    showToast('🔥 챌린지 특수과일은 10연쇄 달성 시 슬롯에 충전돼요');
+    return false;
+  }
   if (invCount(kind) > 0) return useOwnedSpecial(kind);
   sndUi();
   openShop('items', kind);
@@ -10783,36 +10963,47 @@ function onChipTap(kind) {
 }
 function onChipAddTap(kind) {
   if (state.phase !== 'playing' || state.modal || state.rankOpen) return false;
+  if (state.mode === MODE_CHALLENGE) {
+    sndUi();
+    showToast('🔥 챌린지에서는 특수과일 상점을 쓸 수 없어요 · 10연쇄로 충전!');
+    return false;
+  }
   sndUi();
   openShop('items', kind);
   return true;
 }
 function updateChipUI(chip, cntEl, kind) {
   if (!chip) return;
-  var n = invCount(kind);
+  var ch = (state.mode === MODE_CHALLENGE);
+  var n = ch ? challengeSlotCount(kind) : invCount(kind);
   var nm = (kind === 'rainbow') ? '무지개 만능 과일' : '폭탄 과일';
   if (n > 0) chip.classList.remove('off'); else chip.classList.add('off');
   if (cntEl) cntEl.textContent = '×' + n;
-  chip.setAttribute('aria-label', n > 0 ? (nm + ' ' + n + '개 사용하기') : (nm + ' 상점에서 보기'));
+  chip.setAttribute('aria-label', n > 0 ? (nm + ' ' + n + '개 사용하기') : (ch ? (nm + ' 슬롯 비어 있음 · 10연쇄 달성 시 충전') : (nm + ' 상점에서 보기')));
 }
 
 // ────────────────────────── 시작 화면 ──────────────────────────
 function syncStartScreen() {
   var isTime = (startChoice === MODE_TIME);
+  var isCh = (startChoice === MODE_CHALLENGE);
   syncThemeUI();
   updateStartGalleryBadge();
   if (els.startClassic) {
-    if (isTime) { els.startClassic.classList.remove('on'); els.startClassic.setAttribute('aria-pressed', 'false'); }
+    if (isTime || isCh) { els.startClassic.classList.remove('on'); els.startClassic.setAttribute('aria-pressed', 'false'); }
     else { els.startClassic.classList.add('on'); els.startClassic.setAttribute('aria-pressed', 'true'); }
   }
   if (els.startTime) {
     if (isTime) { els.startTime.classList.add('on'); els.startTime.setAttribute('aria-pressed', 'true'); }
     else { els.startTime.classList.remove('on'); els.startTime.setAttribute('aria-pressed', 'false'); }
   }
+  if (els.startChallenge) {
+    if (isCh) { els.startChallenge.classList.add('on'); els.startChallenge.setAttribute('aria-pressed', 'true'); }
+    else { els.startChallenge.classList.remove('on'); els.startChallenge.setAttribute('aria-pressed', 'false'); }
+  }
   if (els.startBest) {
-    var b = isTime ? state.bestTA : state.best;
+    var b = isCh ? state.bestChallenge : (isTime ? state.bestTA : state.best);
     els.startBest.textContent = b > 0
-      ? ((isTime ? '타임 최고 ' : '최고 기록 ') + fmt(b) + '점')
+      ? ((isCh ? '챌린지 최고 ' : (isTime ? '타임 최고 ' : '최고 기록 ')) + fmt(b) + '점')
       : '첫 수박에 도전해 보세요!';
   }
 }
@@ -10822,14 +11013,14 @@ function openStartScreen() {
   if (els.startVeil) els.startVeil.hidden = false;
 }
 function chooseStartMode(mode) {
-  if (mode !== MODE_CLASSIC && mode !== MODE_TIME) return;
+  if (mode !== MODE_CLASSIC && mode !== MODE_TIME && mode !== MODE_CHALLENGE) return;
   startChoice = mode;
   syncStartScreen();
   sndUi();
 }
 function dismissStartScreen() {
   if (els.startVeil) els.startVeil.hidden = true;
-  var pick = (startChoice === MODE_TIME) ? MODE_TIME : MODE_CLASSIC;
+  var pick = (startChoice === MODE_TIME) ? MODE_TIME : ((startChoice === MODE_CHALLENGE) ? MODE_CHALLENGE : MODE_CLASSIC);
   unlockAudio();
   if (pick !== state.mode) {
     state.mode = pick;
@@ -10875,16 +11066,19 @@ function hideOverlays() {
 function fillOverModal() {
   var nb = !!state.newBest;
   var ta = state.mode === MODE_TIME;
-  var modeBest = ta ? state.bestTA : state.best;
-  if (els.ovTitle) els.ovTitle.textContent = state.timeUp ? '⏰ 타임 오버!' : '게임 오버!';
+  var ch = state.mode === MODE_CHALLENGE;
+  var modeBest = ta ? state.bestTA : (ch ? state.bestChallenge : state.best);
+  var bestName = ch ? '챌린지 최고 기록' : (ta ? '타임어택 최고 기록' : '최고 기록');
+  if (els.ovTitle) els.ovTitle.textContent = state.timeUp ? (ch ? '🔥 챌린지 타임 오버!' : '⏰ 타임 오버!') : '게임 오버!';
   if (els.ovBadge) { els.ovBadge.hidden = !nb; els.ovBadge.textContent = '★ 최고 기록 갱신! ★'; }
+  if (els.ovChalBadge) { els.ovChalBadge.hidden = !ch; els.ovChalBadge.textContent = ch ? (nb ? '🔥 챌린지 · 신기록!' : '🔥 챌린지') : '🔥 챌린지'; }
   if (els.ovSub) {
     if (state.timeUp) {
-      if (nb) els.ovSub.textContent = '타임어택 최고 기록을 세웠어요!';
-      else if (modeBest > state.score) els.ovSub.textContent = '타임어택 최고 기록까지 ' + fmt(modeBest - state.score) + '점';
+      if (nb) els.ovSub.textContent = bestName + '을 세웠어요!';
+      else if (modeBest > state.score) els.ovSub.textContent = bestName + '까지 ' + fmt(modeBest - state.score) + '점';
       else els.ovSub.textContent = '아쉬워요, 한 판 더!';
-    } else if (nb) els.ovSub.textContent = '최고 기록을 세웠어요!';
-    else if (modeBest > state.score) els.ovSub.textContent = (ta ? '타임어택 최고 기록까지 ' : '최고 기록까지 ') + fmt(modeBest - state.score) + '점';
+    } else if (nb) els.ovSub.textContent = ch ? '챌린지 최고 기록을 세웠어요!' : '최고 기록을 세웠어요!';
+    else if (modeBest > state.score) els.ovSub.textContent = bestName + '까지 ' + fmt(modeBest - state.score) + '점';
     else els.ovSub.textContent = '아쉬워요, 한 판 더!';
   }
   if (els.ovScore) els.ovScore.textContent = fmt(state.score);
@@ -10929,7 +11123,7 @@ function fillOverModal() {
   // v8.0: 게임 오버 완주 보상 표시
   if (els.ovCherry) {
     var cgoShow = (typeof state.lastCherryReward === 'number') ? state.lastCherryReward : gameOverCherryReward(state.score);
-    if (cgoShow > 0) { els.ovCherry.hidden = false; els.ovCherry.textContent = '🍒 완주 보상 +' + cgoShow + '🍒'; }
+    if (cgoShow > 0) { els.ovCherry.hidden = false; els.ovCherry.textContent = ch ? ('🔥 챌린지 완주 보상 ×1.5 +' + cgoShow + '🍒') : ('🍒 완주 보상 +' + cgoShow + '🍒'); }
     else { els.ovCherry.hidden = true; els.ovCherry.textContent = ''; }
   }
 }
@@ -10959,7 +11153,7 @@ function openConfirmRestart() {
 function doRestart() {
   resetGame();
   sndRestart();
-  state.startBest = (state.mode === MODE_TIME) ? state.bestTA : state.best;
+  state.startBest = (state.mode === MODE_TIME) ? state.bestTA : ((state.mode === MODE_CHALLENGE) ? state.bestChallenge : state.best);
 }
 function toggleSound() {
   state.soundOn = !state.soundOn;
@@ -11069,6 +11263,7 @@ function bindEvents() {
   }
   onClick(els.startClassic, function () { chooseStartMode(MODE_CLASSIC); });
   onClick(els.startTime, function () { chooseStartMode(MODE_TIME); });
+  onClick(els.startChallenge, function () { chooseStartMode(MODE_CHALLENGE); });
   onClick(els.startBtn, function () { dismissStartScreen(); });
   // v8.3: 시작 화면 「🖼️ 내 화보」 → 내 화보만 탭으로 갤러리 열기
   onClick(els.startGalleryBtn, function () { openGallery({ tab: 'mine', from: 'start' }); });
@@ -11100,6 +11295,7 @@ function bindEvents() {
   // v2: 모드 탭 · 화보 갤러리 · 리빌 · 라이트박스
   onClick(els.tabClassic, function () { requestMode(MODE_CLASSIC); });
   onClick(els.tabTime, function () { requestMode(MODE_TIME); });
+  onClick(els.tabChallenge, function () { requestMode(MODE_CHALLENGE); });
   onClick(els.galleryBtn, function () { openGallery(); });
   // v9.5: ✨ 화보 연출 ON/OFF 토글 (갤러리 헤더 · 기본 ON)
   onClick(els.photoFxToggle, function () { togglePhotoFx(); });
@@ -11258,7 +11454,11 @@ if (typeof window !== 'undefined') {
     consts: {
       DROP_COOLDOWN: DROP_COOLDOWN, DEADLINE_TIME: DEADLINE_TIME, COMBO_WINDOW: COMBO_WINDOW,
       COMBO_CAP: COMBO_CAP, WATERMELON_BONUS: WATERMELON_BONUS, H_STEP: H_STEP, SUB_ITERS: SUB_ITERS,
-      MODE_CLASSIC: MODE_CLASSIC, MODE_TIME: MODE_TIME, TA_TIME: TA_TIME, TA_HURRY: TA_HURRY, TA_MAX: TA_MAX,
+      MODE_CLASSIC: MODE_CLASSIC, MODE_TIME: MODE_TIME, MODE_CHALLENGE: MODE_CHALLENGE, TA_TIME: TA_TIME, TA_HURRY: TA_HURRY, TA_MAX: TA_MAX,
+      CHALLENGE_TIME: CHALLENGE_TIME, CHALLENGE_TIME_CAP: CHALLENGE_TIME_CAP, CHALLENGE_TIME_BONUS_MAX: CHALLENGE_TIME_BONUS_MAX,
+      CHALLENGE_DEADLINE_FACTOR: CHALLENGE_DEADLINE_FACTOR, CHALLENGE_CRIT_MULS: CHALLENGE_CRIT_MULS, CHALLENGE_MULT_CAP: CHALLENGE_MULT_CAP,
+      CHALLENGE_SLOT_MAX: CHALLENGE_SLOT_MAX, CHALLENGE_ITEM_FREE: CHALLENGE_ITEM_FREE, CHALLENGE_CHERRY_MULT: CHALLENGE_CHERRY_MULT,
+      CHALLENGE_BADGE_TXT: CHALLENGE_BADGE_TXT, CHALLENGE_RULE_TXT: CHALLENGE_RULE_TXT, K_CHALLENGE: K_CHALLENGE,
       TIME_BONUS: TIME_BONUS, TIME_BONUS_EXPLODE: TIME_BONUS_EXPLODE,
       goldRush: state.goldRush, goldRushCount: state.goldRushCount, legendCount: state.legendCount,
       totalLegends: state.totalLegends, nextMilestone: state.nextMilestone, bannerT: state.bannerT,
@@ -11345,6 +11545,18 @@ if (typeof window !== 'undefined') {
       countSeen: countSeen,
       // v2
       requestMode: requestMode, applyMode: applyMode, updateModeUI: updateModeUI,
+      // v9.8: 🔥 하드코어 챌린지
+      challengeSlotCount: challengeSlotCount, challengeRefillSlot: challengeRefillSlot, deadlineTimeForMode: deadlineTimeForMode,
+      getChallengeState: function () {
+        return { mode: state.mode, bestChallenge: state.bestChallenge, slots: { rainbow: challengeSlotCount('rainbow'), bomb: challengeSlotCount('bomb') },
+          items: { shake: state.items.shake, smash: state.items.smash }, timeLeft: state.timeLeft, timeCap: CHALLENGE_TIME_CAP,
+          deadlineTime: deadlineTimeForMode(), deadlineFactor: CHALLENGE_DEADLINE_FACTOR,
+          crit: [0,1,2,3,4,5,10,50].map(function(n){ return critMultiplierFor(n); }), multCap: CHALLENGE_MULT_CAP,
+          chalRowHidden: !!(els.chalRow && els.chalRow.hidden), tabChalOn: !!(els.tabChallenge && els.tabChallenge.classList.contains('on')),
+          bestLbl: els.bestLbl ? els.bestLbl.textContent : '', goldLabel: els.goldLabel ? els.goldLabel.textContent : '',
+          chalBadgeTxt: els.chalBadge ? els.chalBadge.textContent : '', chalRuleTxt: els.chalRule ? els.chalRule.textContent : '',
+          ovChalHidden: !!(els.ovChalBadge && els.ovChalBadge.hidden), ovChalTxt: els.ovChalBadge ? els.ovChalBadge.textContent : '' };
+      },
       addTimeBonus: addTimeBonus, triggerFever: triggerFever, feverOnMerge: feverOnMerge, updateTimeAttack: updateTimeAttack,
       checkGalleryUnlock: checkGalleryUnlock, updateGalleryHud: updateGalleryHud,
       galleryCount: galleryCount, nextGalleryIndex: nextGalleryIndex,

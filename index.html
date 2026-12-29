@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3E2C3">
 <title>과일 머지</title>
 <style>
-/* 🍉 과일 머지 v9.5 (🔥 화보 파바방 3종 풀콤보 — 콤보 팝 카드 · 스테이지업 화보 슬래시 · 피버 워터마크 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
+/* 🍉 과일 머지 v9.6 (☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
    이 화면이 될 수 있는 것 셋:
    ① 햇살 드는 시장의 나무 과일 상자(옆판+크림 종이 안감, 과일 스티커와 못머리)
    ② 가게 앞 손글씨 가격 팻말이 꽂힌 철제 과일 진열대
@@ -1459,6 +1459,56 @@ img{-webkit-user-drag:none}
 .encore-card.chain-cut.purple .encore-title{color:#FBF2FF; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(190,110,255,.95), 0 2px 0 rgba(30,4,60,.9)}
 .encore-card.chain-cut.purple .encore-name{color:#E9D5FF}
 .encore-card.chain-cut.purple .encore-skin{color:#2E0A5C; background:linear-gradient(90deg,#E9D5FF,#C084FC,#FF8AF0); box-shadow:0 2px 0 rgba(90,30,150,.55)}
+
+/* ── v9.6: ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (TEA/PARLOR UR · 정적 고해상도 2.5D UR 카드 · LIVE 아님 · 퍼플 아래 2열 한 줄) ── */
+.maidtea-card{background:linear-gradient(180deg,#2E1A10,#180C07) padding-box, linear-gradient(120deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#F7D7A8,#FBE7C5) border-box;
+  box-shadow:0 3px 0 #9A5F36, 0 0 20px rgba(240,190,130,.62)}
+.maidtea-card .spec-badge{background:linear-gradient(90deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#FBE7C5); color:#4A2410; max-width:calc(100% - 42px)}
+.maidtea-card .spec-meta{background:linear-gradient(180deg,#28160D,#160B06)}
+.maidtea-card .spec-name{color:#FFF3E2}
+.maidtea-card .spec-cond{color:#F2CFA8}
+.maidtea-card .spec-cond.ok{color:#8CF7C0}
+.maidtea-card.locked .spec-name{color:#B08A6C}
+.lb-img.gr-UR.maidtea{border:3px solid transparent;
+  background:linear-gradient(#28160D,#160B06) padding-box, linear-gradient(120deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#F7D7A8,#FBE7C5) border-box;
+  background-size:100% 100%, 260% 100%; animation:valkBorder 2.6s linear infinite;
+  box-shadow:0 0 0 2px rgba(255,240,220,.5), 0 0 34px rgba(235,175,115,.7), 0 0 66px rgba(255,215,160,.5)}
+.grade-badge.gr-UR.maidtea{color:#4A2410; background:linear-gradient(90deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#FBE7C5); background-size:250% 100%; animation:urBadge 1.6s linear infinite; letter-spacing:.04em}
+/* ☕ 티 살롱 메이드 — 따뜻한 샴페인-티 글로우 컷인 */
+.encore-card.chain-cut.maidtea{background:linear-gradient(180deg, rgba(46,24,14,.98), rgba(20,10,6,.98)) padding-box,
+    linear-gradient(120deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#F7D7A8,#FBE7C5) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(24,12,4,.84), 0 0 46px rgba(235,170,105,.74), 0 0 76px rgba(255,225,180,.56)}
+.encore-card.chain-cut.maidtea::before{background:conic-gradient(from 0deg, rgba(251,231,197,.38), rgba(231,185,139,.34), rgba(217,154,98,.34), rgba(255,246,230,.3), rgba(251,231,197,.38))}
+.encore-card.chain-cut.maidtea .encore-badge{color:#4A2410; background:linear-gradient(90deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62,#FBE7C5); background-size:220% 100%}
+.encore-card.chain-cut.maidtea .encore-photo{border-color:transparent; background:linear-gradient(#2A170D,#2A170D) padding-box, linear-gradient(120deg,#FBE7C5,#E7B98B,#FFF6E6,#D99A62) border-box}
+.encore-card.chain-cut.maidtea .encore-title{color:#FFF6EA; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(240,185,120,.95), 0 2px 0 rgba(44,20,6,.9)}
+.encore-card.chain-cut.maidtea .encore-name{color:#F7E0C4}
+.encore-card.chain-cut.maidtea .encore-skin{color:#4A2410; background:linear-gradient(90deg,#FBE7C5,#E7B98B,#F7D7A8); box-shadow:0 2px 0 rgba(110,60,25,.55)}
+.maidparlor-card{background:linear-gradient(180deg,#2E0A16,#16040A) padding-box, linear-gradient(120deg,#F6D68A,#C89B4A,#FFF0C8,#A3263E,#E8B76A,#F6D68A) border-box;
+  box-shadow:0 3px 0 #6E1526, 0 0 20px rgba(230,170,90,.6)}
+.maidparlor-card .spec-badge{background:linear-gradient(90deg,#F6D68A,#C89B4A,#FFF0C8,#E4A65C,#F6D68A); color:#3E0A16; max-width:calc(100% - 42px)}
+.maidparlor-card .spec-meta{background:linear-gradient(180deg,#260811,#14030A)}
+.maidparlor-card .spec-name{color:#FFEFD6}
+.maidparlor-card .spec-cond{color:#F0C99A}
+.maidparlor-card .spec-cond.ok{color:#8CF7C0}
+.maidparlor-card.locked .spec-name{color:#A97A7E}
+.lb-img.gr-UR.maidparlor{border:3px solid transparent;
+  background:linear-gradient(#260811,#14030A) padding-box, linear-gradient(120deg,#F6D68A,#C89B4A,#FFF0C8,#A3263E,#E8B76A,#F6D68A) border-box;
+  background-size:100% 100%, 260% 100%; animation:valkBorder 2.6s linear infinite;
+  box-shadow:0 0 0 2px rgba(255,230,190,.5), 0 0 34px rgba(225,155,80,.72), 0 0 66px rgba(190,40,70,.5)}
+.grade-badge.gr-UR.maidparlor{color:#3E0A16; background:linear-gradient(90deg,#F6D68A,#C89B4A,#FFF0C8,#E4A65C,#F6D68A); background-size:250% 100%; animation:urBadge 1.6s linear infinite; letter-spacing:.04em}
+/* 🕯️ 앤틱 팔러 메이드 — 촛불 버건디-골드 컷인 */
+.encore-card.chain-cut.maidparlor{background:linear-gradient(180deg, rgba(46,8,20,.98), rgba(18,3,9,.98)) padding-box,
+    linear-gradient(120deg,#F6D68A,#C89B4A,#FFF0C8,#A3263E,#E8B76A,#F6D68A) border-box;
+  background-size:100% 100%, 300% 100%; animation:encoreBorder 1.4s linear infinite, chainCutShock .5s cubic-bezier(.2,1.5,.4,1) both;
+  box-shadow:0 18px 60px rgba(28,2,10,.86), 0 0 46px rgba(225,150,70,.74), 0 0 76px rgba(190,40,70,.58)}
+.encore-card.chain-cut.maidparlor::before{background:conic-gradient(from 0deg, rgba(246,214,138,.38), rgba(200,155,74,.34), rgba(163,38,62,.34), rgba(255,240,200,.3), rgba(246,214,138,.38))}
+.encore-card.chain-cut.maidparlor .encore-badge{color:#3E0A16; background:linear-gradient(90deg,#F6D68A,#C89B4A,#FFF0C8,#E4A65C,#F6D68A); background-size:220% 100%}
+.encore-card.chain-cut.maidparlor .encore-photo{border-color:transparent; background:linear-gradient(#260811,#260811) padding-box, linear-gradient(120deg,#F6D68A,#C89B4A,#FFF0C8,#A3263E) border-box}
+.encore-card.chain-cut.maidparlor .encore-title{color:#FFF4E0; font-size:19px; word-break:keep-all; text-shadow:0 0 14px rgba(235,165,85,.95), 0 2px 0 rgba(46,4,14,.9)}
+.encore-card.chain-cut.maidparlor .encore-name{color:#F7DFAE}
+.encore-card.chain-cut.maidparlor .encore-skin{color:#3E0A16; background:linear-gradient(90deg,#F6D68A,#E8B76A,#FFF0C8); box-shadow:0 2px 0 rgba(110,15,35,.55)}
 @media (max-width:350px){
   .set-name{font-size:14px}
   .lb-live-btn{padding:0 10px; font-size:12.5px}
@@ -1955,7 +2005,7 @@ img{-webkit-user-drag:none}
 </div>
 <script>
 /* ============================================================
-   🍉 과일 머지 v9.5 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   🍉 과일 머지 v9.6 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -2363,6 +2413,26 @@ var PURPLE_CARD = {
   title: '💜 퍼플 네온 퀸 UR', en: 'PURPLE NEON QUEEN UR',
   hint: '35연쇄 달성 · 🏆 5세트 완성 · 최고 800,000점 달성 시 해금', okTxt: '35연쇄 · 5세트 · 최고 800,000점',
   cutName: '🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
+};
+
+// ── v9.6: ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (2.5D 반실사 정적 고해상도 UR 2종 · LIVE 아님 · 38/40연쇄 또는 🏆 5세트 보상 수령 또는 최고 1,000,000/1,200,000점 · 새 저장 키 없이 기존 chainGallery/setsClaimed/best 재사용) ──
+var MAID_TEA_CHAIN_AT = 38;      // 38연쇄 달성으로 ☕ 티 살롱 메이드 UR 해금 (fruitmerge.chainGallery 'ch38')
+var MAID_TEA_SETS_AT  = 5;       // 🏆 세트 도감 5세트 보상 수령으로 해금
+var MAID_TEA_BEST_AT  = 1000000; // 최고 1,000,000점 달성으로 해금
+var MAID_TEA_CARD = {
+  key: 'maidtea', img: 'assets/ch_maid_tea.jpg', grade: 'UR', badge: 'TEA UR', cls: 'maidtea', wide: false, live: false,
+  title: '☕ 티 살롱 메이드 UR', en: 'TEA SALON MAID UR',
+  hint: '38연쇄 달성 · 🏆 5세트 완성 · 최고 1,000,000점 달성 시 해금', okTxt: '38연쇄 · 5세트 · 최고 1,000,000점',
+  cutName: '🏆 5세트 완성! ☕ 티 살롱 메이드 UR 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
+};
+var MAID_PARLOR_CHAIN_AT = 40;      // 40연쇄 달성으로 🕯️ 앤틱 팔러 메이드 UR 해금 (fruitmerge.chainGallery 'ch40')
+var MAID_PARLOR_SETS_AT  = 5;       // 🏆 세트 도감 5세트 보상 수령으로 해금
+var MAID_PARLOR_BEST_AT  = 1200000; // 최고 1,200,000점 달성으로 해금
+var MAID_PARLOR_CARD = {
+  key: 'maidparlor', img: 'assets/ch_maid_parlor.jpg', grade: 'UR', badge: 'PARLOR UR', cls: 'maidparlor', wide: false, live: false,
+  title: '🕯️ 앤틱 팔러 메이드 UR', en: 'ANTIQUE PARLOR MAID UR',
+  hint: '40연쇄 달성 · 🏆 5세트 완성 · 최고 1,200,000점 달성 시 해금', okTxt: '40연쇄 · 5세트 · 최고 1,200,000점',
+  cutName: '🏆 5세트 완성! 🕯️ 앤틱 팔러 메이드 UR 해금', cutHint: '📸 화보 › 스페셜 · 마스터에서 다시 보기'
 };
 var SETS = [
   { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '현재 테마(여신/남신) 기본 화보 10 / 10' },
@@ -3879,6 +3949,8 @@ function photoCardPool() {
   if (poolUnlocked()) out.push({ key: 'pool', img: POOL_CARD.img, title: POOL_CARD.title, grade: 'VIP', kind: 'pool' });
   if (encoreUnlocked()) out.push({ key: 'encore', img: ENCORE_CARD.img, title: ENCORE_CARD.title, grade: 'UR', kind: 'encore' });
   if (purpleUnlocked()) out.push({ key: 'purple', img: PURPLE_CARD.img, title: PURPLE_CARD.title, grade: 'UR', kind: 'purple' });
+  if (maidTeaUnlocked()) out.push({ key: 'maidtea', img: MAID_TEA_CARD.img, title: MAID_TEA_CARD.title, grade: 'UR', kind: 'maidtea' });
+  if (maidParlorUnlocked()) out.push({ key: 'maidparlor', img: MAID_PARLOR_CARD.img, title: MAID_PARLOR_CARD.title, grade: 'UR', kind: 'maidparlor' });
   return out;
 }
 function photoCardByKey(key) {
@@ -4356,6 +4428,11 @@ var state = {
   // ── v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 UR 카드 · 컷인만 메모리 상태 · 새 저장 키 없음) ──
   purpleChain35: false,         // 35연쇄 달성으로 퍼플 네온 퀸 해금 (fruitmerge.chainGallery 'ch35')
   purpleCutShown: false, purpleCutPending: false, purpleCutMsg: '',
+  // ── v9.6: ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (컷인만 메모리 상태 · 새 저장 키 없음) ──
+  maidTeaChain38: false,        // 38연쇄 달성으로 티 살롱 메이드 해금 (fruitmerge.chainGallery 'ch38')
+  maidTeaCutShown: false, maidTeaCutPending: false, maidTeaCutMsg: '',
+  maidParlorChain40: false,     // 40연쇄 달성으로 앤틱 팔러 메이드 해금 (fruitmerge.chainGallery 'ch40')
+  maidParlorCutShown: false, maidParlorCutPending: false, maidParlorCutMsg: '',
   // ── v9.5: 🔥 화보 파바방 3종 (세션 메모리 상태 · 새 저장 키 없음) ──
   photoFx: PHOTO_FX_DEFAULT,    // ✨ 화보 연출 ON/OFF (기본 ON · 갤러리 헤더 토글 · 저장 안 함)
   stageSlashT: -1,              // ⚡ 스테이지업 화보 슬래시 컷인 나이(초), -1=숨김
@@ -4753,6 +4830,11 @@ function chainRewardPass(x, y, critMul) {
   // v9.3: 💜 퍼플 네온 퀸 UR (35연쇄) 해금 (컷인은 한 번만)
   checkPurpleChainUnlock();
   checkPurpleUnlock('🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금');
+  // v9.6: ☕ 티 살롱 (38연쇄) · 🕯️ 앤틱 팔러 (40연쇄) 메이드 UR 해금 (컷인은 한 번만)
+  checkMaidTeaChainUnlock();
+  checkMaidTeaUnlock('🏆 5세트 완성! ☕ 티 살롱 메이드 UR 해금');
+  checkMaidParlorChainUnlock();
+  checkMaidParlorUnlock('🏆 5세트 완성! 🕯️ 앤틱 팔러 메이드 UR 해금');
   return res;
 }
 
@@ -5774,6 +5856,9 @@ function doGameOver(timeUp) {
   checkEncoreUnlock('🏆 최고 500,000점 달성! 🎤 앙코르 블랙 테니스 UR 해금');
   // v9.3: 게임 오버로 최고 800,000점을 넘겼으면 💜 퍼플 네온 퀸 UR 해금 컷인 (처음 한 번만)
   checkPurpleUnlock('🏆 최고 800,000점 달성! 💜 퍼플 네온 퀸 UR 해금');
+  // v9.6: 게임 오버로 최고 1,000,000 · 1,200,000점을 넘겼으면 메이드 UR 2종 해금 컷인 (처음 한 번만)
+  checkMaidTeaUnlock('🏆 최고 1,000,000점 달성! ☕ 티 살롱 메이드 UR 해금');
+  checkMaidParlorUnlock('🏆 최고 1,200,000점 달성! 🕯️ 앤틱 팔러 메이드 UR 해금');
   hideEncore(true);
   if (timeUp) sndTimeUp(); else sndGameOver();
   buzz([35, 50, 35]);
@@ -7277,6 +7362,11 @@ function loadSaved() {
   // v9.3: 💜 퍼플 네온 퀸 UR 해금 컷인도 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
   state.purpleCutPending = false; state.purpleCutMsg = '';
   state.purpleCutShown = purpleUnlocked();
+  // v9.6: ☕ 티 살롱 · 🕯️ 앤틱 팔러 메이드 UR 해금 컷인도 이번 세션에서 처음 해금될 때만 (이미 해금된 저장값이면 부팅 시 조용히 넘어감)
+  state.maidTeaCutPending = false; state.maidTeaCutMsg = '';
+  state.maidTeaCutShown = maidTeaUnlocked();
+  state.maidParlorCutPending = false; state.maidParlorCutMsg = '';
+  state.maidParlorCutShown = maidParlorUnlocked();
 }
 
 // ────────────────────────── 치수/리사이즈 ──────────────────────────
@@ -7687,6 +7777,9 @@ function collectMyPhotos() {
   if (encoreUnlocked()) out.push({ kind: 'encore' });
   // v9.3: 💜 퍼플 네온 퀸 UR (해금 시 내 화보 맨 끝에 합류)
   if (purpleUnlocked()) out.push({ kind: 'purple' });
+  // v9.6: ☕ 티 살롱 · 🕯️ 앤틱 팔러 메이드 UR (해금 시 내 화보 맨 끝에 순서대로 합류)
+  if (maidTeaUnlocked()) out.push({ kind: 'maidtea' });
+  if (maidParlorUnlocked()) out.push({ kind: 'maidparlor' });
   return out;
 }
 // 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
@@ -7704,6 +7797,8 @@ function myPhotoCount() {
   if (poolUnlocked()) n++;
   if (encoreUnlocked()) n++;
   if (purpleUnlocked()) n++;
+  if (maidTeaUnlocked()) n++;
+  if (maidParlorUnlocked()) n++;
   return n;
 }
 // 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
@@ -7890,6 +7985,34 @@ function slideItemView(it) {
       sub: 'STAGE UR · ' + pq.en + ' · 35연쇄 달성 또는 🏆 5세트 완성 해금 · ' + pq.badge,
       col: '💜 스테이지 UR',
       cond: '35연쇄 · 5세트 · 최고 800,000점'
+    };
+  }
+  // v9.6: ☕ 티 살롱 메이드 UR (TEA UR · 정적 고해상도 2.5D UR 카드 · LIVE 아님 — live/liveVideo/liveImg 없음)
+  if (it.kind === 'maidtea') {
+    var mt = MAID_TEA_CARD;
+    return {
+      key: 'maidtea',
+      img: mt.img, imgCls: 'lb-img gr-UR maidtea', alt: mt.title,
+      gradeText: 'UR', gradeCls: 'grade-badge gr-UR maidtea lb-grade',
+      badge: mt.badge, badgeCls: 'grade-badge gr-UR maidtea',
+      title: mt.title,
+      sub: 'TEA UR · ' + mt.en + ' · 38연쇄 달성 또는 🏆 5세트 완성 해금 · ' + mt.badge,
+      col: '☕ 티 살롱 UR',
+      cond: '38연쇄 · 5세트 · 최고 1,000,000점'
+    };
+  }
+  // v9.6: 🕯️ 앤틱 팔러 메이드 UR (PARLOR UR · 정적 고해상도 2.5D UR 카드 · LIVE 아님 — live/liveVideo/liveImg 없음)
+  if (it.kind === 'maidparlor') {
+    var mp = MAID_PARLOR_CARD;
+    return {
+      key: 'maidparlor',
+      img: mp.img, imgCls: 'lb-img gr-UR maidparlor', alt: mp.title,
+      gradeText: 'UR', gradeCls: 'grade-badge gr-UR maidparlor lb-grade',
+      badge: mp.badge, badgeCls: 'grade-badge gr-UR maidparlor',
+      title: mp.title,
+      sub: 'PARLOR UR · ' + mp.en + ' · 40연쇄 달성 또는 🏆 5세트 완성 해금 · ' + mp.badge,
+      col: '🕯️ 앤틱 팔러 UR',
+      cond: '40연쇄 · 5세트 · 최고 1,200,000점'
     };
   }
   return null;
@@ -8398,6 +8521,8 @@ function loadChainGallery() {
   state.poolChain22 = false; state.poolCutShown = false; state.poolCutPending = false; state.poolCutMsg = '';
   state.encoreChain30 = false; state.encoreCutShown = false; state.encoreCutPending = false; state.encoreCutMsg = '';
   state.purpleChain35 = false; state.purpleCutShown = false; state.purpleCutPending = false; state.purpleCutMsg = '';
+  state.maidTeaChain38 = false; state.maidTeaCutShown = false; state.maidTeaCutPending = false; state.maidTeaCutMsg = '';
+  state.maidParlorChain40 = false; state.maidParlorCutShown = false; state.maidParlorCutPending = false; state.maidParlorCutMsg = '';
   if (els.chainCutVeil) els.chainCutVeil.hidden = true;
   try {
     var raw = sget(K8.chainGallery);
@@ -8413,6 +8538,8 @@ function loadChainGallery() {
           else if (k === 'ch22') state.poolChain22 = true;
           else if (k === 'ch30') state.encoreChain30 = true;
           else if (k === 'ch35') state.purpleChain35 = true;
+          else if (k === 'ch38') state.maidTeaChain38 = true;
+          else if (k === 'ch40') state.maidParlorChain40 = true;
         }
       }
     }
@@ -8430,6 +8557,8 @@ function saveChainGallery() {
   if (state.poolChain22) out.push('ch22');
   if (state.encoreChain30) out.push('ch30');
   if (state.purpleChain35) out.push('ch35');
+  if (state.maidTeaChain38) out.push('ch38');
+  if (state.maidParlorChain40) out.push('ch40');
   sset(K8.chainGallery, JSON.stringify(out));
 }
 function chainGalleryUnlocked(def) {
@@ -8568,6 +8697,27 @@ function hideChainCut() {
     if (!state.purpleCutShown && purpleUnlocked()) {
       state.purpleCutShown = true;
       showChainCut(purpleCutDef(qmsg));
+      return;
+    }
+  }
+  // v9.6: 그다음 예약된 ☕ 티 살롱 → 🕯️ 앤틱 팔러 메이드 UR 컷인을 순서대로
+  if (state.maidTeaCutPending) {
+    var mtmsg = state.maidTeaCutMsg || MAID_TEA_CARD.cutName;
+    state.maidTeaCutPending = false;
+    state.maidTeaCutMsg = '';
+    if (!state.maidTeaCutShown && maidTeaUnlocked()) {
+      state.maidTeaCutShown = true;
+      showChainCut(maidTeaCutDef(mtmsg));
+      return;
+    }
+  }
+  if (state.maidParlorCutPending) {
+    var mpmsg = state.maidParlorCutMsg || MAID_PARLOR_CARD.cutName;
+    state.maidParlorCutPending = false;
+    state.maidParlorCutMsg = '';
+    if (!state.maidParlorCutShown && maidParlorUnlocked()) {
+      state.maidParlorCutShown = true;
+      showChainCut(maidParlorCutDef(mpmsg));
       return;
     }
   }
@@ -8741,7 +8891,7 @@ function checkValkChainUnlock() {
 }
 // v9.2: 🏖️ 스카이블루 래쉬가드 디바 해금: 18연쇄(rashguardChain18 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 2세트 보상 수령 OR 최고 150,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function rashguardUnlocked() {
-  if (state.rashguardChain18 || state.valkChain20 || state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35) return true;   // 18연쇄 이상 저장값이면 모두 18연쇄도 넘긴 것
+  if (state.rashguardChain18 || state.valkChain20 || state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 18연쇄 이상 저장값이면 모두 18연쇄도 넘긴 것
   if (state.chainCount >= RASHGUARD_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= RASHGUARD_SETS_AT) return true;
   if (state.best >= RASHGUARD_BEST_AT) return true;
@@ -8781,7 +8931,7 @@ function checkRashguardChainUnlock() {
 }
 // v9.2: 💦 풀사이드 썸머 퀸 해금: 22연쇄(poolChain22 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 3세트 보상 수령 OR 최고 300,000점
 function poolUnlocked() {
-  if (state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35) return true;   // 22연쇄 이상 저장값이면 모두 22연쇄도 넘긴 것
+  if (state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 22연쇄 이상 저장값이면 모두 22연쇄도 넘긴 것
   if (state.chainCount >= POOL_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= POOL_SETS_AT) return true;
   if (state.best >= POOL_BEST_AT) return true;
@@ -8821,7 +8971,7 @@ function checkPoolChainUnlock() {
 }
 // v9.2: 🎤 앙코르 블랙 테니스 UR 해금: 30연쇄(encoreChain30) OR 🏆 세트 도감 5세트 보상 수령 OR 최고 500,000점
 function encoreUnlocked() {
-  if (state.encoreChain30 || state.purpleChain35) return true;   // 35연쇄 저장값이면 30연쇄도 넘긴 것
+  if (state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 35연쇄 이상 저장값이면 30연쇄도 넘긴 것
   if (state.chainCount >= ENCORE_STAGE_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= ENCORE_STAGE_SETS_AT) return true;
   if (state.best >= ENCORE_STAGE_BEST_AT) return true;
@@ -8861,7 +9011,7 @@ function checkEncoreChainUnlock() {
 }
 // v9.3: 💜 퍼플 네온 퀸 UR 해금: 35연쇄(purpleChain35 · 'ch35') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 800,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function purpleUnlocked() {
-  if (state.purpleChain35) return true;
+  if (state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 38·40연쇄 저장값이면 35연쇄도 넘긴 것
   if (state.chainCount >= PURPLE_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= PURPLE_SETS_AT) return true;
   if (state.best >= PURPLE_BEST_AT) return true;
@@ -8897,6 +9047,86 @@ function checkPurpleChainUnlock() {
   }
   state.purpleCutShown = true;
   showChainCut(purpleCutDef('35연쇄 달성! 💜 퍼플 네온 퀸 UR 해금'));
+  return true;
+}
+// v9.6: ☕ 티 살롱 메이드 UR 해금: 38연쇄(maidTeaChain38 · 더 높은 연쇄 저장값 포함 · 'ch38') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 1,000,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
+function maidTeaUnlocked() {
+  if (state.maidTeaChain38 || state.maidParlorChain40) return true;
+  if (state.chainCount >= MAID_TEA_CHAIN_AT) return true;
+  if (state.setsClaimed && state.setsClaimed.length >= MAID_TEA_SETS_AT) return true;
+  if (state.best >= MAID_TEA_BEST_AT) return true;
+  return false;
+}
+function maidTeaCutDef(cutName) {
+  return { key: 'maidtea', cls: 'maidtea', badge: MAID_TEA_CARD.badge, img: MAID_TEA_CARD.img, title: MAID_TEA_CARD.title,
+    cutName: cutName || MAID_TEA_CARD.cutName, cutHint: MAID_TEA_CARD.cutHint };
+}
+function checkMaidTeaUnlock(cutName) {
+  if (!maidTeaUnlocked()) return false;
+  if (state.maidTeaCutShown || state.maidTeaCutPending) return false;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'maidtea') {
+    state.maidTeaCutPending = true;
+    state.maidTeaCutMsg = cutName || MAID_TEA_CARD.cutName;
+    return false;
+  }
+  state.maidTeaCutShown = true;
+  showChainCut(maidTeaCutDef(cutName || MAID_TEA_CARD.cutName));
+  return true;
+}
+function checkMaidTeaChainUnlock() {
+  if (state.chainCount < MAID_TEA_CHAIN_AT) return false;
+  if (state.maidTeaChain38) return false;
+  state.maidTeaChain38 = true;
+  saveChainGallery();
+  if (state.modal === 'gallery') renderGallery();
+  if (state.maidTeaCutShown || state.maidTeaCutPending) return true;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'maidtea') {
+    state.maidTeaCutPending = true;
+    state.maidTeaCutMsg = '38연쇄 달성! ☕ 티 살롱 메이드 UR 해금';
+    return true;
+  }
+  state.maidTeaCutShown = true;
+  showChainCut(maidTeaCutDef('38연쇄 달성! ☕ 티 살롱 메이드 UR 해금'));
+  return true;
+}
+// v9.6: 🕯️ 앤틱 팔러 메이드 UR 해금: 40연쇄(maidParlorChain40 · 'ch40') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 1,200,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
+function maidParlorUnlocked() {
+  if (state.maidParlorChain40) return true;
+  if (state.chainCount >= MAID_PARLOR_CHAIN_AT) return true;
+  if (state.setsClaimed && state.setsClaimed.length >= MAID_PARLOR_SETS_AT) return true;
+  if (state.best >= MAID_PARLOR_BEST_AT) return true;
+  return false;
+}
+function maidParlorCutDef(cutName) {
+  return { key: 'maidparlor', cls: 'maidparlor', badge: MAID_PARLOR_CARD.badge, img: MAID_PARLOR_CARD.img, title: MAID_PARLOR_CARD.title,
+    cutName: cutName || MAID_PARLOR_CARD.cutName, cutHint: MAID_PARLOR_CARD.cutHint };
+}
+function checkMaidParlorUnlock(cutName) {
+  if (!maidParlorUnlocked()) return false;
+  if (state.maidParlorCutShown || state.maidParlorCutPending) return false;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'maidparlor') {
+    state.maidParlorCutPending = true;
+    state.maidParlorCutMsg = cutName || MAID_PARLOR_CARD.cutName;
+    return false;
+  }
+  state.maidParlorCutShown = true;
+  showChainCut(maidParlorCutDef(cutName || MAID_PARLOR_CARD.cutName));
+  return true;
+}
+function checkMaidParlorChainUnlock() {
+  if (state.chainCount < MAID_PARLOR_CHAIN_AT) return false;
+  if (state.maidParlorChain40) return false;
+  state.maidParlorChain40 = true;
+  saveChainGallery();
+  if (state.modal === 'gallery') renderGallery();
+  if (state.maidParlorCutShown || state.maidParlorCutPending) return true;
+  if (state.chainCutT >= 0 && state.chainCutKey !== 'maidparlor') {
+    state.maidParlorCutPending = true;
+    state.maidParlorCutMsg = '40연쇄 달성! 🕯️ 앤틱 팔러 메이드 UR 해금';
+    return true;
+  }
+  state.maidParlorCutShown = true;
+  showChainCut(maidParlorCutDef('40연쇄 달성! 🕯️ 앤틱 팔러 메이드 UR 해금'));
   return true;
 }
 function showSetNotice(text) {
@@ -8973,6 +9203,9 @@ function claimSet(id) {
   checkEncoreUnlock('🏆 5세트 완성! 🎤 앙코르 블랙 테니스 UR 해금');
   // v9.3: 🏆 5세트 완성 보상 시 💜 퍼플 네온 퀸 UR 해금 컷인 (앞 컷인이 떠 있으면 닫힐 때 이어서)
   checkPurpleUnlock('🏆 5세트 완성! 💜 퍼플 네온 퀸 UR 해금');
+  // v9.6: 🏆 5세트 완성 보상 시 ☕ 티 살롱 · 🕯️ 앤틱 팔러 메이드 UR 해금 컷인 (앞 컷인이 떠 있으면 닫힐 때 이어서)
+  checkMaidTeaUnlock('🏆 5세트 완성! ☕ 티 살롱 메이드 UR 해금');
+  checkMaidParlorUnlock('🏆 5세트 완성! 🕯️ 앤틱 팔러 메이드 UR 해금');
   showSetNotice('🎉 ' + def.label + ' 완성! +' + def.reward + '🍒 · 칭호 「' + def.title + '」 획득' + (gotValk ? ' · ⚔️ 사이버 발키리 디바 해금!' : ''));
   spawnSetConfetti();
   renderGallery();
@@ -9037,11 +9270,19 @@ function tennisCardHtml() {
 function purpleCardHtml() {
   return specCardHtml(PURPLE_CARD, purpleUnlocked(), 'purple', '', PURPLE_CARD.hint);
 }
+// ☕ 티 살롱 메이드 UR 쇼케이스 카드 (v9.6: 퍼플 아래 2열 왼쪽 · TEA UR · 정적 고해상도 2.5D UR 카드 · LIVE 아님)
+function maidTeaCardHtml() {
+  return specCardHtml(MAID_TEA_CARD, maidTeaUnlocked(), 'maidtea', '', MAID_TEA_CARD.hint);
+}
+// 🕯️ 앤틱 팔러 메이드 UR 쇼케이스 카드 (v9.6: 퍼플 아래 2열 오른쪽 · PARLOR UR · 정적 고해상도 2.5D UR 카드 · LIVE 아님)
+function maidParlorCardHtml() {
+  return specCardHtml(MAID_PARLOR_CARD, maidParlorUnlocked(), 'maidparlor', '', MAID_PARLOR_CARD.hint);
+}
 function valkSectionHtml() {
   var h = '';
   h += '<div class="world-block special-block">';
-  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>7종 · 연쇄 · 세트 보상</small></div>';
-  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 7종">' + valkCardHtml() + bunnyCardHtml() + santoriniCardHtml() + rashguardCardHtml() + poolCardHtml() + tennisCardHtml() + purpleCardHtml() + '</div></div>';
+  h += '<div class="master-sub special"><span>👑 스페셜 · 마스터</span><small>9종 · 연쇄 · 세트 보상</small></div>';
+  h += '<div class="special-grid" role="group" aria-label="스페셜 · 마스터 카드 9종">' + valkCardHtml() + bunnyCardHtml() + santoriniCardHtml() + rashguardCardHtml() + poolCardHtml() + tennisCardHtml() + purpleCardHtml() + maidTeaCardHtml() + maidParlorCardHtml() + '</div></div>';
   return h;
 }
 function openValkPreview() {
@@ -9115,6 +9356,28 @@ function openPurplePreview() {
   var list = collectMyPhotos();
   var pos = -1;
   for (var i = 0; i < list.length; i++) if (list[i].kind === 'purple') { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
+}
+// v9.6: ☕ 티 살롱 메이드 UR 카드 탭 → 전체화면 정적 UR 슬라이드 뷰어 (LIVE 아님 · LIVE 토글 없음)
+function openMaidTeaPreview() {
+  if (!maidTeaUnlocked()) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'maidtea') { pos = i; break; }
+  if (pos < 0) return false;
+  var ok = openSlideViewer(list, pos);
+  if (ok) sndEncore();
+  return ok;
+}
+// v9.6: 🕯️ 앤틱 팔러 메이드 UR 카드 탭 → 전체화면 정적 UR 슬라이드 뷰어 (LIVE 아님 · LIVE 토글 없음)
+function openMaidParlorPreview() {
+  if (!maidParlorUnlocked()) return false;
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].kind === 'maidparlor') { pos = i; break; }
   if (pos < 0) return false;
   var ok = openSlideViewer(list, pos);
   if (ok) sndEncore();
@@ -9378,6 +9641,17 @@ function onMasterRowClick(e) {
       return;
     }
     if (t.dataset && t.dataset.purpleLocked !== undefined) { sndUi(); return; }
+    // v9.6: ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR 카드 탭
+    if (t.dataset && t.dataset.maidtea !== undefined) {
+      if (maidTeaUnlocked()) openMaidTeaPreview(); else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.maidteaLocked !== undefined) { sndUi(); return; }
+    if (t.dataset && t.dataset.maidparlor !== undefined) {
+      if (maidParlorUnlocked()) openMaidParlorPreview(); else sndUi();
+      return;
+    }
+    if (t.dataset && t.dataset.maidparlorLocked !== undefined) { sndUi(); return; }
     t = t.parentNode;
   }
 }
@@ -11028,6 +11302,9 @@ if (typeof window !== 'undefined') {
       ENCORE_STAGE_CHAIN_AT: ENCORE_STAGE_CHAIN_AT, ENCORE_STAGE_SETS_AT: ENCORE_STAGE_SETS_AT, ENCORE_STAGE_BEST_AT: ENCORE_STAGE_BEST_AT, ENCORE_CARD: ENCORE_CARD,
       // v9.3
       PURPLE_CHAIN_AT: PURPLE_CHAIN_AT, PURPLE_SETS_AT: PURPLE_SETS_AT, PURPLE_BEST_AT: PURPLE_BEST_AT, PURPLE_CARD: PURPLE_CARD,
+      // v9.6
+      MAID_TEA_CHAIN_AT: MAID_TEA_CHAIN_AT, MAID_TEA_SETS_AT: MAID_TEA_SETS_AT, MAID_TEA_BEST_AT: MAID_TEA_BEST_AT, MAID_TEA_CARD: MAID_TEA_CARD,
+      MAID_PARLOR_CHAIN_AT: MAID_PARLOR_CHAIN_AT, MAID_PARLOR_SETS_AT: MAID_PARLOR_SETS_AT, MAID_PARLOR_BEST_AT: MAID_PARLOR_BEST_AT, MAID_PARLOR_CARD: MAID_PARLOR_CARD,
       // v9.4: 🌈 스테이지 진화
       STAGE_AMBIENT_MAX: STAGE_AMBIENT_MAX, STAGE_BANNER_TIME: STAGE_BANNER_TIME, STAGE_FADE_SEC: STAGE_FADE_SEC, STAGES: STAGES,
       // v9.5: 🔥 화보 파바방 3종
@@ -11119,6 +11396,19 @@ if (typeof window !== 'undefined') {
       // v9.3: 💜 퍼플 네온 퀸 UR (STAGE UR · 정적 고해상도 UR 카드 · LIVE 아님)
       purpleUnlocked: purpleUnlocked, checkPurpleUnlock: checkPurpleUnlock, checkPurpleChainUnlock: checkPurpleChainUnlock,
       openPurplePreview: openPurplePreview, purpleCardHtml: purpleCardHtml, purpleCutDef: purpleCutDef, PURPLE_CARD: PURPLE_CARD,
+      // v9.6: ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (2.5D 반실사 정적 고해상도 UR 2종 · LIVE 아님)
+      maidTeaUnlocked: maidTeaUnlocked, checkMaidTeaUnlock: checkMaidTeaUnlock, checkMaidTeaChainUnlock: checkMaidTeaChainUnlock,
+      openMaidTeaPreview: openMaidTeaPreview, maidTeaCardHtml: maidTeaCardHtml, maidTeaCutDef: maidTeaCutDef, MAID_TEA_CARD: MAID_TEA_CARD,
+      maidParlorUnlocked: maidParlorUnlocked, checkMaidParlorUnlock: checkMaidParlorUnlock, checkMaidParlorChainUnlock: checkMaidParlorChainUnlock,
+      openMaidParlorPreview: openMaidParlorPreview, maidParlorCardHtml: maidParlorCardHtml, maidParlorCutDef: maidParlorCutDef, MAID_PARLOR_CARD: MAID_PARLOR_CARD,
+      getV96State: function () {
+        return { maidTea: maidTeaUnlocked(), maidParlor: maidParlorUnlocked(),
+          maidTeaChain38: !!state.maidTeaChain38, maidParlorChain40: !!state.maidParlorChain40,
+          maidTeaCutShown: !!state.maidTeaCutShown, maidTeaCutPending: !!state.maidTeaCutPending, maidTeaCutMsg: state.maidTeaCutMsg || '',
+          maidParlorCutShown: !!state.maidParlorCutShown, maidParlorCutPending: !!state.maidParlorCutPending, maidParlorCutMsg: state.maidParlorCutMsg || '',
+          chainCutKey: state.chainCutKey || '', chainCutT: state.chainCutT, setsClaimed: state.setsClaimed.slice(), setsDone: setsCompletedCount(),
+          best: state.best, my: myPhotoCount() };
+      },
       getV93State: function () {
         return { purple: purpleUnlocked(), purpleChain35: !!state.purpleChain35,
           purpleCutShown: !!state.purpleCutShown, purpleCutPending: !!state.purpleCutPending, purpleCutMsg: state.purpleCutMsg || '',

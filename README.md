@@ -1,11 +1,17 @@
-# 🍉 과일 머지 v9.6 PWA
+# 🍉 과일 머지 v9.7 PWA
 
-`과일 머지` v9.6 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v9.7 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
 
-## v9.6에 새로 담긴 것 — ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (2.5D 반실사 정적 고해상도 UR 2종)
+## v9.7에 새로 담긴 것 — 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터
+
+- **👑 여신 기본 화보 10장(`f_1` ~ `f_10`) 전면 교체** — R~UR 등급의 여신 기본 화보 10장을 **마스터 바디 2.5D** 화풍으로 새로 그린 고해상도 720×960 원화로 모두 갈아끼웠어요. 카드 ID·이름·등급·해금 점수(500 → 40,000점)·순서는 그대로예요.
+  - `f_1` 상큼 모닝 카페 테라스 (R · 500점) → `f_2` Y2K 힙 댄스룸 (R · 1,500점) → `f_3` 벚꽃 피크닉 플로럴 (R · 3,000점) → `f_4` 썸머 수박 팝 아이돌 (SR · 5,000점) → `f_5` 인기가요 스파클 직캠 (SR · 8,000점) → `f_6` 다크 시크 레더 퍼포먼스 (SR · 12,000점) → `f_7` 네온 아쿠아 페스티벌 (SSR · 16,000점) → `f_8` 어워드 블랙 새틴 드레스 (SSR · 22,000점) → `f_9` 벨벳 루프탑 야경 (UR · 30,000점) → `f_10` 골든 퀸 앙코르 (UR · 40,000점)
+- 남신 화보(`m_1` ~ `m_10`)와 다른 화보 29장 · LIVE 9종 · 8단계 스테이지 · 화보 연출은 그대로! 저장값·카드 ID·해금 조건 변경 0건이고, `sw.js` 캐시가 `fruit-merge-v9-7`로 올라가 앱을 열면 새 여신 10장이 바로 보여요.
+
+## v9.6 기능 (그대로 유지) — ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR (2.5D 반실사 정적 고해상도 UR 2종)
 
 - **☕ 티 살롱 메이드 UR (TEA UR)** — 햇살 드는 살롱의 2.5D 반실사 메이드 화보! **38연쇄 달성** 또는 **🏆 세트 도감 5세트 보상 수령** 또는 **최고 1,000,000점** 중 하나만 해도 영구 해금돼요(새 저장 키 없음 — 기존 `fruitmerge.chainGallery`의 `ch38`·`fruitmerge.setsClaimed`·`fruitmerge.best` 재사용). LIVE 영상 없이 720×960 고해상도 정적 UR 카드(`ch_maid_tea.jpg`)로 감상하고, 해금 즉시 샴페인-티 글로우 컷인이 터져요.
 - **🕯️ 앤틱 팔러 메이드 UR (PARLOR UR)** — 촛불 켜진 앤틱 팔러의 2.5D 반실사 메이드 화보! **40연쇄 달성** 또는 **🏆 세트 도감 5세트 보상 수령** 또는 **최고 1,200,000점** 중 하나만 해도 영구 해금! `ch_maid_parlor.jpg` 정적 고해상도 UR 카드로 감상해요.
@@ -64,9 +70,9 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v9.6, 단일 HTML) |
+| `index.html` | 게임 본체 (v9.7, 단일 HTML) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-6`) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-7`) |
 | `assets/` | `app_icon.png`, 기본 화보 `f_1~10.jpg`·`m_1~10.jpg`(AAA 리마스터), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 4장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개) (총 73개) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |

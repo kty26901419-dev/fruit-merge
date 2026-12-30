@@ -1,11 +1,20 @@
-# 🍉 과일 머지 v9.8 PWA
+# 🍉 과일 머지 v9.9 PWA
 
-`과일 머지` v9.8 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v9.9 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
 
-## v9.8에 새로 담긴 것 — 🔥 하드코어 챌린지 모드 + 🇨🇳 치파오 해금 완화
+## v9.9에 새로 담긴 것 — ✨ 소프트 글래머 UR 15종 (1기 8종 ALL LIVE + 2기 7종 · LIVE 13 + 정적 UR 2)
+
+- **✨ 소프트 글래머 UR 컬렉션 15종** — 📸 화보 › 📚 전체 도감 맨 아래 `✨ 소프트 글래머 UR (15종)` 섹션이 새로 생겼어요. 3열 카드로 **1기 8종(ALL LIVE)** + **2기 7종(5 LIVE + 정적 UR 2)**이 전시되고, 카드마다 **LIVE**(움직이는 3초 루프)와 **UR**(정적 고해상도) 배지가 붙어 있어요.
+  - **1기 8종 (전부 3초 LIVE)** — `🟡 옐로우 자칼`(최고 50,000점) · `🩵 스카이블루 마린`(55,000점) · `🌸 파스텔 핑크 홀로그램`(60,000점) · `☁️ 고공 스카이 라인`(75,000점) · `🎧 라벤더 네코 스테이지`(90,000점) · `🛰️ 실버 무중력 파일럿`(120,000점) · `🔥 크림슨 커맨더`(150,000점) · `✨ 실버 메카 엔젤`(200,000점)
+  - **2기 7종** — `🤖 사이버 에이전트`(300,000점 LIVE) · `🌹 로즈 고딕 프린세스`(400,000점 LIVE) · `⚓ 스카이블루 제독`(500,000점 LIVE) · `☕ 민트 로열 메이드 UR`(#12 v17 · 600,000점 정적 UR) · `🎯 네온 핑크 스나이퍼`(750,000점 LIVE) · `👑 글래스 실버 프린세스`(900,000점 LIVE) · `🐇 화이트 바니 여신 UR`(#15 v15 FINAL · 1,200,000점 정적 UR)
+  - 해금은 **기존 저장 값(`fruitmerge.best` 최고 점수)** 만으로 판정해요(새 저장 키 0개 · 기존 39장 카드·해금 상태 그대로). 50,000점부터 1,200,000점까지 15단계 사다리로 하나씩 열리고, 해금하면 `✨ 내 화보만`과 슬라이드 뷰어에도 합류해요(최고 1,200,000점 이상이면 총 54장 · LIVE 22종).
+  - LIVE 13종은 PWA에서 `sgXX_live.mp4`(540×960 · 24fps · 3초)로, 피클 미니앱에서는 같은 루프의 애니메이션 WebP(`sgXX_live.webp` · 360×640 · 12fps)로 자동 재생돼요. 정적 UR 2종은 720×960 고해상도 원화(피클 미니앱 80파일 제한 때문에 페이지 안 data URI로 심음)예요.
+- `sw.js` 캐시가 `fruit-merge-v9-9`로 올라가 앱을 여는 순간 새 버전이 보여요.
+
+## v9.8 기능 (그대로 유지) — 🔥 하드코어 챌린지 모드 + 🇨🇳 치파오 해금 완화
 
 - **🔥 하드코어 챌린지 모드 (`mode === 'challenge'`) 추가** — 시작 화면과 게임 상단 모드 탭이 `♾️ 클래식 | ⏱️ 타임어택 | 🔥 챌린지` 3개로 늘어나요. 기존 클래식·타임어택 60초의 밸런스·최고 기록·화보·저장값은 100% 그대로예요.
   - **60초 하드캡** — 첫 과일을 놓으면 60.0초 시작, 시간 보너스는 1회 최대 **+2초**이고 남은 시간은 **60.0초를 넘을 수 없어요**.
@@ -81,10 +90,10 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v9.8, 단일 HTML) |
+| `index.html` | 게임 본체 (v9.9, 단일 HTML) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-8`) |
-| `assets/` | `app_icon.png`, 기본 화보 `f_1~10.jpg`·`m_1~10.jpg`(AAA 리마스터), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 4장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개) (총 73개) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-9`) |
+| `assets/` | `app_icon.png`, 기본 화보 `f_1~10.jpg`·`m_1~10.jpg`(AAA 리마스터), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 4장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개) (총 99개: 위 73개 + v9.9 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |
 

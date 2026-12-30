@@ -1,9 +1,9 @@
-/* 🍉 과일 머지 v9.8 (🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 — 콤보 팝 카드 · 스테이지업 화보 슬래시 · 피버 워터마크 · ✨ 화보 연출 ON/OFF · 🌈 점수별 8단계 스테이지 진화 — ST.1 스위트 모찌 카페 → ST.2 🌸 벚꽃 피크닉 → ST.3 🌊 에메랄드 리조트 → ST.4 💎 크리스탈 보석 → ST.5 🌅 산토리니 석양 → ST.6 ⚡ 사이버 네온 아레나 → ST.7 👑 로열 골드 팔레스 → ST.8 🌌 갤럭시 코스믹 EX · STAGE UP! 배너 · 스테이지별 머지 버스트 · 💎 AAA 리마스터 20장 · ⚡ LIVE 2D 화보 9종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🏆 세트 도감 보상) — Service Worker
+/* 🍉 과일 머지 v9.9 (✨ 소프트 글래머 UR 15종 — 1기 8 LIVE + 2기 5 LIVE + 정적 UR 2 · 🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 — 콤보 팝 카드 · 스테이지업 화보 슬래시 · 피버 워터마크 · ✨ 화보 연출 ON/OFF · 🌈 점수별 8단계 스테이지 진화 — ST.1 스위트 모찌 카페 → ST.2 🌸 벚꽃 피크닉 → ST.3 🌊 에메랄드 리조트 → ST.4 💎 크리스탈 보석 → ST.5 🌅 산토리니 석양 → ST.6 ⚡ 사이버 네온 아레나 → ST.7 👑 로열 골드 팔레스 → ST.8 🌌 갤럭시 코스믹 EX · STAGE UP! 배너 · 스테이지별 머지 버스트 · 💎 AAA 리마스터 20장 · ⚡ LIVE 2D 화보 22종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🏆 세트 도감 보상) — Service Worker
  * - 셸(index.html·manifest.json·내비게이션)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 이미지·영상·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v9-8).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v9-9).
  */
-const CACHE_NAME = 'fruit-merge-v9-8';
+const CACHE_NAME = 'fruit-merge-v9-9';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -54,6 +54,19 @@ const PRECACHE_URLS = [
   './assets/ch_purple.jpg',
   './assets/ch_maid_tea.jpg',
   './assets/ch_maid_parlor.jpg',
+  './assets/sg01_live.mp4',
+  './assets/sg02_live.mp4',
+  './assets/sg03_live.mp4',
+  './assets/sg04_live.mp4',
+  './assets/sg05_live.mp4',
+  './assets/sg06_live.mp4',
+  './assets/sg07_live.mp4',
+  './assets/sg08_live.mp4',
+  './assets/sg09_live.mp4',
+  './assets/sg10_live.mp4',
+  './assets/sg11_live.mp4',
+  './assets/sg13_live.mp4',
+  './assets/sg14_live.mp4',
   './assets/f_1.jpg',
   './assets/f_2.jpg',
   './assets/f_3.jpg',

@@ -1,9 +1,17 @@
-# 🍉 과일 머지 v9.9 PWA
+# 🍉 과일 머지 v9.9.1 PWA
 
-`과일 머지` v9.9 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v9.9.1 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
+
+## v9.9.1에 새로 담긴 것 — 📱 Android 뒤로가기(popstate) 안전 가드
+
+- **뒤로가기를 눌러도 게임이 꺼지지 않아요** — 게임을 시작하면 `history.pushState({ fmView: 'playing' })` 로 한 칸을 쌓아 두고, 하드웨어·브라우저 뒤로가기(`popstate`)를 가로채 앱을 나가지 않고 아래 순서로 처리해요.
+  - **① 열려 있는 가장 위 오버레이 하나만 닫기** — 전체화면 슬라이드 뷰어(라이트박스) → 화보 갤러리 → 앵두 상점 → 랭킹 → 진화 도감 → 다시 시작 확인 모달 → 화보 해금 리빌 → 연쇄 히든·골든 앵콜 컷인 순서. 라이트박스는 뒤로가기로 닫으면 LIVE 영상이 정지·해제되고, 보던 화보 갤러리의 스크롤 위치 그대로 남아요. 뒤로가기를 한 번 더 누르면 화보 갤러리만 닫혀요(시작 화면에서 열었으면 시작 화면으로, 게임 중 열었으면 하던 판으로).
+  - **② 게임 중 오버레이가 없을 때** — 앱을 끄는 대신 게임을 일시정지하고 `게임을 그만두고 처음 화면으로 돌아갈까요?` 확인 모달을 띄워요. **계속 하기** 는 하던 판을 그대로 이어 가고, **처음으로** 는 지금 판을 저장하지 않고 처음 화면으로 돌아가요(최고 기록·열린 화보 등 저장값은 그대로).
+  - **③ UI(✕ · 닫기 · 계속 하기)로 닫을 때도 히스토리 정리** — 쌓아 둔 칸을 `history.back()` 으로 걷어내 뒤에 유령 항목이 남지 않아요.
+  - 게임 오버 시트에서 뒤로가기를 누르면 처음 화면으로 돌아가요. 시작 화면에서는 기본 뒤로가기(앱 나가기)를 그대로 허용해요.
 
 ## v9.9에 새로 담긴 것 — ✨ 소프트 글래머 UR 15종 (1기 8종 ALL LIVE + 2기 7종 · LIVE 13 + 정적 UR 2)
 
@@ -90,9 +98,9 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v9.9, 단일 HTML) |
+| `index.html` | 게임 본체 (v9.9.1, 단일 HTML) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-9`) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-9-1`) |
 | `assets/` | `app_icon.png`, 기본 화보 `f_1~10.jpg`·`m_1~10.jpg`(AAA 리마스터), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 4장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개) (총 99개: 위 73개 + v9.9 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |

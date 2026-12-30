@@ -1923,6 +1923,15 @@ img{-webkit-user-drag:none}
       <button type="button" class="btn-primary" id="btnConfirmRestart">다시 시작</button>
     </div>
   </section>
+  <!-- v9.9.1: 게임 중 뒤로가기 → 그만둘지 확인 (계속 하기 / 처음으로) -->
+  <section class="sheet sheet-sm" id="modalQuit" hidden role="dialog" aria-modal="true" aria-labelledby="qtTitle">
+    <h2 id="qtTitle">게임을 그만두고 처음 화면으로 돌아갈까요?</h2>
+    <p class="cf-body" id="qtBody">지금 점수 <b id="quitScore">0점</b>은 저장되지 않아요.<br>최고 기록과 열린 화보는 그대로 남아요.</p>
+    <div class="cf-actions">
+      <button type="button" class="btn-secondary" id="btnQuitKeep">계속 하기</button>
+      <button type="button" class="btn-primary" id="btnQuitHome">처음으로</button>
+    </div>
+  </section>
 
   <section class="sheet sheet-gal" id="modalGallery" hidden role="dialog" aria-modal="true" aria-labelledby="galTitle">
     <div class="gal-head">
@@ -2080,6 +2089,7 @@ img{-webkit-user-drag:none}
 <script>
 /* ============================================================
    🍉 과일 머지 v9.9 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   v9.9.1 — 📱 Android 뒤로가기(popstate) 가드: 게임 중·오버레이에서 뒤로가기로 앱이 꺼지지 않음
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -6078,6 +6088,7 @@ function doGameOver(timeUp) {
   state.shake = Math.max(state.shake, 6 * s);
   fillOverModal();
   openModal('over');
+  fmReplaceTok('over');        // v9.9.1: 'playing' 칸을 'over' 로 바꿔 씀(뒤로가기 → 처음 화면 · 다시 플레이 → 'playing') — 중복 칸 없음
   flushHud(true);
 }
 
@@ -7447,6 +7458,8 @@ function initEls() {
     'galleryBtn', 'galCount', 'taRow', 'timerBox', 'timerTxt', 'timerFill', 'taPop',
     'galNextTxt', 'galFill', 'galGoalTxt', 'feverChip', 'feverFill', 'feverGlow', 'feverPill', 'feverSec',
     'cfTitle', 'cfBodyRestart', 'cfBodyMode',
+    // v9.9.1: 뒤로가기 → 그만두기 확인 모달
+    'modalQuit', 'qtTitle', 'quitScore', 'btnQuitKeep', 'btnQuitHome',
     'modalGallery', 'galProgress', 'galGrid', 'btnGalClose',
     'modalReveal', 'rvTag', 'rvName', 'rvSub', 'rvImg', 'rvCard', 'btnRevealGallery', 'btnRevealKeep', 'confetti',
     'lightbox', 'lbImg', 'lbTitle', 'lbSub', 'lbClose',
@@ -8529,6 +8542,7 @@ function openSlideViewer(list, pos, opts) {
   renderSlide();
   animateSlide(0);
   scrollActiveThumb();
+  fmPushTok('lightbox');       // v9.9.1: 뒤로가기 1번 = 이 슬라이드 뷰어만 닫기
   return true;
 }
 // 여신 ↔ 남신 전환(영구 저장 fruitmerge.theme, 기본 'female')
@@ -8636,14 +8650,16 @@ function showNextReveal() {
   }
   sndFanfare(); buzz([15, 25, 15, 25, 40]);
   openModal('reveal');
+  fmPushTok('reveal');         // v9.9.1
   updateGalleryHud(true);
   return true;
 }
 
-function closeReveal() {
+function closeReveal(fromPop) {
   if (state.modal !== 'reveal') return;
   hideOverlays();
-  if (state.revealQueue.length) { showNextReveal(); return; }
+  if (state.revealQueue.length) { showNextReveal(); return; }   // top 이 이미 'reveal' 이면 fmPushTok 중복 무시 · pop 이면 다시 push
+  if (!fromPop) fmHistBack();  // v9.9.1
   sndUi();
 }
 
@@ -10138,21 +10154,29 @@ function openGallery(opts) {
   renderGallery();
   sndUi();
   openModal('gallery');
+  fmPushTok('gallery');        // v9.9.1: 뒤로가기로 갤러리만 닫도록 history 한 칸
 }
-function closeGallery() {
+function closeGallery(fromPop) {
   if (state.modal !== 'gallery') return;
-  if (galleryReturn === 'over') { galleryReturn = null; openModal('over'); sndUi(); return; }
+  if (galleryReturn === 'over') { galleryReturn = null; openModal('over'); if (!fromPop) fmHistBack(); sndUi(); return; }
   if (galleryReturn === 'start') {
     // 시작 화면의 「🖼️ 내 화보」로 열었으면 닫을 때 시작 화면으로 돌아간다
     galleryReturn = null;
     hideOverlays();
     openStartScreen();
+    if (!fromPop) fmHistBack();
     sndUi();
     return;
   }
   galleryReturn = null;
   hideOverlays();
-  if (state.revealQueue.length) { showNextReveal(); return; }
+  if (state.revealQueue.length) {
+    // v9.9.1: 닫자마자 다음 화보 리빌이 이어서 뜨는 경우 — 같은 history 칸을 'reveal' 로 바꿔 쓴다
+    if (!fromPop) fmReplaceTok('reveal');
+    showNextReveal();
+    return;
+  }
+  if (!fromPop) fmHistBack();  // v9.9.1: UI(닫기 · 배경)로 닫으면 쌓은 칸 걷어내기
   sndUi();
 }
 
@@ -10166,7 +10190,7 @@ function openLightbox(idx) {
   if (ok) sndUi();
   return ok;
 }
-function closeLightbox() {
+function closeLightbox(fromPop) {
   if (!state.lightbox) return;
   stopSlideAuto();
   slideDrag.active = false;
@@ -10178,6 +10202,7 @@ function closeLightbox() {
   state.lightboxPos = -1;
   state.lightboxList = [];
   if (els.lightbox) els.lightbox.hidden = true;
+  if (!fromPop) fmHistBack();  // v9.9.1: UI(✕ · 닫기 · 배경 · Esc)로 닫으면 쌓은 칸 걷어내기
   sndUi();
 }
 function onGalGridClick(e) {
@@ -10224,6 +10249,7 @@ function applyMode(mode) {
   sset(K.mode, mode);
   updateModeUI();
   resetGame();
+  fmAfterResetPlaying();       // v9.9.1
   sndRestart();
   showToast(mode === MODE_TIME ? '⏱️ 타임어택 60초! 첫 과일을 놓으면 시작돼요'
     : (mode === MODE_CHALLENGE ? '🔥 하드코어 챌린지! 60초 상한 · 아이템 제한 · 앵두 ×1.5' : '♾️ 클래식 모드'));
@@ -10237,6 +10263,7 @@ function requestMode(mode) {
     setConfirmCopy('mode');
     sndUi();
     openModal('confirm');
+    fmPushTok('confirm');      // v9.9.1
     return false;
   }
   return applyMode(mode);
@@ -10619,10 +10646,11 @@ function openRank() {
   renderRank();
   refreshRank(true);
   sndUi();
+  fmPushTok('rank');           // v9.9.1
   return true;
 }
 
-function closeRank() {
+function closeRank(fromPop) {
   if (!state.rankOpen) return;
   state.rankOpen = false;
   if (els.rankModal) els.rankModal.hidden = true;
@@ -10630,6 +10658,7 @@ function closeRank() {
     state.rankPaused = false;
     if (state.phase === 'playing' && !state.modal) state.paused = false;
   }
+  if (!fromPop) fmHistBack();  // v9.9.1
   sndUi();
 }
 
@@ -10888,9 +10917,10 @@ function openShop(tab, focusKey) {
   renderShop();
   if (focusKey) scrollShopToItem(focusKey);
   sndUi();
+  fmPushTok('shop');           // v9.9.1
   return true;
 }
-function closeShop() {
+function closeShop(fromPop) {
   if (!state.shopOpen) return;
   cancelRewardedAd();
   state.shopOpen = false;
@@ -10900,6 +10930,7 @@ function closeShop() {
     state.shopPaused = false;
     if (state.phase === 'playing' && !state.modal && !state.rankOpen) state.paused = false;
   }
+  if (!fromPop) fmHistBack();  // v9.9.1
   sndUi();
 }
 function scrollShopToItem(key) {
@@ -11214,7 +11245,128 @@ function dismissStartScreen() {
   }
   updateModeUI();
   resetGame();
+  fmEnterPlaying();            // v9.9.1: history 한 칸 'playing' (시작 화면 base 'menu' 위에)
   sndRestart();
+}
+
+// ────────────────────────── v9.9.1: 📱 Android 뒤로가기(popstate) 가드 ──────────────────────────
+// 게임 중·오버레이에서 하드웨어/브라우저 뒤로가기를 눌러도 앱을 나가지 않고
+//  ① 가장 위에 열린 오버레이(라이트박스 · 화보 갤러리 · 상점 · 랭킹 · 도감 · 확인 모달 · 컷인)만 하나씩 닫고,
+//  ② 게임 중 오버레이가 없으면 '게임을 그만두고 처음 화면으로 돌아갈까요?' 확인 모달을 띄우며 게임을 일시정지한다.
+// 화면을 열 때마다 history.pushState({ fmView: 토큰 }) 로 한 칸씩 쌓고(fmPushTok),
+// UI(× · 닫기 · 계속 하기)로 닫으면 쌓은 칸을 history.back() 으로 걷어낸다(fmHistBack).
+// popstate 로 이미 걷힌 경우에는 close 함수에 fromPop=true 를 넘겨 같은 정리를 반복하지 않게 한다.
+var fmStack = [];      // 우리가 쌓은 history 항목 토큰 (맨 아래 base 'menu' 는 제외)
+var fmSkipPop = 0;     // 우리가 직접 부른 history.back() 의 popstate 를 건너뛰는 카운터
+var fmHistOK = false;
+try { fmHistOK = (typeof history !== 'undefined' && !!history && typeof history.pushState === 'function' && typeof history.replaceState === 'function'); } catch (e) { fmHistOK = false; }
+
+function fmCurTok() { return fmStack.length ? fmStack[fmStack.length - 1] : 'menu'; }
+function fmPushTok(tok) {
+  if (fmStack.length && fmStack[fmStack.length - 1] === tok) return false;   // 같은 화면 중복 방지
+  if (fmHistOK) { try { history.pushState({ fmView: tok }, ''); } catch (e) {} }
+  fmStack.push(tok);
+  return true;
+}
+function fmReplaceTok(tok) {
+  if (!fmStack.length) return fmPushTok(tok);
+  if (fmCurTok() !== tok) {
+    if (fmHistOK) { try { history.replaceState({ fmView: tok }, ''); } catch (e) {} }
+    fmStack[fmStack.length - 1] = tok;
+  }
+  return true;
+}
+function fmHistBack() {
+  if (!fmStack.length) return;
+  fmStack.pop();
+  if (!fmHistOK) return;
+  fmSkipPop++;
+  try { history.back(); } catch (e) { fmSkipPop = Math.max(0, fmSkipPop - 1); }
+}
+function fmHistInit() {
+  fmStack.length = 0;
+  fmSkipPop = 0;
+  if (fmHistOK) { try { history.replaceState({ fmView: 'menu' }, ''); } catch (e) {} }
+}
+// 시작 화면 → 새 게임: base('menu') 위에 'playing' 을 쌓는다(갤러리 빈 화면에서 시작한 경우엔 그 항목을 'playing' 으로 바꿔 씀)
+function fmEnterPlaying() {
+  var top = fmCurTok();
+  if (top === 'playing') return;
+  if (top === 'menu') fmPushTok('playing');
+  else fmReplaceTok('playing');
+}
+// 다시 시작 · 모드 변경으로 새 판: 위에 얹힌 'confirm' 은 걷어내고, 'over' 등은 'playing' 으로 바꿔 쓴다
+function fmAfterResetPlaying() {
+  var top = fmCurTok();
+  if (top === 'playing') return;
+  if (top === 'menu') { fmPushTok('playing'); return; }
+  if (top === 'confirm') { fmHistBack(); return; }
+  fmReplaceTok('playing');
+}
+// 컷인(연쇄 히든 · 골든 앵콜)처럼 history 칸이 없는 잠깐 뜬 막을 뒤로가기로 닫았을 때, 지금 화면의 칸을 다시 맞춘다
+function fmGuardTok() {
+  var want = null;
+  if (state.lightbox) want = 'lightbox';
+  else if (state.shopOpen) want = 'shop';
+  else if (state.rankOpen) want = 'rank';
+  else if (state.modal) want = state.modal;
+  else if (!(els.startVeil && !els.startVeil.hidden) && state.phase === 'playing') want = 'playing';
+  if (want && fmCurTok() !== want) fmPushTok(want);
+}
+// Priority 2: 게임 중 오버레이 없이 뒤로가기 → 일시정지 + '그만둘까요?' 확인 모달
+function fmQuitAsk() {
+  if (state.phase !== 'playing' || state.modal) return false;
+  if (els.quitScore) els.quitScore.textContent = fmt(state.score) + '점';
+  openModal('quit');
+  fmPushTok('quit');
+  sndUi();
+  return true;
+}
+// 확인 모달 「계속 하기」 — 모달만 닫고 하던 판을 그대로 이어 간다
+function fmQuitKeep() {
+  if (state.modal !== 'quit') return;
+  hideOverlays();
+  fmReplaceTok('playing');
+  sndUi();
+}
+// 확인 모달 「처음으로」 — 지금 판은 저장하지 않고 처음 화면으로(최고 기록·화보 등 저장값은 그대로)
+function fmQuitHome() {
+  if (state.modal !== 'quit') return;
+  resetGame();
+  openStartScreen();
+  fmHistBack();
+  sndUi();
+}
+// 게임 오버 시트에서 뒤로가기 → 처음 화면으로
+function fmBackFromOver() {
+  if (state.modal !== 'over') return;
+  resetGame();
+  openStartScreen();
+  fmHistBack();
+  sndUi();
+}
+// 뒤로가기(popstate) 처리 — 열려 있는 가장 위의 것 하나만 닫는다 (history 는 브라우저가 이미 한 칸 되돌림)
+function fmOnPopState() {
+  if (fmSkipPop > 0) { fmSkipPop--; return; }   // 우리가 부른 history.back() 결과 — 이미 닫았음
+  if (fmStack.length) fmStack.pop();
+  if (state.lightbox) { closeLightbox(true); return; }
+  if (state.shopOpen) { closeShop(true); return; }
+  if (state.rankOpen) { closeRank(true); return; }
+  if (els.startVeil && !els.startVeil.hidden) return;   // 시작 화면에서는 기본 뒤로가기(앱 나가기)에 맡긴다
+  if (els.chainCutVeil && !els.chainCutVeil.hidden) { hideChainCut(); fmGuardTok(); return; }
+  if (els.encoreVeil && !els.encoreVeil.hidden) {
+    hideEncore(false);
+    if (state.encoreQueue.length) showNextEncore();
+    fmGuardTok();
+    return;
+  }
+  if (state.modal === 'gallery') { closeGallery(true); return; }
+  if (state.modal === 'dex') { closeDex(true); return; }
+  if (state.modal === 'confirm') { state.confirmKind = 'restart'; state.pendingMode = null; hideOverlays(); sndUi(); return; }
+  if (state.modal === 'reveal') { closeReveal(true); return; }
+  if (state.modal === 'quit') { fmQuitKeep(); return; }
+  if (state.modal === 'over') { fmBackFromOver(); return; }
+  if (state.phase === 'playing' && !state.modal) { fmQuitAsk(); return; }
 }
 
 // ────────────────────────── 모달 ──────────────────────────
@@ -11225,6 +11377,7 @@ function openModal(name) {
   if (els.modalOver) els.modalOver.hidden = (name !== 'over');
   if (els.modalDex) els.modalDex.hidden = (name !== 'dex');
   if (els.modalConfirm) els.modalConfirm.hidden = (name !== 'confirm');
+  if (els.modalQuit) els.modalQuit.hidden = (name !== 'quit');
   if (els.modalGallery) els.modalGallery.hidden = (name !== 'gallery');
   if (els.modalReveal) els.modalReveal.hidden = (name !== 'reveal');
   state.modal = name;
@@ -11237,6 +11390,7 @@ function hideOverlays() {
   if (els.modalOver) els.modalOver.hidden = true;
   if (els.modalDex) els.modalDex.hidden = true;
   if (els.modalConfirm) els.modalConfirm.hidden = true;
+  if (els.modalQuit) els.modalQuit.hidden = true;
   if (els.modalGallery) els.modalGallery.hidden = true;
   if (els.modalReveal) els.modalReveal.hidden = true;
   if (els.lightbox) els.lightbox.hidden = true;
@@ -11320,11 +11474,13 @@ function openDex() {
   renderDex(-1);
   sndUi();
   openModal('dex');
+  fmPushTok('dex');            // v9.9.1: 뒤로가기로 이 도감만 닫도록 history 한 칸
 }
-function closeDex() {
+function closeDex(fromPop) {
   if (state.modal !== 'dex') return;
   if (dexReturn === 'over') { dexReturn = null; openModal('over'); }
   else hideOverlays();
+  if (!fromPop) fmHistBack();  // v9.9.1: UI(닫기 · 배경)로 닫으면 쌓은 칸 걷어내기
   sndUi();
 }
 
@@ -11335,9 +11491,11 @@ function openConfirmRestart() {
   if (els.confirmScore) els.confirmScore.textContent = fmt(state.score) + '점';
   sndUi();
   openModal('confirm');
+  fmPushTok('confirm');        // v9.9.1
 }
 function doRestart() {
   resetGame();
+  fmAfterResetPlaying();       // v9.9.1: 'over' → 'playing' 교체 · 'confirm' → 그 칸만 걷어내기
   sndRestart();
   state.startBest = (state.mode === MODE_TIME) ? state.bestTA : ((state.mode === MODE_CHALLENGE) ? state.bestChallenge : state.best);
 }
@@ -11412,6 +11570,10 @@ function onKeyDown(e) {
     if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); closeRank(); }
     return;
   }
+  if (state.modal === 'quit') {
+    if (e.key === 'Escape' || e.key === 'Esc') { if (e.preventDefault) e.preventDefault(); fmQuitKeep(); }
+    return;
+  }
   if (els.startVeil && !els.startVeil.hidden) {
     if (e.target && e.target.tagName === 'BUTTON') return;
     if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
@@ -11463,7 +11625,10 @@ function bindEvents() {
   onClick(els.dexStrip, function () { openDex(); });
   onClick(els.shakeBtn, function () { onShakeTap(); });
   onClick(els.smashBtn, function () { onSmashTap(); });
-  onClick(els.btnKeep, function () { hideOverlays(); sndUi(); });
+  onClick(els.btnKeep, function () { hideOverlays(); fmHistBack(); sndUi(); });
+  // v9.9.1: 게임 중 뒤로가기 → 그만두기 확인 모달 (계속 하기 / 처음으로)
+  onClick(els.btnQuitKeep, function () { fmQuitKeep(); });
+  onClick(els.btnQuitHome, function () { fmQuitHome(); });
   onClick(els.btnConfirmRestart, function () {
     if (state.confirmKind === 'mode' && state.pendingMode) {
       var m = state.pendingMode;
@@ -11487,7 +11652,7 @@ function bindEvents() {
   onClick(els.photoFxToggle, function () { togglePhotoFx(); });
   onClick(els.btnGalClose, function () { closeGallery(); });
   onClick(els.btnOverGallery, function () { openGallery(); });
-  onClick(els.btnRevealGallery, function () { galleryReturn = null; state.galFilter = 'all'; renderGallery(); sndUi(); openModal('gallery'); });
+  onClick(els.btnRevealGallery, function () { galleryReturn = null; state.galFilter = 'all'; renderGallery(); sndUi(); fmReplaceTok('gallery'); openModal('gallery'); });
   onClick(els.btnRevealKeep, function () { closeReveal(); });
   // v8.3: 슬라이드 감상 뷰어 — 이전/다음 · 자동 · 닫기 · 썸네일 점프 · 갤러리 필터/내 화보 카드
   onClick(els.lbClose, function () { closeLightbox(); });
@@ -11581,14 +11746,16 @@ function bindEvents() {
     els.overlay.addEventListener('click', function (e) {
       if (!e || e.target !== els.overlay) return;
       if (state.modal === 'dex') closeDex();
-      else if (state.modal === 'confirm') { state.confirmKind = 'restart'; state.pendingMode = null; hideOverlays(); }
+      else if (state.modal === 'confirm') { state.confirmKind = 'restart'; state.pendingMode = null; hideOverlays(); fmHistBack(); }
       else if (state.modal === 'gallery') closeGallery();
+      else if (state.modal === 'quit') fmQuitKeep();
     });
   }
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('resize', function () { resize(); });
     window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('popstate', fmOnPopState);   // v9.9.1: Android 뒤로가기
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('visibilitychange', function () {
@@ -11615,6 +11782,7 @@ function frame(ts) {
 
 function init() {
   initEls();
+  fmHistInit();                // v9.9.1: base 항목 = { fmView: 'menu' }
   loadSaved();
   initRankFromLoad();
   buildSprites();
@@ -11723,6 +11891,15 @@ if (typeof window !== 'undefined') {
       openDex: openDex, closeDex: closeDex,
       openConfirmRestart: openConfirmRestart,
       hideOverlays: hideOverlays, openModal: openModal,
+      // v9.9.1: 📱 Android 뒤로가기(popstate) 히스토리 가드
+      fmOnPopState: fmOnPopState, fmPushTok: fmPushTok, fmHistBack: fmHistBack, fmQuitAsk: fmQuitAsk, fmQuitKeep: fmQuitKeep, fmQuitHome: fmQuitHome,
+      getHistState: function () {
+        var hv = null; try { hv = (history.state && history.state.fmView) ? history.state.fmView : null; } catch (e) { hv = null; }
+        return { ok: fmHistOK, stack: fmStack.slice(), cur: fmCurTok(), histView: hv, skip: fmSkipPop,
+          modal: state.modal, paused: !!state.paused, quitHidden: !!(els.modalQuit && els.modalQuit.hidden),
+          quitTitle: els.qtTitle ? els.qtTitle.textContent : '', quitScore: els.quitScore ? els.quitScore.textContent : '',
+          keepTxt: els.btnQuitKeep ? els.btnQuitKeep.textContent : '', homeTxt: els.btnQuitHome ? els.btnQuitHome.textContent : '' };
+      },
       toggleSound: toggleSound,
       onDiscover: onDiscover,
       field: function () { return { W: W, H: H, s: s, RIM: RIM, LEFT: LEFT, RIGHT: RIGHT, FLOOR: FLOOR, DEADLINE: DEADLINE, DPR: DPR }; },

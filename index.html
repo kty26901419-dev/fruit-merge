@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3E2C3">
 <title>과일 머지</title>
 <style>
-/* 🍉 과일 머지 v10.0 (🎬 2D 셀 애니 리뉴얼 43장 + 스마트 1.35x 줌인 · 🌸 여신 화보 전용(남성 캐릭터 화보 제거) · ✨ 소프트 글래머 UR 15종 — 1기 8종 ALL LIVE + 2기 7종(5 LIVE · 정적 UR 2) · 최고 점수 사다리 해금 · LIVE 13 + UR 2 · 🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
+/* 🍉 과일 머지 v10.0.1 (🔑 비밀 관리자 미리보기 모드 — 타이틀 3초 5연속 탭 → PIN 2690 · 세션 메모리 전용 · 58장 임시 해금 · 카드 ID 배지 · 실제 저장값 절대 불변 · 🎬 2D 셀 애니 리뉴얼 43장 + 스마트 1.35x 줌인 · 🌸 여신 화보 전용(남성 캐릭터 화보 제거) · ✨ 소프트 글래머 UR 15종 — 1기 8종 ALL LIVE + 2기 7종(5 LIVE · 정적 UR 2) · 최고 점수 사다리 해금 · LIVE 13 + UR 2 · 🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
    이 화면이 될 수 있는 것 셋:
    ① 햇살 드는 시장의 나무 과일 상자(옆판+크림 종이 안감, 과일 스티커와 못머리)
    ② 가게 앞 손글씨 가격 팻말이 꽂힌 철제 과일 진열대
@@ -1683,6 +1683,74 @@ img{-webkit-user-drag:none}
   .sg-sub-row{font-size:9px}
   .sg-sub-row small{font-size:8px}
 }
+/* ── v10.0.1: 🔑 비밀 관리자 미리보기 모드 (Admin Mode) ── */
+.admin-pill{position:fixed; top:calc(4px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:97;
+  display:inline-flex; align-items:center; gap:3px; min-height:30px; padding:2px 12px 1px; border-radius:999px;
+  background:linear-gradient(180deg,#2E1D10,#140B06); color:#FFE08A; border:1.5px solid #FFD34E;
+  font-family:Jua,Pretendard,sans-serif; font-size:12.5px; line-height:1.3; letter-spacing:.01em; white-space:nowrap;
+  box-shadow:0 3px 12px rgba(20,10,0,.5), 0 0 0 1px rgba(255,211,78,.25); cursor:pointer; transition:transform .07s, background .12s}
+.admin-pill[hidden]{display:none}
+.admin-pill:active{transform:translateX(-50%) scale(.95)}
+.admin-pill.gal-admin-pill{position:static; transform:none; min-height:28px; padding:1px 10px 0; font-size:12px; margin:0 0 0 2px}
+.admin-pill.gal-admin-pill:active{transform:scale(.95)}
+.adm-id{position:absolute; right:4px; bottom:4px; z-index:8; display:inline-block; padding:1px 6px 0; border-radius:999px;
+  background:rgba(16,9,5,.86); color:#FFE08A; border:1px solid rgba(255,214,120,.85);
+  font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; font-weight:700; line-height:1.45;
+  letter-spacing:0; white-space:nowrap; pointer-events:none; text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.gal-card .adm-id{right:5px; bottom:4px}
+.mc .adm-id{top:3px; right:3px; bottom:auto; font-size:9px; padding:1px 4px 0}
+.ex-photo .adm-id{right:3px; bottom:3px; font-size:9px; padding:1px 4px 0}
+.gal-mine-card .adm-id{right:5px; bottom:4px}
+.lb-adm-id{display:inline-flex; align-items:center; min-height:24px; padding:2px 10px 1px; border-radius:999px;
+  background:rgba(16,9,5,.78); border:1.5px solid #FFD34E; color:#FFE08A;
+  font-family:JetBrains Mono,ui-monospace,Menlo,Consolas,monospace; font-size:12px; font-weight:700; line-height:1.3; white-space:nowrap}
+.lb-adm-id[hidden]{display:none}
+.lb-admin-pill{flex:0 0 auto; min-height:32px; padding:2px 10px 1px; border-radius:999px; background:rgba(16,9,5,.8);
+  border:1.5px solid #FFD34E; color:#FFE08A; font-family:Jua,Pretendard,sans-serif; font-size:11.5px; white-space:nowrap;
+  line-height:1.3; transition:transform .07s}
+.lb-admin-pill:active{transform:scale(.94)}
+.lb-admin-pill[hidden]{display:none}
+.admin-pin-veil{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:rgba(14,7,3,.76); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.admin-pin-veil[hidden]{display:none}
+.admin-pin-card{width:100%; max-width:300px; padding:16px 16px 14px; border-radius:24px; text-align:center;
+  background:linear-gradient(180deg,#2F2014 0%,#1B110A 100%); border:2px solid #FFD34E;
+  box-shadow:0 18px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(255,211,78,.28), inset 0 1px 0 rgba(255,240,200,.12)}
+.admin-pin-card.shake{animation:adminShake .42s ease-in-out}
+@keyframes adminShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}38%{transform:translateX(8px)}58%{transform:translateX(-6px)}78%{transform:translateX(4px)}90%{transform:translateX(-2px)}}
+.admin-pin-head{display:flex; align-items:center; justify-content:center; position:relative; margin:0 0 4px}
+.admin-pin-head h2{margin:0; font-family:Jua,Pretendard,sans-serif; font-weight:400; font-size:21px; color:#FFE08A; letter-spacing:.01em}
+.admin-pin-x{position:absolute; right:-6px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:999px;
+  background:rgba(255,248,234,.1); border:1.5px solid rgba(255,228,190,.35); color:#FFF3D6; font-size:15px; line-height:1; display:grid; place-items:center}
+.admin-pin-x:active{transform:translateY(-50%) scale(.92); background:rgba(255,248,234,.24)}
+.admin-pin-sub{margin:2px 0 10px; min-height:18px; font-size:12.5px; font-weight:800; color:#FFD9A8; line-height:1.4}
+.admin-pin-sub[data-kind="err"]{color:#FF8E8E}
+.admin-pin-dots{display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 14px}
+.admin-pin-dots i{width:14px; height:14px; border-radius:999px; border:2px solid #C9A15A; background:transparent; transition:background .12s, transform .12s}
+.admin-pin-dots i.on{background:#FFD34E; border-color:#FFF2B0; transform:scale(1.08); box-shadow:0 0 10px rgba(255,211,78,.7)}
+.admin-pin-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.admin-key{min-height:52px; border-radius:16px; background:linear-gradient(180deg,#FFF6E4 0%,#F3D9AE 100%); color:#4A2A0C;
+  font-family:Jua,Pretendard,sans-serif; font-size:24px; line-height:1; box-shadow:0 3px 0 #A8742B; transition:transform .06s, box-shadow .06s}
+.admin-key:active{transform:translateY(2px); box-shadow:0 1px 0 #A8742B}
+.admin-key.fn{background:linear-gradient(180deg,#F7D9C4 0%,#E7B58E 100%); color:#7A2E14; font-size:19px}
+.admin-key.blank{visibility:hidden; pointer-events:none}
+.admin-pin-note{margin:10px 0 0; font-size:10.5px; font-weight:700; color:rgba(255,224,170,.62); line-height:1.4}
+@media (max-width:350px){
+  .lb-top{gap:4px}
+  .lb-counter{padding:3px 9px 2px; font-size:13.5px}
+  .lb-admin-pill{font-size:10px; padding:2px 7px 1px}
+  .admin-pin-card{padding:14px 12px 12px}
+  .admin-key{min-height:48px; font-size:22px}
+}
+/* 관리자 ON(뷰어 meta 줄에 카드 ID 배지 한 줄 추가)일 때 작은 화면에서도 뷰어가 넘치지 않게 */
+@media (max-height:720px){
+  body.admin-on .lb-slide .lb-img{max-height:31vh; max-height:31dvh}
+  body.admin-on #lightbox .lb-title{margin-top:5px}
+  body.admin-on #lightbox .lb-sub{font-size:11.5px; line-height:1.38}
+}
+@media (max-height:600px){
+  body.admin-on .lb-slide .lb-img{max-height:28vh; max-height:28dvh}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1916,6 +1984,7 @@ img{-webkit-user-drag:none}
       <h2 id="galTitle">📸 아이돌 화보</h2>
       <span class="gal-count" id="galProgress">0 / 10</span>
       <button type="button" class="photo-fx-toggle on" id="photoFxToggle" aria-pressed="true" aria-label="✨ 화보 연출 끄기">✨ 화보 연출 <b id="photoFxState">ON</b></button>
+      <button type="button" class="admin-pill gal-admin-pill" id="galAdminPill" hidden aria-label="관리자 모드 끄기">🔑 관리자 ON · 끄기</button>
     </div>
     <div class="gal-filter" role="tablist" aria-label="화보 보기 방식">
       <button type="button" class="gal-filter-tab on" id="galFilterMine" role="tab" aria-selected="true">✨ 내 화보만 (0)</button>
@@ -1965,6 +2034,7 @@ img{-webkit-user-drag:none}
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="내 화보 슬라이드 감상">
   <div class="lb-top">
     <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <button type="button" class="lb-admin-pill" id="lbAdminOff" hidden aria-label="관리자 모드 끄기">🔑 관리자 ON · 끄기</button>
     <span class="lb-live-pill" id="lbLivePill" hidden><i></i>LIVE</span>
     <button type="button" class="lb-x" id="lbX" aria-label="화보 감상 닫기">✕</button>
   </div>
@@ -1977,6 +2047,7 @@ img{-webkit-user-drag:none}
         <span class="grade-badge gr-R lb-grade" id="lbGrade">R</span>
         <span class="lb-col" id="lbCol"></span>
         <span class="lb-cond" id="lbCond"></span>
+        <span class="lb-adm-id" id="lbAdmId" hidden></span>
       </div>
       <div class="lb-title" id="lbTitle"></div>
       <div class="lb-sub" id="lbSub"></div>
@@ -2060,11 +2131,39 @@ img{-webkit-user-drag:none}
     <button type="button" class="btn-primary" id="btnShopClose">닫기</button>
   </section>
 </div>
+<button type="button" class="admin-pill" id="adminPill" hidden aria-label="관리자 모드 끄기">🔑 관리자 ON · 끄기</button>
+
+<div class="admin-pin-veil" id="adminPinVeil" hidden role="dialog" aria-modal="true" aria-labelledby="adminPinTitle">
+  <section class="admin-pin-card" id="adminPinCard">
+    <div class="admin-pin-head">
+      <h2 id="adminPinTitle"><span aria-hidden="true">🔑</span> 관리자 모드</h2>
+      <button type="button" class="admin-pin-x" id="adminPinClose" aria-label="관리자 PIN 입력 닫기">✕</button>
+    </div>
+    <p class="admin-pin-sub" id="adminPinSub" aria-live="polite">PIN 4자리를 입력하세요</p>
+    <div class="admin-pin-dots" id="adminPinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="admin-pin-pad" id="adminPinPad" role="group" aria-label="관리자 PIN 숫자 키패드">
+      <button type="button" class="admin-key" data-pin="1">1</button>
+      <button type="button" class="admin-key" data-pin="2">2</button>
+      <button type="button" class="admin-key" data-pin="3">3</button>
+      <button type="button" class="admin-key" data-pin="4">4</button>
+      <button type="button" class="admin-key" data-pin="5">5</button>
+      <button type="button" class="admin-key" data-pin="6">6</button>
+      <button type="button" class="admin-key" data-pin="7">7</button>
+      <button type="button" class="admin-key" data-pin="8">8</button>
+      <button type="button" class="admin-key" data-pin="9">9</button>
+      <button type="button" class="admin-key fn" data-pin="del" aria-label="지우기">⌫</button>
+      <button type="button" class="admin-key" data-pin="0">0</button>
+      <button type="button" class="admin-key blank" tabindex="-1" aria-hidden="true" disabled></button>
+    </div>
+    <p class="admin-pin-note">미리보기 전용 · 실제 기록은 저장되지 않아요</p>
+  </section>
+</div>
 <script>
 /* ============================================================
-   🍉 과일 머지 v10.0 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   🍉 과일 머지 v10.0.1 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
    v9.9.1 — 📱 Android 뒤로가기(popstate) 가드: 게임 중·오버레이에서 뒤로가기로 앱이 꺼지지 않음
    v10.0 — 🎬 2D 셀 애니 리뉴얼 43장(스마트 1.35x 줌인) · 🌸 여신 화보 전용 · ch_* 9종 3초 LIVE 재생성
+   v10.0.1 — 🔑 비밀 관리자 미리보기 모드(타이틀 3초 5연속 탭 → PIN 2690 · 세션 메모리 전용 · 58장 임시 해금 · 카드 ID 배지 · 저장값 무손상)
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -2585,6 +2684,12 @@ var K8 = {
 var SETS_CLAIMED_KEY = 'fruitmerge.setsClaimed'; // JSON 배열: 수령한 세트 보상 ID (예: ["world","chain_hidden"])
 // ── v9.8: 🔥 챌린지 전용 최고 기록 저장 키 — 새 키 1개만 추가(K 14키 · K8 5키 · setsClaimed 그대로) ──
 var K_CHALLENGE = 'fruitmerge.best.challenge';
+// ── v10.0.1: 🔑 비밀 관리자 미리보기 모드 (세션 메모리 전용 · localStorage 저장 0) ──
+var ADMIN_PIN = '2690';          // 기본 PIN 4자리
+var ADMIN_TAP_NEED = 5;          // 3초 안에 연속 탭 횟수
+var ADMIN_TAP_WINDOW = 3000;     // 연속 탭 인정 시간(ms)
+var ADMIN = { on: false, pinOpen: false, taps: [], pin: '', paused: false, msgTimer: null };
+function adminOn() { return !!ADMIN.on; }
 var CHERRY_WELCOME      = 300;   // 첫 방문 웰컴 앵두(한 번만 · 기존 잔액은 절대 덮어쓰지 않음)
 var CHERRY_WATERMELON   = 30;    // 수박 완성 머지 보상
 var CHERRY_MISSION      = 20;    // 돌발 미션 성공 보상
@@ -2618,6 +2723,7 @@ function sget(k) {
   try { var v = ls.getItem(k); return (v === undefined) ? null : v; } catch (e) { return null; }
 }
 function sset(k, v) {
+  if (ADMIN.on) return;   // v10.0.1: 관리자 모드 중에는 실제 저장값(localStorage)을 절대 쓰지 않는다
   var ls = LS(); if (!ls) return;
   try { ls.setItem(k, String(v)); } catch (e) {}
 }
@@ -4991,6 +5097,7 @@ function milestoneIndex(pts) {
   return -1;
 }
 function isMilestoneUnlocked(pts) {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기 — 메모리 판정만 우회
   return !!(state.milestones && state.milestones[String(pts)]);
 }
 function saveMilestones() {
@@ -7438,7 +7545,9 @@ function initEls() {
     // v8.4: LIVE 2D · ⚔️ 사이버 발키리 디바 · 🏆 세트 도감
     'galFilterSets', 'galSetsPane', 'setList', 'setNotice', 'setFx', 'lbLive', 'lbLivePill', 'lbVideo', 'lbLiveImg',
     // v9.4: 🌈 스테이지 진화 — 스테이지 필 · STAGE UP! 배너
-    'app', 'stageRow', 'stagePill', 'stageCode', 'stageEmoji', 'stageName', 'stageFill', 'stageNext', 'stageBanner', 'stageBannerTxt'];
+    'app', 'stageRow', 'stagePill', 'stageCode', 'stageEmoji', 'stageName', 'stageFill', 'stageNext', 'stageBanner', 'stageBannerTxt',
+    // v10.0.1: 🔑 관리자 미리보기 모드 (배지 · PIN 모달 · 카드 ID)
+    'adminPill', 'galAdminPill', 'lbAdminOff', 'lbAdmId', 'adminPinVeil', 'adminPinCard', 'adminPinDots', 'adminPinSub', 'adminPinClose', 'adminPinPad'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -7926,7 +8035,7 @@ function milestoneUnlocked(m) { return !!(m && (isMilestoneUnlocked(m.pts) || st
 // 내가 얻은 화보 전체를 한 줄로 모은다 (여신 기본 화보 → 앙콜/사이버 UR/MYTHIC/EX → 월드 → 썸머 → 연쇄 히든)
 function collectMyPhotos() {
   var out = [], i;
-  for (i = 0; i < GAL_N; i++) if (state.gallery[i]) out.push({ kind: 'base', idx: i });
+  for (i = 0; i < GAL_N; i++) if (state.gallery[i] || adminOn()) out.push({ kind: 'base', idx: i });
   for (i = 0; i < MILESTONES.length; i++) if (milestoneUnlocked(MILESTONES[i])) out.push({ kind: 'milestone', mIdx: i });
   for (i = 0; i < WORLD_EDITION.length; i++) if (worldUnlocked(WORLD_EDITION[i])) out.push({ kind: 'world', wIdx: i });
   for (i = 0; i < SUMMER_RESORT.length; i++) if (worldUnlocked(SUMMER_RESORT[i])) out.push({ kind: 'summer', sIdx: i });
@@ -7953,7 +8062,7 @@ function collectMyPhotos() {
 // 내 화보 총 개수 (목록 할당 없이 세기만 · HUD/뱃지용)
 function myPhotoCount() {
   var n = 0, i;
-  for (i = 0; i < GAL_N; i++) if (state.gallery[i]) n++;
+  for (i = 0; i < GAL_N; i++) if (state.gallery[i] || adminOn()) n++;
   for (i = 0; i < MILESTONES.length; i++) if (milestoneUnlocked(MILESTONES[i])) n++;
   for (i = 0; i < WORLD_EDITION.length; i++) if (worldUnlocked(WORLD_EDITION[i])) n++;
   for (i = 0; i < SUMMER_RESORT.length; i++) if (worldUnlocked(SUMMER_RESORT[i])) n++;
@@ -8236,6 +8345,11 @@ function renderSlide() {
   if (els.lbGrade) { els.lbGrade.textContent = v.gradeText; els.lbGrade.className = v.gradeCls; }
   if (els.lbCol) els.lbCol.textContent = v.col;
   if (els.lbCond) els.lbCond.textContent = '✓ ' + v.cond;
+  // v10.0.1: 관리자 ON이면 슬라이드 뷰어 하단(meta 줄)에 카드 ID 배지 (예: f_8 · ch_valk · ch_santorini · sg05 · x_10m)
+  if (els.lbAdmId) {
+    if (adminOn()) { els.lbAdmId.textContent = 'ID · ' + cardIdOfView(v); els.lbAdmId.hidden = false; }
+    else { els.lbAdmId.textContent = ''; els.lbAdmId.hidden = true; }
+  }
   if (els.lbTitle) els.lbTitle.textContent = v.title;
   if (els.lbSub) els.lbSub.textContent = v.sub;
   if (els.lbCounter) els.lbCounter.textContent = (pos + 1) + ' / ' + n;
@@ -8460,6 +8574,7 @@ function openSlideViewer(list, pos, opts) {
   slideDrag.active = false; slideDrag.moved = false;
   stopSlideAuto();
   if (els.lightbox) els.lightbox.hidden = false;
+  adminSyncUI();   // v10.0.1: 뷰어가 열리면 화면 상단 배지는 뷰어 상단 🔑 버튼으로
   renderSlide();
   animateSlide(0);
   scrollActiveThumb();
@@ -8473,7 +8588,7 @@ function saveGallery() {
 }
 function galleryCount() {
   var n = 0;
-  for (var i = 0; i < GAL_N; i++) if (state.gallery[i]) n++;
+  for (var i = 0; i < GAL_N; i++) if (state.gallery[i] || adminOn()) n++;
   return n;
 }
 function nextGalleryIndex() {
@@ -8600,7 +8715,7 @@ function masterCardHtml(pts) {
   var aria = (kindLabel ? kindLabel + ' ' : '') + mc.title + ' ' + mc.enTitle + (mcu ? ' 앙콜 카드 크게 보기' : ' ' + fmt(mc.pts) + '점 해금');
   return '<button type="button" class="mc' + (variant ? ' ' + variant : '') + (mcu ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
     '<img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
-    urTag +
+    urTag + adminIdSpan(adminIdOfFile(mc.img)) +
     '<span class="mc-lock" aria-hidden="true">🔒</span>' +
     '<span class="mc-pts">' + (mcu ? fmt(mc.pts) + ' ✓' : fmt(mc.pts) + '점') + '</span></button>';
 }
@@ -8614,7 +8729,7 @@ function exBannerHtml() {
   return '<button type="button" class="ex-banner' + (un ? ' on' : ' locked') + '" data-encore="' + idx + '" aria-label="' + aria + '">' +
     '<span class="ex-photo"><img src="' + mc.img + '" alt="' + mc.enTitle + '" draggable="false">' +
     '<span class="ex-veil" aria-hidden="true"></span>' +
-    '<span class="ex-lock" aria-hidden="true">🔒</span></span>' +
+    '<span class="ex-lock" aria-hidden="true">🔒</span>' + adminIdSpan(adminIdOfFile(mc.img)) + '</span>' +
     '<span class="ex-meta">' +
       '<span class="ex-tag">🌑 EX 히든 · ' + fmt(mc.pts) + '점</span>' +
       '<span class="ex-name">' + mc.title + '</span>' +
@@ -8625,6 +8740,7 @@ function exBannerHtml() {
 // ── v7.3+: 🌍 월드 에디션 · 🏖️ 썸머 리조트 (기존 저장 키만으로 해금 판정) ──
 function worldUnlocked(w) {
   if (!w) return false;
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   // v9.8: 🇨🇳 상하이 크림슨 치파오 — 3판 플레이 또는 최고 50,000점 이상(클래식/타임어택 최고 포함)이면 해금
   if (w.key === 'qipao') return state.totalPlays >= w.need || state.best >= 50000 || state.bestTA >= 50000;
   if (w.cond === 'plays') return state.totalPlays >= w.need;
@@ -8642,6 +8758,7 @@ function worldCardHtml(w, idx) {
     return '<button type="button" class="world-card ' + w.kind + ' on" data-world="' + keyAttr + '" aria-label="' + full + ' ' + badge + ' 크게 보기">' +
       '<span class="world-badge">' + badge + '</span>' +
       '<img class="world-img" src="' + w.img + '" alt="' + full + '" draggable="false">' +
+      adminIdSpan(adminIdOfFile(w.img)) +
       '<span class="world-view">크게 보기</span>' +
       '<span class="world-meta"><span class="world-name">' + escHtml(full) + '</span>' +
       '<span class="world-cond ok">✓ ' + w.condTxt + ' 달성</span></span></button>';
@@ -8649,6 +8766,7 @@ function worldCardHtml(w, idx) {
   return '<div class="world-card ' + w.kind + ' locked" data-world-locked="' + keyAttr + '" role="img" aria-label="' + full + ' 잠금 · ' + w.condTxt + ' 달성 시 해금">' +
     '<span class="world-badge">' + badge + '</span>' +
     '<img class="world-img" src="' + w.img + '" alt="" aria-hidden="true" draggable="false">' +
+    adminIdSpan(adminIdOfFile(w.img)) +
     '<span class="world-lock" aria-hidden="true">🔒</span>' +
     '<span class="world-meta"><span class="world-name">' + escHtml(full) + '</span>' +
     '<span class="world-cond">🔒 ' + w.condTxt + '</span></span></div>';
@@ -8740,6 +8858,7 @@ function saveChainGallery() {
 }
 function chainGalleryUnlocked(def) {
   if (!def) return false;
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   return !!(state.chainGallery && state.chainGallery[def.key]);
 }
 function chainGalleryCount() {
@@ -8755,6 +8874,7 @@ function chainCardHtml(c, idx) {
     return '<button type="button" class="chain-card ' + c.cls + ' on" data-chain="' + idx + '" aria-label="' + full + ' ' + c.badge + ' 크게 보기">' +
       '<span class="chain-badge">' + c.badge + '</span>' +
       '<img class="chain-img" src="' + c.img + '" alt="' + full + '" draggable="false">' + liveTag +
+      adminIdSpan(adminIdOfFile(c.img)) +
       '<span class="chain-view">크게 보기</span>' +
       '<span class="chain-meta"><span class="chain-name">' + escHtml(full) + '</span>' +
       '<span class="chain-cond ok">✓ ' + c.okTxt + '</span></span></button>';
@@ -8762,6 +8882,7 @@ function chainCardHtml(c, idx) {
   return '<div class="chain-card ' + c.cls + ' locked" data-chain-locked="' + idx + '" role="img" aria-label="연쇄 히든 화보 잠금 · ' + c.hint + '">' +
     '<span class="chain-badge">' + c.badge + '</span>' +
     '<img class="chain-img" src="' + c.img + '" alt="" aria-hidden="true" draggable="false">' + liveTag +
+    adminIdSpan(adminIdOfFile(c.img)) +
     '<span class="chain-lock" aria-hidden="true">🔒</span>' +
     '<span class="chain-meta"><span class="chain-name">???</span>' +
     '<span class="chain-cond">🔒 ' + c.hint + '</span></span></div>';
@@ -8947,6 +9068,16 @@ function cyberUrCount() {
 // 세트별 현재 진행 (완성한 개수 / 필요한 개수)
 function setProgress(def) {
   if (!def) return { have: 0, need: 1 };
+  // v10.0.1: 관리자 미리보기 — 모든 세트를 완성으로 표시(메모리 판정만 · 저장 안 됨)
+  if (adminOn()) {
+    var admNeed = 1;
+    if (def.id === 'idol_base') admNeed = GAL_N;
+    else if (def.id === 'cyber_ur') admNeed = CYBER_UR_PTS.length;
+    else if (def.id === 'world') admNeed = WORLD_EDITION.length;
+    else if (def.id === 'summer') admNeed = SUMMER_RESORT.length;
+    else if (def.id === 'chain_hidden') admNeed = CHAIN_GALLERY.length;
+    return { have: admNeed, need: admNeed };
+  }
   if (def.id === 'idol_base') return { have: galleryCount(), need: GAL_N };
   if (def.id === 'cyber_ur') return { have: cyberUrCount(), need: CYBER_UR_PTS.length };
   if (def.id === 'world') {
@@ -8977,6 +9108,7 @@ function setsCompletedCount() {
 }
 // ⚔️ 사이버 발키리 디바 해금: 연쇄 히든 세트 보상 수령 OR 20연쇄 달성 (현재 연쇄 포함)
 function valkUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (setClaimed('chain_hidden')) return true;
   if (state.valkChain20) return true;
   if (state.chainCount >= VALK_CHAIN_AT) return true;
@@ -8988,6 +9120,7 @@ function valkCutDef(cutName) {
 }
 // v9.0: 🐇 클래식 바니 무대 디바 해금: 20연쇄(valkChain20/chainCount, 기존 ch20 재사용) OR 🏆 세트 도감 3세트 보상 수령 (기존 setsClaimed 재사용 · 새 저장 키 없음)
 function bunnyUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.valkChain20) return true;
   if (state.chainCount >= VALK_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= BUNNY_SETS_AT) return true;
@@ -9012,6 +9145,7 @@ function checkBunnyUnlock(cutName) {
 }
 // v9.1: 🌅 산토리니 석양 테라스 해금: 25연쇄(santoriniChain25 / chainCount>=25 · 'ch25') OR 🏆 세트 도감 4세트 보상 수령 (기존 chainGallery/setsClaimed 재사용 · 새 저장 키 없음)
 function santoriniUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.santoriniChain25) return true;
   if (state.chainCount >= SANTORINI_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= SANTORINI_SETS_AT) return true;
@@ -9068,6 +9202,7 @@ function checkValkChainUnlock() {
 }
 // v9.2: 🏖️ 스카이블루 래쉬가드 디바 해금: 18연쇄(rashguardChain18 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 2세트 보상 수령 OR 최고 150,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function rashguardUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.rashguardChain18 || state.valkChain20 || state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 18연쇄 이상 저장값이면 모두 18연쇄도 넘긴 것
   if (state.chainCount >= RASHGUARD_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= RASHGUARD_SETS_AT) return true;
@@ -9108,6 +9243,7 @@ function checkRashguardChainUnlock() {
 }
 // v9.2: 💦 풀사이드 썸머 퀸 해금: 22연쇄(poolChain22 · 더 높은 연쇄 저장값 포함) OR 🏆 세트 도감 3세트 보상 수령 OR 최고 300,000점
 function poolUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.poolChain22 || state.santoriniChain25 || state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 22연쇄 이상 저장값이면 모두 22연쇄도 넘긴 것
   if (state.chainCount >= POOL_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= POOL_SETS_AT) return true;
@@ -9148,6 +9284,7 @@ function checkPoolChainUnlock() {
 }
 // v9.2: 🎤 앙코르 블랙 테니스 UR 해금: 30연쇄(encoreChain30) OR 🏆 세트 도감 5세트 보상 수령 OR 최고 500,000점
 function encoreUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.encoreChain30 || state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 35연쇄 이상 저장값이면 30연쇄도 넘긴 것
   if (state.chainCount >= ENCORE_STAGE_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= ENCORE_STAGE_SETS_AT) return true;
@@ -9188,6 +9325,7 @@ function checkEncoreChainUnlock() {
 }
 // v9.3: 💜 퍼플 네온 퀸 UR 해금: 35연쇄(purpleChain35 · 'ch35') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 800,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function purpleUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.purpleChain35 || state.maidTeaChain38 || state.maidParlorChain40) return true;   // 38·40연쇄 저장값이면 35연쇄도 넘긴 것
   if (state.chainCount >= PURPLE_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= PURPLE_SETS_AT) return true;
@@ -9228,6 +9366,7 @@ function checkPurpleChainUnlock() {
 }
 // v9.6: ☕ 티 살롱 메이드 UR 해금: 38연쇄(maidTeaChain38 · 더 높은 연쇄 저장값 포함 · 'ch38') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 1,000,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function maidTeaUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.maidTeaChain38 || state.maidParlorChain40) return true;
   if (state.chainCount >= MAID_TEA_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= MAID_TEA_SETS_AT) return true;
@@ -9268,6 +9407,7 @@ function checkMaidTeaChainUnlock() {
 }
 // v9.6: 🕯️ 앤틱 팔러 메이드 UR 해금: 40연쇄(maidParlorChain40 · 'ch40') OR 🏆 세트 도감 5세트 보상 수령 OR 최고 1,200,000점 (기존 chainGallery/setsClaimed/best 재사용 · 새 저장 키 없음)
 function maidParlorUnlocked() {
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (state.maidParlorChain40) return true;
   if (state.chainCount >= MAID_PARLOR_CHAIN_AT) return true;
   if (state.setsClaimed && state.setsClaimed.length >= MAID_PARLOR_SETS_AT) return true;
@@ -9408,6 +9548,7 @@ function specCardHtml(card, un, kind, viewHtml, lockHint) {
     return '<button type="button" class="spec-card ' + card.cls + '-card' + (card.wide ? ' wide' : '') + ' on" data-' + kind + '="1" aria-label="' + card.title + ' ' + card.badge + ' 크게 보기">' +
       '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
       '<img class="spec-img" src="' + card.img + '" alt="' + card.title + '" draggable="false">' +
+      adminIdSpan(adminIdOfFile(card.img)) +
       '<span class="spec-view">보기</span>' +
       '<span class="spec-meta"><span class="spec-name">' + card.title + '</span>' +
       '<span class="spec-cond ok">✓ ' + card.okTxt + '</span></span></button>';
@@ -9415,6 +9556,7 @@ function specCardHtml(card, un, kind, viewHtml, lockHint) {
   return '<div class="spec-card ' + card.cls + '-card' + (card.wide ? ' wide' : '') + ' locked" data-' + kind + '-locked="1" role="img" aria-label="' + card.title + ' 잠금 · ' + lockHint + '">' +
     '<span class="spec-badge">' + card.badge + '</span>' + liveTag +
     '<img class="spec-img" src="' + card.img + '" alt="" aria-hidden="true" draggable="false">' +
+    adminIdSpan(adminIdOfFile(card.img)) +
     '<span class="spec-lock" aria-hidden="true">🔒</span>' +
     '<span class="spec-meta"><span class="spec-name">???</span>' +
     '<span class="spec-cond">🔒 ' + lockHint + '</span></span></div>';
@@ -9458,6 +9600,7 @@ function maidParlorCardHtml() {
 // ── v9.9: ✨ 소프트 글래머 UR 15종 — 해금 판정 · 카드 · 섹션 · 프리뷰 ──
 function sgUnlocked(c) {
   if (!c) return false;
+  if (adminOn()) return true;   // v10.0.1: 관리자 미리보기
   if (c.cond === 'plays') return state.totalPlays >= c.need;
   if (c.cond === 'best') return state.best >= c.need || state.score >= c.need;
   return false;
@@ -9484,6 +9627,7 @@ function sgCardHtml(c, idx) {
     return '<button type="button" class="sg-card' + kindCls + ' on" data-sg="' + idx + '" aria-label="' + escHtml(full) + ' ' + c.badge + ' 크게 보기">' +
       '<span class="sg-badge">' + c.badge + '</span>' + tag +
       '<img class="sg-img" src="' + img + '" alt="' + escHtml(full) + '" draggable="false">' +
+      adminIdSpan(c.key) +
       '<span class="sg-view">보기</span>' +
       '<span class="sg-meta"><span class="sg-name">' + escHtml(c.title) + '</span>' +
       '<span class="sg-cond ok">✓ ' + c.condTxt + '</span></span></button>';
@@ -9491,6 +9635,7 @@ function sgCardHtml(c, idx) {
   return '<div class="sg-card' + kindCls + ' locked" data-sg-locked="' + idx + '" role="img" aria-label="' + escHtml(full) + ' 잠금 · ' + c.condTxt + ' 해금">' +
     '<span class="sg-badge">' + c.badge + '</span>' + tag +
     '<img class="sg-img" src="' + img + '" alt="" aria-hidden="true" draggable="false">' +
+    adminIdSpan(c.key) +
     '<span class="sg-lock" aria-hidden="true">🔒</span>' +
     '<span class="sg-meta"><span class="sg-name">???</span>' +
     '<span class="sg-cond">🔒 ' + c.condTxt + ' 해금</span></span></div>';
@@ -9911,10 +10056,11 @@ function renderGalGrid() {
   var h = '';
   for (var i = 0; i < GAL_N; i++) {
     var g = galItem(i);
-    if (state.gallery[i]) {
+    if (state.gallery[i] || adminOn()) {
       h += '<button type="button" class="gal-card ' + g.cls + '" data-gal="' + i + '" aria-label="' + g.title + ' ' + g.grade + ' 화보 크게 보기">' +
         '<span class="grade-badge ' + g.cls + '">' + g.grade + '</span>' +
         '<img class="gal-img" src="' + g.img + '" alt="' + g.title + '" draggable="false">' +
+        adminIdSpan(adminIdOfFile(g.img)) +
         '<span class="gal-view">크게 보기</span>' +
         '<span class="gal-meta"><span class="gal-title">' + g.title + '</span>' +
         '<span class="gal-pts">' + fmt(g.pts) + '점 달성 ✓</span></span></button>';
@@ -9922,6 +10068,7 @@ function renderGalGrid() {
       h += '<div class="gal-card locked ' + g.cls + '" data-locked="' + i + '">' +
         '<span class="grade-badge ' + g.cls + '">' + g.grade + '</span>' +
         '<img class="gal-img" src="' + g.img + '" alt="" aria-hidden="true" draggable="false">' +
+        adminIdSpan(adminIdOfFile(g.img)) +
         '<span class="gal-lock" aria-hidden="true">🔒</span>' +
         '<span class="gal-meta"><span class="gal-title">???</span>' +
         '<span class="gal-pts">' + fmt(g.pts) + '점 달성 시 해금</span></span></div>';
@@ -9947,6 +10094,7 @@ function renderMinePane(list) {
       '<span class="gmc-no">' + (i + 1) + '</span>' +
       (v.live ? '<span class="live-badge gmc-live" aria-label="LIVE 2D 움직이는 화보"><i></i>LIVE</span>' : '') +
       '<img class="gmc-img" src="' + v.img + '" alt="' + escHtml(v.title) + '" draggable="false">' +
+      adminIdSpan(cardIdOfView(v)) +
       '<span class="gmc-meta"><span class="gmc-title">' + escHtml(v.title) + '</span>' +
       '<span class="gmc-sub">' + v.col + ' · ✓ ' + v.cond + '</span></span></button>';
   }
@@ -10086,7 +10234,7 @@ function closeGallery(fromPop) {
 }
 
 function openLightbox(idx) {
-  if (idx < 0 || idx >= GAL_N || !state.gallery[idx]) return false;
+  if (idx < 0 || idx >= GAL_N || !(state.gallery[idx] || adminOn())) return false;
   var list = collectMyPhotos();
   var pos = -1;
   for (var i = 0; i < list.length; i++) if (list[i].kind === 'base' && list[i].idx === idx) { pos = i; break; }
@@ -10107,6 +10255,7 @@ function closeLightbox(fromPop) {
   state.lightboxPos = -1;
   state.lightboxList = [];
   if (els.lightbox) els.lightbox.hidden = true;
+  adminSyncUI();   // v10.0.1
   if (!fromPop) fmHistBack();  // v9.9.1: UI(✕ · 닫기 · 배경 · Esc)로 닫으면 쌓은 칸 걷어내기
   sndUi();
 }
@@ -10280,6 +10429,8 @@ function hasFetch() {
 
 // 자기 백엔드의 상대경로 api/... 만 부른다. 실패·타임아웃(8초)이면 조용히 null/거절로 끝난다.
 function apiJSON(path, opts) {
+  // v10.0.1: 관리자 모드 중에는 서버 저장(POST 등 쓰기 요청)을 보내지 않는다 — 조회(GET)만 허용
+  if (ADMIN.on && opts && opts.method && String(opts.method).toUpperCase() !== 'GET') return null;
   if (!hasFetch()) return null;
   if (typeof Promise === 'undefined') return null;
   var req = null;
@@ -11253,6 +11404,7 @@ function fmBackFromOver() {
 function fmOnPopState() {
   if (fmSkipPop > 0) { fmSkipPop--; return; }   // 우리가 부른 history.back() 결과 — 이미 닫았음
   if (fmStack.length) fmStack.pop();
+  if (ADMIN.pinOpen) { closeAdminPin(true); return; }   // v10.0.1: 뒤로가기 = 관리자 PIN 모달만 닫기
   if (state.lightbox) { closeLightbox(true); return; }
   if (state.shopOpen) { closeShop(true); return; }
   if (state.rankOpen) { closeRank(true); return; }
@@ -11288,6 +11440,7 @@ function openModal(name) {
   state.paused = (name !== 'over');
   if (name !== 'over' && state.smashArmed) state.smashArmed = false;
   flushHud(true);
+  adminSyncUI();   // v10.0.1: 갤러리 헤더 🔑 배지 ↔ 화면 상단 🔑 배지 전환
 }
 function hideOverlays() {
   if (els.overlay) els.overlay.hidden = true;
@@ -11305,6 +11458,7 @@ function hideOverlays() {
   state.lightbox = false; state.lightboxIdx = -1; state.lightboxPos = -1; state.lightboxList = [];
   state.modal = null;
   state.paused = false;
+  adminSyncUI();   // v10.0.1
 }
 
 function fillOverModal() {
@@ -11458,6 +11612,14 @@ function onPointerCancel(e) {
 }
 function onKeyDown(e) {
   if (!e) return;
+  // v10.0.1: 🔑 관리자 PIN 모달이 열려 있으면 숫자·백스페이스·Esc만 처리
+  if (ADMIN.pinOpen) {
+    var apk = e.key;
+    if (apk === 'Escape' || apk === 'Esc') { if (e.preventDefault) e.preventDefault(); closeAdminPin(false); return; }
+    if (apk === 'Backspace') { if (e.preventDefault) e.preventDefault(); adminPinDel(); return; }
+    if (apk && apk.length === 1 && apk >= '0' && apk <= '9') { if (e.preventDefault) e.preventDefault(); adminPinDigit(apk); return; }
+    return;
+  }
   // v8.3: 슬라이드 감상 중에는 ←/→ 이전·다음, Esc 닫기
   if (state.lightbox) {
     var kl = e.key;
@@ -11664,6 +11826,210 @@ function bindEvents() {
   if (typeof ResizeObserver !== 'undefined' && els.stage) {
     try { new ResizeObserver(function () { resize(); }).observe(els.stage); } catch (e) {}
   }
+  adminBindEvents();   // v10.0.1: 🔑 관리자 모드 — 타이틀 5연속 탭 · PIN 키패드 · 배지 끄기
+}
+
+// ══════════════════════ v10.0.1: 🔑 관리자 미리보기 모드 (Admin Mode · 세션 메모리 전용) ══════════════════════
+// 진입: 상단 타이틀/로고(과일 머지) 3초 안에 5회 연속 탭 → PIN 모달 → PIN 2690
+// 보안: 관리자 상태는 localStorage·sessionStorage 어디에도 저장하지 않는다(새로고침·앱 종료 → 자동 OFF)
+// ON:   58장 전체 임시 해금(해금 판정 함수만 메모리로 우회) · 🔑 배지 · 카드 ID 배지 · LIVE 재생 전부 가능
+// 무손상: 관리자 ON 동안 sset(localStorage) · apiJSON 쓰기(POST) 를 전부 막고, OFF 시 저장값에서 메모리 상태를 되돌린다
+function adminIdOfFile(img) {
+  var m = String(img || '').match(/^assets\/([^\/]+?)\.[a-z0-9]+$/i);
+  return m ? m[1] : '';
+}
+function cardIdOfView(v) {
+  if (!v) return '';
+  if (v.key && String(v.key).indexOf('sg:') === 0) return String(v.key).slice(3);
+  var id = adminIdOfFile(v.img);
+  return id || String(v.key || '');
+}
+function adminIdSpan(id) {
+  if (!adminOn() || !id) return '';
+  return '<span class="adm-id">' + escHtml(id) + '</span>';
+}
+function adminPinDots() {
+  if (!els.adminPinDots) return;
+  var h = '';
+  for (var i = 0; i < 4; i++) h += '<i' + (i < ADMIN.pin.length ? ' class="on"' : '') + '></i>';
+  els.adminPinDots.innerHTML = h;
+}
+function adminPinMsg(txt, kind) {
+  if (!els.adminPinSub) return;
+  els.adminPinSub.textContent = txt;
+  if (els.adminPinSub.setAttribute) els.adminPinSub.setAttribute('data-kind', kind || '');
+}
+// 타이틀 5연속 탭(3초 안) 카운트 — 일반 플레이에는 아무 영향 없음
+function adminTapTitle() {
+  var now = (new Date()).getTime();
+  ADMIN.taps.push(now);
+  while (ADMIN.taps.length && now - ADMIN.taps[0] > ADMIN_TAP_WINDOW) ADMIN.taps.shift();
+  if (ADMIN.taps.length >= ADMIN_TAP_NEED) {
+    ADMIN.taps.length = 0;
+    if (!ADMIN.on) openAdminPin();
+  }
+  return ADMIN.pinOpen;
+}
+function openAdminPin() {
+  if (ADMIN.pinOpen) return false;
+  ADMIN.pinOpen = true;
+  ADMIN.pin = '';
+  ADMIN.taps.length = 0;
+  ADMIN.paused = (state.phase === 'playing' && !state.modal && !state.rankOpen && !state.shopOpen);
+  if (ADMIN.paused) state.paused = true;
+  if (els.adminPinVeil) els.adminPinVeil.hidden = false;
+  if (els.adminPinCard) els.adminPinCard.classList.remove('shake');
+  adminPinDots();
+  adminPinMsg('PIN 4자리를 입력하세요', '');
+  sndUi();
+  fmPushTok('adminpin');
+  return true;
+}
+function closeAdminPin(fromPop) {
+  if (!ADMIN.pinOpen) return false;
+  ADMIN.pinOpen = false;
+  ADMIN.pin = '';
+  if (ADMIN.msgTimer) { try { clearTimeout(ADMIN.msgTimer); } catch (e) {} ADMIN.msgTimer = null; }
+  if (els.adminPinVeil) els.adminPinVeil.hidden = true;
+  if (els.adminPinCard) els.adminPinCard.classList.remove('shake');
+  if (ADMIN.paused) {
+    ADMIN.paused = false;
+    if (state.phase === 'playing' && !state.modal && !state.rankOpen && !state.shopOpen) state.paused = false;
+  }
+  if (!fromPop) fmHistBack();
+  sndUi();
+  return true;
+}
+function adminPinWrong() {
+  ADMIN.pin = '';
+  adminPinDots();
+  adminPinMsg('PIN이 맞지 않아요 · 다시 입력하세요', 'err');
+  if (els.adminPinCard) {
+    els.adminPinCard.classList.remove('shake');
+    try { void els.adminPinCard.offsetWidth; } catch (e) {}
+    els.adminPinCard.classList.add('shake');
+  }
+  buzz([25, 40, 25]);
+  if (ADMIN.msgTimer) { try { clearTimeout(ADMIN.msgTimer); } catch (e) {} }
+  ADMIN.msgTimer = setTimeout(function () {
+    ADMIN.msgTimer = null;
+    if (ADMIN.pinOpen && ADMIN.pin.length === 0) adminPinMsg('PIN 4자리를 입력하세요', '');
+  }, 1500);
+}
+function adminPinDigit(d) {
+  if (!ADMIN.pinOpen) return false;
+  d = String(d);
+  if (!/^[0-9]$/.test(d) || ADMIN.pin.length >= 4) return false;
+  ADMIN.pin += d;
+  adminPinDots();
+  if (ADMIN.pin.length === 4) {
+    if (ADMIN.pin === ADMIN_PIN) {
+      closeAdminPin(false);
+      adminSet(true);
+    } else {
+      adminPinWrong();
+    }
+  }
+  return true;
+}
+function adminPinDel() {
+  if (!ADMIN.pinOpen) return false;
+  ADMIN.pin = ADMIN.pin.slice(0, Math.max(0, ADMIN.pin.length - 1));
+  adminPinDots();
+  return true;
+}
+// 🔑 배지 위치: 화면 상단(일반) ↔ 갤러리 헤더(갤러리 열림) ↔ 뷰어 상단(라이트박스)
+function adminSyncUI() {
+  var on = !!ADMIN.on;
+  var inGal = (state.modal === 'gallery');
+  var inLb = !!state.lightbox;
+  if (els.adminPill) els.adminPill.hidden = !on || inGal || inLb;
+  if (els.galAdminPill) els.galAdminPill.hidden = !on || !inGal || inLb;
+  if (els.lbAdminOff) els.lbAdminOff.hidden = !on;
+  return on;
+}
+// 관리자 OFF → 관리자 ON 동안 메모리에서만 바뀐 기록·해금 상태를 실제 저장값으로 되돌린다(저장값은 애초에 쓰지 않음)
+function adminRestoreFromStore() {
+  var keepMode = state.mode, keepPhase = state.phase;
+  try { loadSaved(); } catch (e) {}
+  if (keepPhase === 'playing' || keepPhase === 'over') state.mode = keepMode;
+}
+// 뷰어가 열린 채 ON/OFF 되면 실제 해금 목록으로 슬라이드 목록을 다시 맞춘다(보던 화보가 잠기면 뷰어만 닫음)
+function adminResyncLightbox() {
+  if (!state.lightbox) return;
+  var cur = (state.lightboxList || [])[state.lightboxPos];
+  var cv = cur ? slideItemView(cur) : null;
+  var ck = cv ? cv.key : '';
+  var list = collectMyPhotos();
+  var pos = -1;
+  for (var i = 0; i < list.length; i++) {
+    var v = slideItemView(list[i]);
+    if (v && v.key === ck) { pos = i; break; }
+  }
+  if (pos < 0) { closeLightbox(); return; }
+  state.lightboxList = list.slice();
+  state.lightboxPos = pos;
+  state.lightboxIdx = (list[pos] && list[pos].kind === 'base') ? list[pos].idx : -1;
+  renderSlide();
+}
+function adminSet(on) {
+  on = !!on;
+  if (ADMIN.on === on) return false;
+  ADMIN.on = on;
+  ADMIN.taps.length = 0;
+  try { if (typeof document !== 'undefined' && document.body && document.body.classList) document.body.classList.toggle('admin-on', on); } catch (e) {}
+  if (!on) adminRestoreFromStore();
+  if (state.lightbox) adminResyncLightbox();
+  adminSyncUI();
+  // 갤러리가 열려 있으면 보이는 탭 + 숨은 탭(전체 도감 · 세트)까지 전부 다시 그려 ID 배지를 지우거나 붙인다
+  if (state.modal === 'gallery') {
+    renderGallery();
+    renderMasterRow();
+    renderGalGrid();
+    renderSetsPane();
+  }
+  try { updateGalleryHud(false); } catch (e) {}
+  try { updateStartGalleryBadge(); } catch (e) {}
+  try { flushHud(true); } catch (e) {}
+  try { showToast(on ? '🔑 관리자 모드 ON · 58장 미리보기(저장 안 됨)' : '🔓 관리자 모드 OFF · 일반 화면으로 복귀'); } catch (e) {}
+  buzz(on ? [15, 30, 15] : [10]);
+  return true;
+}
+function adminBindEvents() {
+  // 타이틀/로고 5연속 탭: 상단 HUD 타이틀(h1) · 로고(img) · 시작 화면 타이틀(h2)
+  try {
+    if (typeof document !== 'undefined' && document.querySelectorAll) {
+      var tt = document.querySelectorAll('.brand-title, .brand-mark, #startTitle');
+      for (var i = 0; i < tt.length; i++) {
+        (function (el) {
+          if (el && el.addEventListener) el.addEventListener('click', function () { adminTapTitle(); });
+        })(tt[i]);
+      }
+    }
+  } catch (e) {}
+  onClick(els.adminPill, function () { adminSet(false); });
+  onClick(els.galAdminPill, function () { adminSet(false); });
+  onClick(els.lbAdminOff, function () { adminSet(false); });
+  onClick(els.adminPinClose, function () { closeAdminPin(false); });
+  if (els.adminPinPad && els.adminPinPad.addEventListener) {
+    els.adminPinPad.addEventListener('click', function (e) {
+      var t = e && e.target;
+      while (t && t !== els.adminPinPad) {
+        if (t.dataset && t.dataset.pin !== undefined) {
+          var k = String(t.dataset.pin);
+          if (k === 'del') adminPinDel();
+          else if (/^[0-9]$/.test(k)) adminPinDigit(k);
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+  }
+  if (els.adminPinVeil && els.adminPinVeil.addEventListener) {
+    els.adminPinVeil.addEventListener('click', function (e) {
+      if (e && e.target === els.adminPinVeil) closeAdminPin(false);
+    });
+  }
 }
 
 // ────────────────────────── 메인 루프 ──────────────────────────
@@ -11771,6 +12137,11 @@ if (typeof window !== 'undefined') {
       STAGE_SLASH_PREFS: STAGE_SLASH_PREFS
     },
     state: state,
+    admin: {
+      isOn: adminOn, set: adminSet, openPin: openAdminPin, closePin: closeAdminPin, pinDigit: adminPinDigit, pinDel: adminPinDel,
+      tapTitle: adminTapTitle, cardIdOfView: cardIdOfView, idOfFile: adminIdOfFile, syncUI: adminSyncUI,
+      pin: ADMIN_PIN, tapNeed: ADMIN_TAP_NEED, tapWindow: ADMIN_TAP_WINDOW, state: ADMIN
+    },
     fx: { particles: particles, floats: floats, rings: rings, popCards: popCards },
     api: {
       update: update,

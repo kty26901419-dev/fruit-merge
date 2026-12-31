@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3E2C3">
 <title>과일 머지</title>
 <style>
-/* 🍉 과일 머지 v9.9 (✨ 소프트 글래머 UR 15종 — 1기 8종 ALL LIVE + 2기 7종(5 LIVE · 정적 UR 2) · 최고 점수 사다리 해금 · LIVE 13 + UR 2 · 🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
+/* 🍉 과일 머지 v10.0 (🎬 2D 셀 애니 리뉴얼 43장 + 스마트 1.35x 줌인 · 🌸 여신 화보 전용(남성 캐릭터 화보 제거) · ✨ 소프트 글래머 UR 15종 — 1기 8종 ALL LIVE + 2기 7종(5 LIVE · 정적 UR 2) · 최고 점수 사다리 해금 · LIVE 13 + UR 2 · 🔥 하드코어 챌린지 모드 — 60초 상한 · 아이템 제한 · 앵두 ×1.5 · 🇨🇳 치파오 해금 완화 · 👑 여신 R~UR 10장 마스터 바디 2.5D 리마스터 — f_1~f_10 전면 교체 · ☕ 티 살롱 메이드 UR · 🕯️ 앤틱 팔러 메이드 UR — 2.5D 반실사 정적 고해상도 UR 2종 · 👑 스페셜 · 마스터 쇼케이스 9종 · 🔥 화보 파바방 3종 풀콤보 · 🌈 점수별 8단계 스테이지 진화 · STAGE UP! · 스테이지별 머지 버스트) — 과일 상자(game)의 own-look
    이 화면이 될 수 있는 것 셋:
    ① 햇살 드는 시장의 나무 과일 상자(옆판+크림 종이 안감, 과일 스티커와 못머리)
    ② 가게 앞 손글씨 가격 팻말이 꽂힌 철제 과일 진열대
@@ -319,23 +319,7 @@ img{-webkit-user-drag:none}
 
 .ov-galnext{font-size:12.5px; font-weight:800; color:#8A6440; margin:-6px 0 12px}
 
-/* ── v4: 2D K-POP 아이돌 화보(여신/남신) · 등급 프레임 R/SR/SSR/UR ── */
-.theme-row{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px}
-.theme-btn{min-height:46px; padding:6px 4px; border-radius:15px; background:#FFF9EC; border:2px solid #D9C7A8;
-  color:#6B4A2E; box-shadow:0 3px 0 rgba(170,125,76,.22); font-family:Jua,Pretendard,sans-serif; font-size:16px; line-height:1.15;
-  display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap;
-  transition:transform .07s, box-shadow .07s, background .12s, border-color .12s}
-.theme-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(170,125,76,.22)}
-.theme-btn.on{background:#FFE9F0; border-color:#E58BA0; color:#B02A44; box-shadow:0 3px 0 #E58BA0}
-.theme-btn[data-theme="male"].on{background:#E6F0FF; border-color:#6E9BE8; color:#1F4B99; box-shadow:0 3px 0 #9BB9EE}
-.gal-tabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:3px; margin:0 0 8px; border-radius:15px;
-  background:#F3DFBF; border:1.5px solid #D9B27C; box-shadow:inset 0 1px 2px rgba(120,70,30,.12)}
-.gal-tab{height:40px; border-radius:11px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8A6440;
-  display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; transition:background .15s, color .15s, box-shadow .15s}
-.gal-tab.on{background:#FFF8EA; color:#B4431E; box-shadow:0 2px 0 #D9A567, 0 0 0 1px #D9A567}
-.gal-tab#galTabMale.on{color:#1F4B99}
-.gal-tab:active{transform:scale(.97)}
-
+/* ── v4: 2D K-POP 아이돌 화보(여신) · 등급 프레임 R/SR/SSR/UR ── */
 .grade-badge{display:inline-flex; align-items:center; justify-content:center; height:20px; min-width:26px; padding:0 7px;
   border-radius:999px; font-family:Barlow Condensed,Pretendard,sans-serif; font-weight:800; font-size:12.5px; letter-spacing:.05em;
   line-height:1; color:#fff; white-space:nowrap; text-shadow:0 1px 0 rgba(0,0,0,.18);
@@ -1248,7 +1232,6 @@ img{-webkit-user-drag:none}
 
 /* 🏆 세트 도감 탭 */
 .gal-filter-tab#galFilterSets.on{color:#7A3B00; background:linear-gradient(180deg,#FFF6D8,#FFE3A6); box-shadow:0 2px 0 #D9A567, 0 0 0 1px #D9A567}
-.gal-tabs[hidden]{display:none}
 .gal-sets-pane{position:relative; min-width:0}
 .gal-sets-pane[hidden]{display:none}
 .set-notice{margin:0 0 8px; padding:8px 10px; border-radius:13px; background:linear-gradient(90deg,#FFF3C4,#FFE0F0); border:1.5px solid #F2B84B;
@@ -1858,11 +1841,6 @@ img{-webkit-user-drag:none}
     <p class="start-tagline">몽글몽글 과일을 쏙쏙 합쳐<br>수박을 만들어 보세요!</p>
     <div class="start-pills" aria-hidden="true"><span>🍉 수박 만들기</span><span>🌈 특수 과일</span><span>🎯 돌발 미션</span><span>⚡ ×10 갓모드</span><span>🔥 연쇄 CRIT</span></div>
     <p class="start-chain-tip">🔥 <b>연쇄 CRIT</b> 2~4연쇄 ×1.5~2.5 · <b>5연쇄+</b> MEGA ×3.0<br><b>5연쇄</b> +30🍒·특수과일 · <b>10연쇄</b> +100🍒·특수과일·타임 +5초<br><b>15연쇄 VIP</b> +200🍒·히든·타임 +10초</p>
-    <p class="start-label">아이돌 화보</p>
-    <div class="theme-row" role="group" aria-label="아이돌 화보 선택">
-      <button type="button" class="theme-btn on" id="startThemeFemale" data-theme="female" aria-pressed="true">👩 여신 화보</button>
-      <button type="button" class="theme-btn" id="startThemeMale" data-theme="male" aria-pressed="false">👨 남신 화보</button>
-    </div>
     <p class="start-label">과일 스킨</p>
     <div class="skin-row" id="skinRow" role="group" aria-label="과일 스킨 선택"></div>
     <p class="start-label">플레이 모드</p>
@@ -1944,10 +1922,6 @@ img{-webkit-user-drag:none}
       <button type="button" class="gal-filter-tab" id="galFilterAll" role="tab" aria-selected="false">📚 전체 도감</button>
       <button type="button" class="gal-filter-tab" id="galFilterSets" role="tab" aria-selected="false">🏆 세트 (0/5)</button>
     </div>
-    <div class="gal-tabs" id="galTabs" role="tablist" aria-label="화보 테마 선택">
-      <button type="button" class="gal-tab on" id="galTabFemale" role="tab" aria-selected="true" data-theme="female">👩 여신</button>
-      <button type="button" class="gal-tab" id="galTabMale" role="tab" aria-selected="false" data-theme="male">👨 남신</button>
-    </div>
     <div class="gal-mine-pane" id="galMinePane">
       <div class="gal-mine-bar" id="galMineBar">
         <span class="gal-mine-info"><b id="galMineTitle">✨ 내 화보만</b><small id="galMineSub">모은 화보를 슬라이드로 이어서 감상해 보세요</small></span>
@@ -1961,7 +1935,7 @@ img{-webkit-user-drag:none}
       </div>
     </div>
     <div class="gal-all-pane" id="galAllPane" hidden>
-      <p class="gal-desc">점수를 올리면 2D K-POP 아이돌 화보 10장이 열려요! 여신·남신 화보를 언제든 바꿔 볼 수 있어요.</p>
+      <p class="gal-desc">점수를 올리면 2D 셀 애니 여신 화보 10장이 차례로 열려요! 점수가 오를수록 한 장씩 해금돼요.</p>
       <div class="master-row" id="masterRow"></div>
       <div class="gal-grid" id="galGrid"></div>
     </div>
@@ -2088,8 +2062,9 @@ img{-webkit-user-drag:none}
 </div>
 <script>
 /* ============================================================
-   🍉 과일 머지 v9.9 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
+   🍉 과일 머지 v10.0 — 수박게임 스타일 미니앱 (단일 HTML, 외부 의존 0)
    v9.9.1 — 📱 Android 뒤로가기(popstate) 가드: 게임 중·오버레이에서 뒤로가기로 앱이 꺼지지 않음
+   v10.0 — 🎬 2D 셀 애니 리뉴얼 43장(스마트 1.35x 줌인) · 🌸 여신 화보 전용 · ch_* 9종 3초 LIVE 재생성
    파트 1/3 · 상수 · 저장 · 사운드 · 과일 일러스트 스프라이트
    ============================================================ */
 (function () {
@@ -2182,39 +2157,19 @@ var FEVER_GAIN_CHAIN = 40;  // 연속 머지(콤보) 시 게이지 증가
 var FEVER_GAIN_SOLO  = 25;  // 단독 머지 시 게이지 증가
 var FEVER_COMBO_TRIGGER = 3; // 3콤보 이상이면 즉시 FEVER
 var FEVER_DECAY    = 18;    // 콤보가 끊기면 게이지 감소(/초)
-// ── v4: 2D K-POP 아이돌 화보 20장 (여신 10 + 남신 10) · 공통 점수 해금 · R/SR/SSR/UR 등급 ──
-// 여신(f_*)·남신(m_*) 모두 같은 점수대에서 함께 열린다. 테마(fruitmerge.theme)는 보기 전환만 담당.
+// ── v4/v10: 2D K-POP 아이돌 화보 10장 (여신) · 점수 해금 · R/SR/SSR/UR 등급 ──
+// v10.0: 여신 화보 10장만 남는다 — 화보 테마 전환 없음(옛 fruitmerge.theme 값은 읽지 않는다).
 var GALLERY = [
-  { pts: 500,   grade: 'R',   fImg: 'assets/f_1.jpg',  mImg: 'assets/m_1.jpg',
-    fTitle: '상큼 모닝 카페 테라스', mTitle: '청량 모닝 카페 테라스',
-    fTag: '크림 니트와 커피 한 잔 · 햇살 가득한 아침 테라스', mTag: '화이트 셔츠+니트 베스트 · 아침 햇살 카페' },
-  { pts: 1500,  grade: 'R',   fImg: 'assets/f_2.jpg',  mImg: 'assets/m_2.jpg',
-    fTitle: 'Y2K 힙 댄스룸', mTitle: '스트릿 바시티 댄서',
-    fTag: '레트로 바람막이+와이드 데님 · 거울 연습실', mTag: '오버핏 바시티+후드 · 스트릿 댄스 연습실' },
-  { pts: 3000,  grade: 'R',   fImg: 'assets/f_3.jpg',  mImg: 'assets/m_3.jpg',
-    fTitle: '벚꽃 피크닉 플로럴', mTitle: '벚꽃 트렌치 데이트',
-    fTag: '파스텔 플로럴 원피스 · 흩날리는 벚꽃 소풍', mTag: '베이지 트렌치+화이트 티 · 벚꽃길 산책' },
-  { pts: 5000,  grade: 'SR',  fImg: 'assets/f_4.jpg',  mImg: 'assets/m_4.jpg',
-    fTitle: '썸머 수박 팝 아이돌', mTitle: '썸머 민트 리조트 팝',
-    fTag: '에메랄드&코랄 무대 의상 · 수박 소품 컨셉 포토', mTag: '민트&화이트 리조트룩 · 수박 소품 컨셉 포토' },
-  { pts: 8000,  grade: 'SR',  fImg: 'assets/f_5.jpg',  mImg: 'assets/m_5.jpg',
-    fTitle: '인기가요 스파클 직캠', mTitle: '팝 스테이지 라벤더 직캠',
-    fTag: '핑크·라벤더 스파클 무대룩 · 반짝 마이크', mTag: '실버&라벤더 무대 자켓 · 인이어 마이크' },
-  { pts: 12000, grade: 'SR',  fImg: 'assets/f_6.jpg',  mImg: 'assets/m_6.jpg',
-    fTitle: '다크 시크 레더 퍼포먼스', mTitle: '다크 테크웨어 롱코트',
-    fTag: '올블랙 가죽 자켓 · 크림슨 무대 조명', mTag: '올블랙 테크웨어+가죽 롱코트 퍼포먼스' },
-  { pts: 16000, grade: 'SSR', fImg: 'assets/f_7.jpg',  mImg: 'assets/m_7.jpg',
-    fTitle: '네온 아쿠아 페스티벌', mTitle: '블루 사틴 네온 페스티벌',
-    fTag: '홀로그램 실버·블루 야외 페스티벌 무대', mTag: '다크 블루 사틴 셔츠 · 네온 페스티벌 조명' },
-  { pts: 22000, grade: 'SSR', fImg: 'assets/f_8.jpg',  mImg: 'assets/m_8.jpg',
-    fTitle: '어워드 블랙 새틴 드레스', mTitle: '어워드 턱시도 보타이',
-    fTag: '고급 블랙 원숄더 드레스 · 레드카펫 포토월', mTag: '클래식 화이트·블랙 턱시도+보타이 · 레드카펫' },
-  { pts: 30000, grade: 'UR',  fImg: 'assets/f_9.jpg',  mImg: 'assets/m_9.jpg',
-    fTitle: '벨벳 루프탑 야경', mTitle: '미드나잇 루프탑 수트',
-    fTag: '촛불 루프탑 · 딥버건디 벨벳 이브닝', mTag: '루프탑 야경 · 올블랙 이브닝 수트' },
-  { pts: 40000, grade: 'UR',  fImg: 'assets/f_10.jpg', mImg: 'assets/m_10.jpg',
-    fTitle: '👑 골든 퀸 앙코르', mTitle: '👑 골든 킹 앙코르',
-    fTag: '화이트&골드 자수 드레스 · 황금 콘페티 피날레', mTag: '화이트&골드 왕자님 수트 · 황금 콘페티 피날레' }
+  { pts: 500,   grade: 'R',   img: 'assets/f_1.jpg',  title: '상큼 모닝 카페 테라스',     tag: '크림 니트와 커피 한 잔 · 햇살 가득한 아침 테라스' },
+  { pts: 1500,  grade: 'R',   img: 'assets/f_2.jpg',  title: 'Y2K 힙 댄스룸',            tag: '레트로 바람막이+와이드 데님 · 거울 연습실' },
+  { pts: 3000,  grade: 'R',   img: 'assets/f_3.jpg',  title: '벚꽃 피크닉 플로럴',        tag: '파스텔 플로럴 원피스 · 흩날리는 벚꽃 소풍' },
+  { pts: 5000,  grade: 'SR',  img: 'assets/f_4.jpg',  title: '썸머 수박 팝 아이돌',       tag: '에메랄드&코랄 무대 의상 · 수박 소품 컨셉 포토' },
+  { pts: 8000,  grade: 'SR',  img: 'assets/f_5.jpg',  title: '인기가요 스파클 직캠',      tag: '핑크·라벤더 스파클 무대룩 · 반짝 마이크' },
+  { pts: 12000, grade: 'SR',  img: 'assets/f_6.jpg',  title: '다크 시크 레더 퍼포먼스',   tag: '올블랙 가죽 자켓 · 크림슨 무대 조명' },
+  { pts: 16000, grade: 'SSR', img: 'assets/f_7.jpg',  title: '네온 아쿠아 페스티벌',      tag: '홀로그램 실버·블루 야외 페스티벌 무대' },
+  { pts: 22000, grade: 'SSR', img: 'assets/f_8.jpg',  title: '어워드 블랙 새틴 드레스',   tag: '고급 블랙 원숄더 드레스 · 레드카펫 포토월' },
+  { pts: 30000, grade: 'UR',  img: 'assets/f_9.jpg',  title: '벨벳 루프탑 야경',          tag: '촛불 루프탑 · 딥버건디 벨벳 이브닝' },
+  { pts: 40000, grade: 'UR',  img: 'assets/f_10.jpg', title: '👑 골든 퀸 앙코르',        tag: '화이트&골드 자수 드레스 · 황금 콘페티 피날레' }
 ];
 var GAL_N = GALLERY.length; // 10
 var GRADES = {
@@ -2222,10 +2177,6 @@ var GRADES = {
   SR:  { name: 'SR',  cls: 'gr-SR',  cols: ['#A855F7', '#FF7EB3'] },  // SR: 바이올렛/핑크
   SSR: { name: 'SSR', cls: 'gr-SSR', cols: ['#3B82F6', '#E8B08A'] },  // SSR: 사파이어/로즈골드
   UR:  { name: 'UR',  cls: 'gr-UR',  cols: ['#FFD34E', '#FF9E3D'] }   // UR: 황금 홀로그램
-};
-var THEMES = {
-  female: { key: 'female', label: '여신', startLabel: '👩 여신 화보', tabLabel: '👩 여신' },
-  male:   { key: 'male',   label: '남신', startLabel: '👨 남신 화보', tabLabel: '👨 남신' }
 };
 function gradeOf(g) { return (g && GRADES[g.grade]) ? g.grade : 'R'; }
 
@@ -2412,7 +2363,7 @@ var CLASSIC_ENCORE_PTS = [50000, 100000, 200000, 500000];       // 갤러리 1�
 var CYBER_UR_PTS       = [300000, 400000, 750000, 1000000];     // 갤러리 2행: 🌌 사이버 UR I~IV
 var MYTHIC_PTS         = [1500000, 2000000, 3000000, 5000000];  // v7.3 갤러리 3행: 🔥 MYTHIC 신화 I~IV
 var EX_HIDDEN_PTS      = [10000000];                            // v7.3 갤러리 EX 히든 센터피스 (1,000만)
-// ── v7.3+: 🌍 월드 에디션 (5종) · 🏖️ 썸머 리조트 (4종) — 점수 사다리와 별개인 수집 업적 컬렉션 ──
+// ── v7.3+: 🌍 월드 에디션 (5종) · 🏖️ 썸머 리조트 (3종) — 점수 사다리와 별개인 수집 업적 컬렉션 ──
 // 기존 저장 키(fruitmerge.plays · fruitmerge.watermelons · fruitmerge.best.timeattack)만 사용 · 새 키 없음
 var WORLD_EDITION = [
   { key: 'hanbok',   kind: 'world',  flag: '🇰🇷', name: '달빛 퓨전 한복',           img: 'assets/w_hanbok.jpg',   cond: 'plays',  need: 1, condTxt: '1판 플레이' },
@@ -2424,7 +2375,6 @@ var WORLD_EDITION = [
 var SUMMER_RESORT = [
   { key: 'stripe', kind: 'summer', flag: '🏖️', name: '네이비 스트라이프 리조트', img: 'assets/s_stripe.jpg', cond: 'bestTA', need: 1000, condTxt: '타임어택 1,000점' },
   { key: 'surfer', kind: 'summer', flag: '🏄', name: '민트 래쉬가드 서퍼',       img: 'assets/s_surfer.jpg', cond: 'bestTA', need: 3000, condTxt: '타임어택 3,000점' },
-  { key: 'male',   kind: 'summer', flag: '☀️', name: '인피니티풀 리넨 셔츠',     img: 'assets/s_male.jpg',   cond: 'melons', need: 2,    condTxt: '수박 2개' },
   { key: 'splash', kind: 'summer', flag: '🌊', name: '역동 썸머 스플래시',       img: 'assets/s_splash.jpg', cond: 'bestTA', need: 5000, condTxt: '타임어택 5,000점' }
 ];
 // ── v8.1: 🔥 연쇄 히든 화보 (5연쇄 · 10연쇄 달성 전용) — 새 저장 키 fruitmerge.chainGallery ──
@@ -2571,10 +2521,10 @@ var SG_LIVE_COUNT = 13;    // 3초 LIVE (1기 8 + 2기 5)
 var SG_STATIC_COUNT = 2;   // 정적 고해상도 UR (#12 민트 로열 메이드 v17 · #15 화이트 바니 여신 v15 FINAL)
 var SG_GEN1_COUNT = 8;     // 1기 8종 경계 (0~7)
 var SETS = [
-  { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '현재 테마(여신/남신) 기본 화보 10 / 10' },
+  { id: 'idol_base',    icon: '🎤', label: '🎤 기본 아이돌 세트',   reward: 150, title: '아이돌 프로듀서',   desc: '여신 기본 화보 10 / 10' },
   { id: 'cyber_ur',     icon: '⚡', label: '⚡ 사이버 UR 세트',     reward: 200, title: '사이버 커맨더',     desc: '사이버 UR I ~ IV 4 / 4' },
   { id: 'world',        icon: '🌏', label: '🌏 아시아 월드 세트',   reward: 150, title: '월드 투어 마스터', desc: '아시아 월드 에디션 5 / 5' },
-  { id: 'summer',       icon: '🏖️', label: '🏖️ 썸머 리조트 세트',   reward: 150, title: '썸머 디렉터',       desc: '썸머 리조트 4 / 4' },
+  { id: 'summer',       icon: '🏖️', label: '🏖️ 썸머 리조트 세트',   reward: 150, title: '썸머 디렉터',       desc: '썸머 리조트 3 / 3' },
   { id: 'chain_hidden', icon: '🔥', label: '🔥 연쇄 히든 세트',     reward: 300, title: '체인의 신',         desc: '연쇄 히든 ch5 · ch10 · ch15 3 / 3 + ⚔️ 사이버 발키리 디바 UR 즉시 해금' }
 ];
 var VALK_CUT_TIME_NOTE = '탭해서 닫기';
@@ -2617,7 +2567,7 @@ var K = {
   bestTA:  'fruitmerge.best.timeattack', // 타임어택 60초 최고 점수
   gallery: 'fruitmerge.gallery',     // 해금한 화보 인덱스 JSON 배열
   legends: 'fruitmerge.legends',     // v3: 누적 레전드 ★(황금 러시 돌파) 횟수
-  theme:   'fruitmerge.theme',       // v4: 화보 테마 'female' | 'male' (기본 'female')
+  theme:   'fruitmerge.theme',       // v4: 옛 화보 테마 키 — v10.0 여신 전용 전환으로 읽지 않음(저장값은 그대로 둔다)
   skin:    'fruitmerge.skin',        // v7: 선택한 과일 스킨 'classic' | 'gem' | 'neon' | 'gold'
   milestones: 'fruitmerge.milestones', // v7: 해금한 고득점 마일스톤 JSON 배열 (예: [50000,100000])
   nick:    'fruitmerge.nick',        // v7.2: 플레이어 닉네임 (빈 문자열이면 '플레이어'로 표시)
@@ -4018,7 +3968,7 @@ function scheduleLookWarmup() {
 }
 
 // ────────────────────────── v9.5: 🔥 화보 파바방 3종 풀콤보 (콤보 팝 카드 · 스테이지업 화보 슬래시 · 피버 워터마크) ──────────────────────────
-// 전부 '지금 해금한 화보'(현재 테마 기본 화보 + 해금한 앙콜·사이버 UR·MYTHIC·EX·월드·썸머·연쇄 히든·스페셜/마스터)만 사용한다.
+// 전부 '지금 해금한 화보'(여신 기본 화보 + 해금한 앙콜·사이버 UR·MYTHIC·EX·월드·썸머·연쇄 히든·스페셜/마스터)만 사용한다.
 // 이미지는 new Image()로 조용히 미리 받아 두고(preload), 아직 없거나 해금 화보가 0장이면 깔끔하게 폴백한다.
 // 새 저장 키 0개 — ✨ 화보 연출 토글(state.photoFx)은 세션 메모리(기본 ON).
 var PHOTO_FX_DEFAULT  = true;   // ✨ 화보 연출 기본 ON (갤러리 헤더 토글 · 저장 안 함)
@@ -4053,7 +4003,7 @@ var STAGE_SLASH_PREFS = {
   cosmic:  ['ms:1000000', 'bunny', 'chain:ch10', 'base:9']
 };
 
-// 해금한 화보 전체 목록 (현재 테마 기본 → 마일스톤 → 월드/썸머 → 연쇄 히든 → 스페셜/마스터)
+// 해금한 화보 전체 목록 (여신 기본 → 마일스톤 → 월드/썸머 → 연쇄 히든 → 스페셜/마스터)
 function photoCardPool() {
   var out = [], i;
   for (i = 0; i < GAL_N; i++) {
@@ -4483,8 +4433,7 @@ var state = {
   lastGainX: 0, lastGainY: 0,
   rankIdx: 0,            // 현재 랭크 티어 인덱스(0=브론즈)
   lastRankUp: -1,
-  // ── v4: 2D K-POP 아이돌 화보 테마 ──
-  theme: 'female',       // 'female' 여신 | 'male' 남신 (영구 저장 fruitmerge.theme)
+  // ── v4: 2D K-POP 아이돌 화보 (v10.0: 여신 전용 — 테마 상태 없음) ──
   // ── v7: 특수 과일 · 돌발 미션 · 스킨/칭호 · 골든 앵콜 ──
   heldKind: 'normal',    // 손에 든 과일 종류 'normal' | 'rainbow' | 'bomb'
   nextKind: 'normal',    // 다음 과일 종류
@@ -7465,8 +7414,8 @@ function initEls() {
     'lightbox', 'lbImg', 'lbTitle', 'lbSub', 'lbClose',
     // v3: 랭크 · 레전드 ★ · 황금 러시
     'rankBadge', 'legendBadge', 'goldPill', 'goldSec', 'goldGlow', 'ovRank', 'ovLegend',
-    // v4: 2D 아이돌 화보 테마 토글 · 등급 배지
-    'startThemeFemale', 'startThemeMale', 'galTabFemale', 'galTabMale', 'rvGrade', 'lbGrade',
+    // v4: 화보 등급 배지 (v10.0: 테마 토글·탭 제거)
+    'rvGrade', 'lbGrade',
     // v7: 돌발 미션 · 배수/칭호 뱃지 · 스킨/마스터 · 골든 앵콜 컷인
     'missionRow', 'msIco', 'msTxt', 'msFill', 'msTime', 'multBadge', 'multTxt', 'supernovaGlow', 'godGlow',
     'titleBadge', 'ovTitleBadge', 'masterRow', 'skinRow', 'encoreVeil', 'encoreCard', 'encoreImg', 'encoreTitle', 'encoreName', 'encoreSkin',
@@ -7487,7 +7436,7 @@ function initEls() {
     'galMineTitle', 'galMineSub', 'btnSlidePlay', 'galMineGrid', 'galMineEmpty', 'btnMineStart',
     'lbCounter', 'lbX', 'lbViewport', 'lbSlide', 'lbPrev', 'lbNext', 'lbCol', 'lbCond', 'lbAuto', 'lbStrip',
     // v8.4: LIVE 2D · ⚔️ 사이버 발키리 디바 · 🏆 세트 도감
-    'galFilterSets', 'galTabs', 'galSetsPane', 'setList', 'setNotice', 'setFx', 'lbLive', 'lbLivePill', 'lbVideo', 'lbLiveImg',
+    'galFilterSets', 'galSetsPane', 'setList', 'setNotice', 'setFx', 'lbLive', 'lbLivePill', 'lbVideo', 'lbLiveImg',
     // v9.4: 🌈 스테이지 진화 — 스테이지 필 · STAGE UP! 배너
     'app', 'stageRow', 'stagePill', 'stageCode', 'stageEmoji', 'stageName', 'stageFill', 'stageNext', 'stageBanner', 'stageBannerTxt'];
   for (var i = 0; i < ids.length; i++) {
@@ -7527,9 +7476,7 @@ function loadSaved() {
   state.totalLegends = toInt(sget(K.legends), 0);
   var mv = sget(K.mode);
   state.mode = (mv === MODE_TIME) ? MODE_TIME : ((mv === MODE_CHALLENGE) ? MODE_CHALLENGE : MODE_CLASSIC);
-  // v4: 화보 테마(기본 'female') — 없으면 저장소에 쓰지 않고 기본값으로만 읽는다
-  var thv = sget(K.theme);
-  state.theme = (thv === 'male') ? 'male' : 'female';
+  // v10.0: 여신 화보 전용 — 옛 fruitmerge.theme 값은 읽지 않고 항상 여신 화보로 표시(저장값은 건드리지 않음)
   state.gallery = [];
   for (i = 0; i < GAL_N; i++) state.gallery[i] = false;
   try {
@@ -7936,45 +7883,20 @@ function updateModeUI() {
   }
 }
 
-// ── v4: 화보 테마(여신/남신) · 등급(R/SR/SSR/UR) 도우미 ──
+// ── v4: 화보(여신) · 등급(R/SR/SSR/UR) 도우미 ──
 var GRADE_CLASSES = ['gr-R', 'gr-SR', 'gr-SSR', 'gr-UR'];
-function themeKey() { return state.theme === 'male' ? 'male' : 'female'; }
-function themeInfo() { return THEMES[themeKey()]; }
 function gradeClass(grade) { return (GRADES[grade] ? GRADES[grade].cls : 'gr-R'); }
 function applyGradeClass(el, grade) {
   if (!el || !el.classList) return;
   for (var i = 0; i < GRADE_CLASSES.length; i++) el.classList.remove(GRADE_CLASSES[i]);
   el.classList.add(gradeClass(grade));
 }
-// 현재 테마로 해석한 화보 한 장(제목·태그·이미지·등급)
+// 화보 한 장(제목·태그·이미지·등급) — v10.0: 여신 화보 전용
 function galItem(idx) {
   var g = GALLERY[idx];
   if (!g) return null;
-  var male = (themeKey() === 'male');
   var grade = gradeOf(g);
-  return {
-    idx: idx, pts: g.pts, grade: grade, cls: gradeClass(grade), theme: themeKey(),
-    title: male ? g.mTitle : g.fTitle, tag: male ? g.mTag : g.fTag, img: male ? g.mImg : g.fImg
-  };
-}
-function syncThemeUI() {
-  var male = (themeKey() === 'male');
-  if (els.startThemeFemale) {
-    if (male) { els.startThemeFemale.classList.remove('on'); els.startThemeFemale.setAttribute('aria-pressed', 'false'); }
-    else { els.startThemeFemale.classList.add('on'); els.startThemeFemale.setAttribute('aria-pressed', 'true'); }
-  }
-  if (els.startThemeMale) {
-    if (male) { els.startThemeMale.classList.add('on'); els.startThemeMale.setAttribute('aria-pressed', 'true'); }
-    else { els.startThemeMale.classList.remove('on'); els.startThemeMale.setAttribute('aria-pressed', 'false'); }
-  }
-  if (els.galTabFemale) {
-    if (male) { els.galTabFemale.classList.remove('on'); els.galTabFemale.setAttribute('aria-selected', 'false'); }
-    else { els.galTabFemale.classList.add('on'); els.galTabFemale.setAttribute('aria-selected', 'true'); }
-  }
-  if (els.galTabMale) {
-    if (male) { els.galTabMale.classList.add('on'); els.galTabMale.setAttribute('aria-selected', 'true'); }
-    else { els.galTabMale.classList.remove('on'); els.galTabMale.setAttribute('aria-selected', 'false'); }
-  }
+  return { idx: idx, pts: g.pts, grade: grade, cls: gradeClass(grade), title: g.title, tag: g.tag, img: g.img };
 }
 function refreshRevealCard() {
   if (state.modal !== 'reveal') return;
@@ -8001,7 +7923,7 @@ var slideDrag = { active: false, x0: 0, y0: 0, dx: 0, moved: false };
 // 마일스톤(앙콜·사이버 UR·MYTHIC·EX) 해금 여부 — 갤러리 카드(masterCardHtml)와 같은 기준
 function milestoneUnlocked(m) { return !!(m && (isMilestoneUnlocked(m.pts) || state.score >= m.pts)); }
 
-// 내가 얻은 화보 전체를 한 줄로 모은다 (현재 테마 기준 기본 화보 → 앙콜/사이버 UR/MYTHIC/EX → 월드 → 썸머 → 연쇄 히든)
+// 내가 얻은 화보 전체를 한 줄로 모은다 (여신 기본 화보 → 앙콜/사이버 UR/MYTHIC/EX → 월드 → 썸머 → 연쇄 히든)
 function collectMyPhotos() {
   var out = [], i;
   for (i = 0; i < GAL_N; i++) if (state.gallery[i]) out.push({ kind: 'base', idx: i });
@@ -8049,21 +7971,20 @@ function myPhotoCount() {
   for (i = 0; i < SG_CARDS.length; i++) if (sgUnlocked(SG_CARDS[i])) n++;
   return n;
 }
-// 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건). 테마 전환은 호출할 때마다 반영된다.
+// 슬라이드 한 장의 표시 정보(이미지·등급 프레임·제목·부제·컬렉션·해금 조건).
 function slideItemView(it) {
   if (!it) return null;
   if (it.kind === 'base') {
     var gi = galItem(it.idx);
     if (!gi) return null;
-    var th = themeInfo();
     return {
       key: 'base:' + it.idx,
       img: gi.img, imgCls: 'lb-img ' + gi.cls, alt: gi.title,
       gradeText: gi.grade, gradeCls: 'grade-badge ' + gi.cls + ' lb-grade',
       badge: gi.grade, badgeCls: 'grade-badge ' + gi.cls,
       title: gi.title,
-      sub: th.label + ' 화보 ' + (it.idx + 1) + ' / ' + GAL_N + ' · ' + gi.grade + ' · ' + fmt(gi.pts) + '점 달성 · ' + gi.tag,
-      col: (themeKey() === 'male' ? '👨 ' : '👩 ') + th.label + ' 화보',
+      sub: '여신 화보 ' + (it.idx + 1) + ' / ' + GAL_N + ' · ' + gi.grade + ' · ' + fmt(gi.pts) + '점 달성 · ' + gi.tag,
+      col: '👩 여신 화보',
       cond: fmt(gi.pts) + '점 달성'
     };
   }
@@ -8545,19 +8466,6 @@ function openSlideViewer(list, pos, opts) {
   fmPushTok('lightbox');       // v9.9.1: 뒤로가기 1번 = 이 슬라이드 뷰어만 닫기
   return true;
 }
-// 여신 ↔ 남신 전환(영구 저장 fruitmerge.theme, 기본 'female')
-function setTheme(theme, opts) {
-  if (theme !== 'female' && theme !== 'male') return false;
-  state.theme = theme;
-  sset(K.theme, theme);
-  syncThemeUI();
-  if (state.modal === 'gallery') renderGallery();
-  if (state.lightbox) refreshLightbox();
-  if (state.modal === 'reveal') refreshRevealCard();
-  if (!opts || !opts.silent) sndUi();
-  return true;
-}
-
 function saveGallery() {
   var idx = [];
   for (var i = 0; i < GAL_N; i++) if (state.gallery[i]) idx.push(i);
@@ -8626,10 +8534,9 @@ function showNextReveal() {
   var idx = state.revealQueue.shift();
   state.revealIdx = idx;
   var g = galItem(idx);
-  var th = themeInfo();
   if (els.rvTag) els.rvTag.textContent = fmt(g.pts) + '점 달성!';
   if (els.rvName) els.rvName.textContent = g.title;
-  if (els.rvSub) els.rvSub.textContent = '새 화보 해금! · 컬렉션 ' + (idx + 1) + ' / ' + GAL_N + ' · ' + th.label + ' 화보 · 여신·남신 공통';
+  if (els.rvSub) els.rvSub.textContent = '새 화보 해금! · 컬렉션 ' + (idx + 1) + ' / ' + GAL_N + ' · 여신 화보';
   if (els.rvImg) { els.rvImg.src = g.img; els.rvImg.alt = g.title; }
   if (els.rvGrade) { els.rvGrade.textContent = g.grade; applyGradeClass(els.rvGrade, g.grade); }
   if (els.rvCard) applyGradeClass(els.rvCard, g.grade);
@@ -8754,8 +8661,8 @@ function worldSectionHtml() {
   for (var i = 0; i < WORLD_EDITION.length; i++) h += worldCardHtml(WORLD_EDITION[i], i);
   h += '</div></div>';
   h += '<div class="world-block summer">';
-  h += '<div class="master-sub summer"><span>🏖️ 썸머 리조트 (4종)</span><small>타임어택 · 수박 완성 업적</small></div>';
-  h += '<div class="world-grid summer" role="group" aria-label="썸머 리조트 4종">';
+  h += '<div class="master-sub summer"><span>🏖️ 썸머 리조트 (3종)</span><small>타임어택 업적</small></div>';
+  h += '<div class="world-grid summer" role="group" aria-label="썸머 리조트 3종">';
   for (var j = 0; j < SUMMER_RESORT.length; j++) h += worldCardHtml(SUMMER_RESORT[j], j);
   h += '</div></div>';
   return h;
@@ -9859,7 +9766,7 @@ function renderMasterRow() {
   h += '</div>';
   // v7.3 전폭 센터피스: 🌑 EX 히든 · 10,000,000점 (x_10m)
   h += exBannerHtml();
-  // v7.3+: 🌍 월드 에디션 (5종) → 🏖️ 썸머 리조트 (4종) 수집 업적 컬렉션
+  // v7.3+: 🌍 월드 에디션 (5종) → 🏖️ 썸머 리조트 (3종) 수집 업적 컬렉션
   h += worldSectionHtml();
   // v8.1: 🔥 연쇄 히든 (5연쇄 · 10연쇄 전용 2종)
   h += chainSectionHtml();
@@ -10079,8 +9986,6 @@ function renderGallery() {
   if (els.galMinePane) els.galMinePane.hidden = !mineOn;
   if (els.galAllPane) els.galAllPane.hidden = !allOn;
   if (els.galSetsPane) els.galSetsPane.hidden = !setsOn;
-  if (els.galTabs) els.galTabs.hidden = setsOn;
-  syncThemeUI();
   if (mineOn) {
     renderMinePane(mine);
   } else if (setsOn) {
@@ -11203,7 +11108,6 @@ function updateChipUI(chip, cntEl, kind) {
 function syncStartScreen() {
   var isTime = (startChoice === MODE_TIME);
   var isCh = (startChoice === MODE_CHALLENGE);
-  syncThemeUI();
   updateStartGalleryBadge();
   if (els.startClassic) {
     if (isTime || isCh) { els.startClassic.classList.remove('on'); els.startClassic.setAttribute('aria-pressed', 'false'); }
@@ -11615,11 +11519,6 @@ function bindEvents() {
   onClick(els.startBtn, function () { dismissStartScreen(); });
   // v8.3: 시작 화면 「🖼️ 내 화보」 → 내 화보만 탭으로 갤러리 열기
   onClick(els.startGalleryBtn, function () { openGallery({ tab: 'mine', from: 'start' }); });
-  // v4: 여신/남신 화보 토글(시작 화면 · 갤러리 상단)
-  onClick(els.startThemeFemale, function () { setTheme('female'); });
-  onClick(els.startThemeMale, function () { setTheme('male'); });
-  onClick(els.galTabFemale, function () { setTheme('female'); });
-  onClick(els.galTabMale, function () { setTheme('male'); });
   onClick(els.soundBtn, function () { toggleSound(); });
   onClick(els.restartBtn, function () { openConfirmRestart(); });
   onClick(els.dexStrip, function () { openDex(); });
@@ -11807,7 +11706,7 @@ var SG_IMGS = {"sg01":"data:image/webp;base64,UklGRgCiAQBXRUJQVlA4IPShAQBQewadAS
 // ────────────────────────── 테스트/디버그 훅 ──────────────────────────
 if (typeof window !== 'undefined') {
   window.__fruitMerge = {
-    tiers: TIERS, radii: RADII, points: PTS, keys: K, gallery: GALLERY, grades: GRADES, themes: THEMES,
+    tiers: TIERS, radii: RADII, points: PTS, keys: K, gallery: GALLERY, grades: GRADES,
     stages: STAGES, stageAmbientMax: STAGE_AMBIENT_MAX, stageBannerTime: STAGE_BANNER_TIME, stageFadeSec: STAGE_FADE_SEC,
     consts: {
       DROP_COOLDOWN: DROP_COOLDOWN, DEADLINE_TIME: DEADLINE_TIME, COMBO_WINDOW: COMBO_WINDOW,
@@ -12095,7 +11994,7 @@ if (typeof window !== 'undefined') {
       getRank: function () { return RANKS[state.rankIdx]; },
       milestoneFor: function (score) { return (Math.floor(score / GOLD_RUSH_STEP) + 1) * GOLD_RUSH_STEP; },
       // v4
-      setTheme: setTheme, galItem: galItem, syncThemeUI: syncThemeUI, themeInfo: themeInfo,
+      galItem: galItem,
       gradeClass: gradeClass, refreshLightbox: refreshLightbox, refreshRevealCard: refreshRevealCard,
       // v7: 특수 과일 · 돌발 미션 · 배수 폭주 · 스킨/칭호 · 골든 앙콜
       addSpecialFruit: addSpecialFruit, specialSpawnChance: specialSpawnChance, pickQueue: pickQueue, rollNextQueue: rollNextQueue,

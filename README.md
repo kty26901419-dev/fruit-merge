@@ -1,9 +1,19 @@
-# 🍉 과일 머지 v9.9.1 PWA
+# 🍉 과일 머지 v10.0 PWA
 
-`과일 머지` v9.9.1 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v10.0 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
+
+## v10.0에 새로 담긴 것 — 🎬 2D 셀 애니 리뉴얼 + 🌸 여신 화보 전용
+
+- **🎬 2D 셀 애니 리뉴얼 43장** — 여신 기본 화보 10장(`f_1~f_10`)을 비롯해 앙콜·사이버 UR·MYTHIC/EX·월드·썸머·연쇄 히든·스페셜/마스터까지 여성·스페셜 화보 43장 전부를 정통 2D 셀 애니 그림체(또렷한 선화·셀 셰이딩·영롱한 눈·볼터치)로 다시 그렸어요. 카드 ID·이름·등급·해금 조건은 그대로예요(720×960 JPEG q88).
+  - **스마트 줌인 1.35x** — 전신이 멀리 빠진 36장은 위쪽·얼굴 바이어스 크롭(1.35x 중심, 일부 1.12~1.15x)으로 눈빛·라인이 살아나게 키웠고, 구도가 이미 타이트한 7장(`f_2`·`ch_valk`·`ch_santorini`·`ch_rashguard`·`c_750k`·`s_splash`·`x_3m`)은 원본 그대로예요. 머리·토끼귀·왕관·날개·소품이 잘리지 않게 카드별로 확인했어요.
+- **🌸 여신 화보 전용** — 화보 테마가 '여신' 하나로 정리돼 시작 화면의 화보 토글과 갤러리 상단 탭이 사라졌어요. 기본 화보는 여신 10장(`f_1~f_10`)만 남았고, 예전에 `fruitmerge.theme`에 다른 값이 저장돼 있던 기기도 저장값을 건드리지 않고 자동으로 여신 화보로 보여요(새 저장 키 0개).
+- **🏖️ 썸머 리조트 3종** — 캐릭터 1장이 빠지며 썸머 리조트가 3종(`s_stripe`·`s_surfer`·`s_splash`)이 됐고, 세트 도감 '썸머 리조트 세트'도 3 / 3 기준이 됐어요.
+- **🎞️ ch_* 9종 3초 LIVE 재생성** — `ch_5` · `ch_10` · `ch_15` · `ch_valk` · `ch_bunny` · `ch_santorini` · `ch_rashguard` · `ch_pool` · `ch_encore`의 3초 LIVE 루프를 새 2D 애니 프레임으로 다시 만들었어요(PWA mp4 540×960 · 미니앱 애니메이션 WebP 360×640). AI 영상 재생성 6종: `ch_5` · `ch_10` · `ch_15` · `ch_santorini` · `ch_rashguard` · `ch_pool` · 영상 생성 크레딧 소진으로 정지 원본(새 2D 애니)의 미세 줌 루프로 대체한 3종: `ch_valk` · `ch_bunny` · `ch_encore`
+- **✨ 소프트 글래머 UR 15종 그대로** — 1기 8종 + 2기 7종(LIVE 13 + 정적 UR 2)은 그대로라 전체 화보는 **58장**(새 2D 애니 43 + 소프트 글래머 UR 15)이에요.
+- `sw.js` 캐시가 `fruit-merge-v10-0`으로 올라가 앱을 열면 바로 새 버전이 보여요.
 
 ## v9.9.1에 새로 담긴 것 — 📱 Android 뒤로가기(popstate) 안전 가드
 
@@ -87,21 +97,21 @@
 
 ## v9.0 기능 (그대로 유지)
 
-- **💎 기본 화보 20장 AAA 리마스터** — 여신 10장(`f_1~f_10`)과 남신 10장(`m_1~m_10`)이 세미리얼 2D 가챠 일러스트로 새로워졌어요. (720×960 JPEG, 점수·등급·해금 순서는 그대로)
+- **💎 기본 화보 10장 AAA 리마스터** — 여신 10장(`f_1~f_10`)이 세미리얼 2D 가챠 일러스트로 새로워졌어요(720×960 JPEG, 점수·등급·해금 순서는 그대로 · v10.0에서 2D 셀 애니로 한 번 더 리뉴얼).
 - **⚔️ 사이버 발키리 디바 · 🐇 클래식 바니 무대 디바 LIVE 2D** — 3초 무한 반복 LIVE 2D 루프(`ch_valk_live.mp4`·`ch_bunny_live.mp4`)로 움직여요. 카드에 반짝이는 **`LIVE`** 배지가 붙고, 전체화면 뷰어에서 **`● LIVE ON` / `○ LIVE OFF`** 토글로 재생을 끄고 켤 수 있어요.
 
 ## v8.4 이전 기능 (그대로 유지)
 
-- ⚡ LIVE 2D 움직이는 화보(ch_5·ch_10·ch_15, `● LIVE ON / ○ LIVE OFF`, mp4 재생이 안 되는 환경에서는 같은 루프의 애니메이션 WebP 자동 폴백) · 🏆 세트 도감 탭(5종 세트 진행 바 · 완성 보상 🍒·칭호) · 🖼️ 내 화보 슬라이드 갤러리(좌우 스와이프 · 자동 넘김 · 썸네일 스트립) · 🔥 연쇄 크리(×1.5~×3.0) · 연쇄 히든 3종 · 🍒 앵두 코인 상점 · 🏆 랭킹 순위(내 기기 TOP 10 폴백 · 피클 미니앱에서는 실시간 공동 랭킹) · 🔥 MYTHIC I~IV · 🌑 EX 히든(1.5M~10M) · 🌍 월드 에디션 5종 · 🏖️ 썸머 리조트 4종 · 기본 화보 20장 + 앙콜 13장 + 연쇄 히든 3종 + 스페셜 9종(발키리·바니·산토리니·래쉬가드·풀사이드·앙코르·퍼플 네온 퀸·티 살롱 메이드·앤틱 팔러 메이드) · 특수 과일 · 돌발 미션 · ×5/×10 배수 · 4스킨 · 타임어택 60초.
+- ⚡ LIVE 2D 움직이는 화보(ch_5·ch_10·ch_15, `● LIVE ON / ○ LIVE OFF`, mp4 재생이 안 되는 환경에서는 같은 루프의 애니메이션 WebP 자동 폴백) · 🏆 세트 도감 탭(5종 세트 진행 바 · 완성 보상 🍒·칭호) · 🖼️ 내 화보 슬라이드 갤러리(좌우 스와이프 · 자동 넘김 · 썸네일 스트립) · 🔥 연쇄 크리(×1.5~×3.0) · 연쇄 히든 3종 · 🍒 앵두 코인 상점 · 🏆 랭킹 순위(내 기기 TOP 10 폴백 · 피클 미니앱에서는 실시간 공동 랭킹) · 🔥 MYTHIC I~IV · 🌑 EX 히든(1.5M~10M) · 🌍 월드 에디션 5종 · 🏖️ 썸머 리조트 3종 · 기본 화보 10장 + 앙콜 13장 + 연쇄 히든 3종 + 스페셜 9종(발키리·바니·산토리니·래쉬가드·풀사이드·앙코르·퍼플 네온 퀸·티 살롱 메이드·앤틱 팔러 메이드) · 특수 과일 · 돌발 미션 · ×5/×10 배수 · 4스킨 · 타임어택 60초.
 
 ## 폴더 구성
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v9.9.1, 단일 HTML) |
+| `index.html` | 게임 본체 (v10.0, 단일 HTML) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v9-9-1`) |
-| `assets/` | `app_icon.png`, 기본 화보 `f_1~10.jpg`·`m_1~10.jpg`(AAA 리마스터), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 4장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개) (총 99개: 위 73개 + v9.9 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v10-0`) |
+| `assets/` | `app_icon.png`, 2D 셀 애니 기본 화보 `f_1~10.jpg`(스마트 줌인), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 3장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개), 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개 (총 88개 = 앱 아이콘 1 + 카드 jpg 43 + 애니메이션 WebP 22 + mp4 22) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |
 

@@ -1,9 +1,19 @@
-# 🍉 과일 머지 v10.4 PWA
+# 🍉 과일 머지 v11.0 PWA
 
-`과일 머지` v10.4 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v11.0 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
+
+## v11.0에 새로 담긴 것 — 🔥 SP V3 60장 · 일반 60 + SP 60 = 120장
+
+- **🔥 하드코어 SP V3 60장 추가 — 카드가 60장 → 120장(일반 60 + SP 60)**. `📚 전체 도감` 맨 위의 **`[일반 60]` ↔ `[🔥 SP 60]`** 에디션 토글을 누르면 60장 전부가 5가지 카메라 리그(침대 대각선 · 앉아서 로우 앵글 · 55° 하이 앵글 · 대각선 아치 · 55° 탑다운 소품)로 다시 그려진 **SP V3 각성 화보**로 바뀌어요. SP 카드는 금·크림슨 **SP 코너 배지**와 `#01~#60` 번호가 붙고, 잠긴 카드는 해금 조건이 그대로 보여요.
+- **뷰어 `일반 ↔ 🔥 SP` 플립 버튼** — 전체화면 화보 뷰어 아래에 플립 버튼이 생겨 같은 카드의 일반 화보 ↔ 각성 SP V3를 즉시 오갈 수 있어요(SP 잠금이면 조건 토스트).
+- **SP 해금 규칙(새 저장 키 0개)** — 기존 `fruitmerge.best.challenge`(🔥 하드코어 최고 점수)와 `fruitmerge.best.timeattack`(⏱️ 타임어택 최고 점수)만으로 60장이 사다리처럼 열려요. ① 하드코어 입문 20장(300 → 5,500점) ② 타임어택 각성 20장(1,000 → 10,000점) ③ 하드코어 고득점 15장(6,000 → 16,000점) ④ 하드코어 전설 5장(18,000 → 28,000점). 각 카드 아래에 조건이 표시되고, 갤러리 헤더·SP 도감 상단에 `🔥 SP N / 60`·`일반 N + 🔥 SP M · 총 T / 120장`이 실시간으로 반영돼요.
+- **🔑 관리자 모드(PIN `2690`) = 120장 전체 임시 해금** — 일반 60 + SP 60, SP 카드에도 SP 배지·카드 ID 배지(`f_8` · `ny_cabin` · `sg05` 등)가 붙고 시작 화면 배지는 `120장`이 돼요. 세션 메모리 전용이라 저장값 8키는 그대로예요.
+- **용량 최적화** — 일반 카드 43장을 720×960 JPG(8.9MB) → **540×720 WebP q74(2.4MB)** 로 바꿔 참조를 `.webp`로 정리했어요. SP 60장은 540×960 WebP q75(3.6MB)로 변환해 피클 미니앱 **폴더 80파일 제한(68파일 사용 중)** 때문에 `SG_IMGS`와 같은 **data URI(`SP_IMGS`)** 로 `index.html`에 심었어요. 미니앱 전체 번들 약 **25MiB**(≤ 28.5MiB).
+- **그대로인 것** — 일반 카드 60장(2027 새해 스페셜 UR `ny_cabin`·`ny_festival` 포함) · LIVE 13종 mp4/webp + `ch_santorini` 등 LIVE 토글 · 세트 도감 · 해금 조건 · 관리자 PIN `2690` · Android 뒤로가기(popstate) 가드 · 저장 키 변경 0 · 피클 미니앱 스토어 `v9.0` · `app.py`.
+- `sw.js` 캐시가 `fruit-merge-v11-0`으로 올라갔어요(프리캐시 목록도 `.webp`로 교체).
 
 ## v10.4에 새로 담긴 것 — ✨ 2027 새해 스페셜 UR 2종 (#59·#60) · 카드 60장 완성
 
@@ -146,10 +156,10 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v10.4, 단일 HTML) |
+| `index.html` | 게임 본체 (v11.0, 단일 HTML · SP_IMGS data URI 포함 약 7.4MiB) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v10-4`) |
-| `assets/` | `app_icon.png`, 2D 셀 애니 기본 화보 `f_1~10.jpg`(스마트 줌인), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 3장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개), 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개 (총 88개 = 앱 아이콘 1 + 카드 jpg 43 + 애니메이션 WebP 22 + mp4 22) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v11-0`) |
+| `assets/` | `app_icon.png`, 일반 카드 43장 `*.webp`(540×720 WebP q74 · `f_1~10`·`e_*`·`c_*`·`x_*`·`w_*`·`s_*`·`ch_*`), 2027 새해 스페셜 `ny_cabin.webp`·`ny_festival.webp`, LIVE 2D 루프 `ch_*_live.mp4` 9개 + `sg*_live.mp4` 13개(총 22 mp4 · 피클 미니앱용 애니메이션 WebP 22개), 앱 아이콘 1 (총 90개 = 카드 webp 45 + 애니메이션 WebP 22 + mp4 22 + 앱 아이콘 1) · SP V3 60장은 `index.html` 안 data URI(`SP_IMGS`) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |
 

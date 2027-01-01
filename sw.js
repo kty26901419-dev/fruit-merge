@@ -3,7 +3,7 @@
  * - 이미지·영상·아이콘(assets/*, icons/*)은 cache-first로 미리 받아 둔 파일을 바로 씁니다.
  * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: fruit-merge-v11-0).
  */
-const CACHE_NAME = 'fruit-merge-v11-0-1';
+const CACHE_NAME = 'fruit-merge-v11-1';
 const PRECACHE_URLS = [
   './',
   './index.html',

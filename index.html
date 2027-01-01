@@ -1834,6 +1834,69 @@ body.admin-on .sp-card .sp-meta{padding-bottom:22px}
   .gal-ed-tab{font-size:13.5px}
   .lb-flip{font-size:12.5px; padding:0 10px}
 }
+
+/* ══════════════ v11.1: 🔥 SP V3 라이브 모션 FX (제로바이트 CSS/JS · transform/opacity GPU 합성 · 새 저장 키 0) ══════════════ */
+/* 1) SP 전체화면 뷰어 — 호흡형 켄 번즈(카드 idx 별 주기·강도·방향·위상 변화) + 포인터 3D 틸트(최대 ±5°, --sp-rx/--sp-ry) */
+#lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{
+  animation:encoreBorder 2.4s linear infinite, spBreathe var(--sp-bd,7.2s) ease-in-out var(--sp-bdel,0s) infinite alternate;
+  will-change:transform; transform-origin:50% 50%}
+@keyframes spBreathe{
+  0%{transform:perspective(900px) rotateX(var(--sp-rx,0deg)) rotateY(var(--sp-ry,0deg)) scale(1) translate(0%,0%)}
+  100%{transform:perspective(900px) rotateX(var(--sp-rx,0deg)) rotateY(var(--sp-ry,0deg)) scale(var(--sp-bs,1.06)) translate(var(--sp-tx,1.2%),var(--sp-ty,-0.8%))}}
+/* SP 전용 오버레이 프레임(이미지 위에 정확히 겹침 · pointer-events:none) — 림라이트 · 대각 홀로그램 스윕 · 엠버 파티클 */
+.lb-sp-fx{position:absolute; left:0; top:0; width:0; height:0; border-radius:18px; overflow:hidden; pointer-events:none; z-index:2;
+  transform-origin:50% 50%; will-change:transform; opacity:0; transition:opacity .28s ease;
+  transform:perspective(900px) rotateX(calc(var(--sp-rx,0deg) * 1.15)) rotateY(calc(var(--sp-ry,0deg) * 1.15))}
+.lb-sp-fx.on{opacity:1; animation:spFxBreathe var(--sp-bd,7.2s) ease-in-out var(--sp-bdel,0s) infinite alternate}
+@keyframes spFxBreathe{
+  0%{transform:perspective(900px) rotateX(calc(var(--sp-rx,0deg) * 1.15)) rotateY(calc(var(--sp-ry,0deg) * 1.15)) scale(1) translate(0%,0%)}
+  100%{transform:perspective(900px) rotateX(calc(var(--sp-rx,0deg) * 1.15)) rotateY(calc(var(--sp-ry,0deg) * 1.15)) scale(var(--sp-bs,1.06)) translate(var(--sp-tx,1.2%),var(--sp-ty,-0.8%))}}
+.lb-sp-fx[hidden]{display:none}
+.sp-fx-rim{position:absolute; inset:0; border-radius:18px; opacity:.7; animation:spRim 2.8s ease-in-out infinite alternate;
+  box-shadow:inset 0 0 0 2px rgba(255,230,160,.5), inset 0 0 20px rgba(255,110,80,.24), inset 0 0 54px rgba(255,180,70,.13)}
+@keyframes spRim{from{opacity:.4}to{opacity:.94}}
+.sp-fx-sheen{position:absolute; inset:-12%; pointer-events:none; mix-blend-mode:screen; transform:translateX(-130%);
+  background:linear-gradient(112deg, rgba(255,214,120,0) 40%, rgba(255,224,150,.14) 45%, rgba(255,248,224,.30) 50%, rgba(255,150,120,.16) 54%, rgba(228,71,94,.09) 58%, rgba(228,71,94,0) 63%);
+  animation:spSheen 4.8s cubic-bezier(.4,0,.2,1) var(--sp-sdel,0s) infinite}
+@keyframes spSheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+.sp-fx-parts{position:absolute; inset:0; overflow:hidden}
+.sp-fx-i{position:absolute; border-radius:50%; opacity:0;
+  background:radial-gradient(circle at 35% 35%, #FFFBE6 0%, var(--sp-c,#FFE08A) 46%, rgba(255,150,60,0) 72%);
+  box-shadow:0 0 6px 1px var(--sp-g,rgba(255,196,90,.55));
+  animation:spEmber var(--sp-ed,6.4s) linear var(--sp-edl,0s) infinite; will-change:transform,opacity}
+@keyframes spEmber{
+  0%{transform:translate3d(0,0,0) scale(.5); opacity:0}
+  12%{opacity:var(--sp-eo,.85)}
+  68%{opacity:calc(var(--sp-eo,.85) * .7)}
+  100%{transform:translate3d(var(--sp-edx,10px), var(--sp-ery,-320px), 0) scale(1.15); opacity:0}}
+/* 뷰어 상단 ✨ 모션 ON/OFF 토글 (SP 뷰일 때만 표시 · 320px 에서도 넘침 없음) */
+.lb-sp-motion{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; min-height:32px; padding:2px 10px 1px; border-radius:999px;
+  background:rgba(46,20,10,.78); border:1.5px solid rgba(255,211,78,.55); color:#FFE3A8;
+  font-family:Jua,Pretendard,sans-serif; font-size:12px; letter-spacing:.01em; white-space:nowrap; transition:transform .07s, background .12s, box-shadow .12s}
+.lb-sp-motion b{font-family:Barlow Condensed,Jua,sans-serif; font-size:11px; letter-spacing:.03em}
+.lb-sp-motion.on{background:linear-gradient(180deg,#FFF0C2,#FFC24E 60%,#FF8A4A); border-color:#FFF6D8; color:#5A1A00; box-shadow:0 0 10px rgba(255,170,70,.55)}
+.lb-sp-motion:active{transform:scale(.94)}
+.lb-sp-motion[hidden]{display:none}
+/* 2) SP 도감 [🔥 SP 60] 썸네일 — 해금 카드(.sp-card.on)에만 금속성 골드 시머 스윕(스태거드 딜레이 · 레이아웃 영향 0) */
+.sp-card.on::after{content:""; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:11px;
+  background:linear-gradient(112deg, rgba(255,220,140,0) 33%, rgba(255,236,190,.20) 43%, rgba(255,252,236,.44) 50%, rgba(255,170,120,.22) 57%, rgba(228,71,94,.10) 62%, rgba(228,71,94,0) 70%);
+  transform:translateX(-125%); animation:spCardSheen var(--sp-sdur,5.2s) ease-in-out var(--sp-sd,0s) infinite; will-change:transform}
+@keyframes spCardSheen{0%{transform:translateX(-125%)}46%,100%{transform:translateX(125%)}}
+/* 3) 화보 연출 OFF(또는 모션 OFF) · prefers-reduced-motion: reduce → 모션만 끄고 기존 테두리 반짝임/일반 화보는 그대로 */
+body.sp-motion-off .sp-card.on::after{display:none}
+body.sp-motion-off .lb-sp-fx{display:none}
+body.sp-motion-off #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBorder 2.4s linear infinite}
+@media (max-width:350px){
+  .lb-sp-motion{padding:2px 7px 1px; min-height:30px; font-size:11px}
+  .lb-sp-motion b{font-size:10px}
+  .lb-sp-mtxt{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .sp-card.on::after{display:none}
+  .lb-sp-fx{display:none}
+  .sp-fx-rim{animation:none}
+  #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBorder 2.4s linear infinite}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2125,6 +2188,8 @@ body.admin-on .sp-card .sp-meta{padding-bottom:22px}
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="내 화보 슬라이드 감상">
   <div class="lb-top">
     <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <!-- v11.1: ✨ SP 모션 ON/OFF (SP 뷰일 때만 표시) -->
+    <button type="button" class="lb-sp-motion on" id="lbSpMotion" aria-pressed="true" aria-label="✨ SP 모션 끄기" hidden>✨ <span class="lb-sp-mtxt">모션 </span><b id="lbSpMotionState">ON</b></button>
     <button type="button" class="lb-admin-pill" id="lbAdminOff" hidden aria-label="관리자 모드 끄기">🔑 관리자 ON · 끄기</button>
     <span class="lb-live-pill" id="lbLivePill" hidden><i></i>LIVE</span>
     <button type="button" class="lb-x" id="lbX" aria-label="화보 감상 닫기">✕</button>
@@ -2134,6 +2199,8 @@ body.admin-on .sp-card .sp-meta{padding-bottom:22px}
       <img class="lb-img" id="lbImg" alt="" src="" draggable="false">
       <video class="lb-img lb-video" id="lbVideo" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-hidden="true" hidden></video>
       <img class="lb-img lb-live-img" id="lbLiveImg" alt="" draggable="false" hidden>
+      <!-- v11.1: 🔥 SP V3 라이브 모션 FX 오버레이 (림라이트 · 홀로그램 스윕 · 엠버 파티클 · 3D 틸트) -->
+      <div class="lb-sp-fx" id="lbSpFx" aria-hidden="true" hidden><span class="sp-fx-rim"></span><span class="sp-fx-sheen"></span><span class="sp-fx-parts" id="lbSpParts"></span></div>
       <div class="lb-meta">
         <span class="grade-badge gr-R lb-grade" id="lbGrade">R</span>
         <span class="lb-col" id="lbCol"></span>
@@ -4553,6 +4620,7 @@ function updatePhotoFxToggleUI() {
     els.photoFxToggle.setAttribute('aria-label', state.photoFx ? '✨ 화보 연출 끄기' : '✨ 화보 연출 켜기');
   }
   if (els.photoFxState) els.photoFxState.textContent = state.photoFx ? 'ON' : 'OFF';
+  updateSpMotionUI();   // v11.1: SP 모션(썸네일 시머 포함)도 화보 연출 스위치에 연동
 }
 function togglePhotoFx(force) {
   var next = (force === undefined || force === null) ? !state.photoFx : !!force;
@@ -4564,6 +4632,7 @@ function togglePhotoFx(force) {
     state.feverWmAlpha = 0; state.feverWmKey = ''; state.feverWmSrc = '';
   }
   updatePhotoFxToggleUI();
+  spFxRefreshSlide();   // v11.1: SP 뷰어가 열려 있으면 모션도 즉시 ON/OFF
   hudDirty.any = true;
   return next;
 }
@@ -4750,6 +4819,7 @@ var state = {
   maidParlorCutShown: false, maidParlorCutPending: false, maidParlorCutMsg: '',
   // ── v9.5: 🔥 화보 파바방 3종 (세션 메모리 상태 · 새 저장 키 없음) ──
   photoFx: PHOTO_FX_DEFAULT,    // ✨ 화보 연출 ON/OFF (기본 ON · 갤러리 헤더 토글 · 저장 안 함)
+  spMotion: true,               // v11.1: 🔥 SP V3 라이브 모션 FX ON/OFF (세션 메모리 · 기본 ON · 저장 안 함 · 화보 연출 OFF 시 함께 OFF)
   stageSlashT: -1,              // ⚡ 스테이지업 화보 슬래시 컷인 나이(초), -1=숨김
   stageSlashIdx: -1,            // 슬래시에 표시한 스테이지 인덱스
   stageSlashKey: '',            // 슬래시에 쓴 화보 키 ('' = 엠블럼 폴백)
@@ -7662,7 +7732,9 @@ function initEls() {
     // v9.4: 🌈 스테이지 진화 — 스테이지 필 · STAGE UP! 배너
     'app', 'stageRow', 'stagePill', 'stageCode', 'stageEmoji', 'stageName', 'stageFill', 'stageNext', 'stageBanner', 'stageBannerTxt',
     // v10.0.1: 🔑 관리자 미리보기 모드 (배지 · PIN 모달 · 카드 ID)
-    'adminPill', 'galAdminPill', 'lbAdminOff', 'lbAdmId', 'adminPinVeil', 'adminPinCard', 'adminPinDots', 'adminPinSub', 'adminPinClose', 'adminPinPad'];
+    'adminPill', 'galAdminPill', 'lbAdminOff', 'lbAdmId', 'adminPinVeil', 'adminPinCard', 'adminPinDots', 'adminPinSub', 'adminPinClose', 'adminPinPad',
+    // v11.1: 🔥 SP V3 라이브 모션 FX (뷰어 오버레이 · 모션 토글)
+    'lbSpFx', 'lbSpParts', 'lbSpMotion', 'lbSpMotionState'];
   for (var i = 0; i < ids.length; i++) {
     try { els[ids[i]] = document.getElementById(ids[i]); } catch (e) { els[ids[i]] = null; }
   }
@@ -7813,6 +7885,8 @@ function resize() {
   updateStageHud();
   fitScoreText();
   render();
+  // v11.1: 뷰어가 열린 채 창 크기가 바뀌면 SP 모션 오버레이 프레임도 다시 맞춤
+  try { if (els.lbSlide && els.lbSlide.classList && els.lbSlide.classList.contains('sp-fx-on')) requestAnimationFrame(function () { spFxLayout(); }); } catch (e) {}
 }
 
 // ────────────────────────── 다음 과일 미리보기 ──────────────────────────
@@ -8517,6 +8591,10 @@ function renderSlide() {
   }
   // v8.4: 현재 슬라이드가 LIVE 2D(ch_5 · ch_10)면 <video>를 재생, 아니면 정지 이미지 · 영상 해제
   updateLiveSlide(it, v);
+  // v11.1: 🔥 SP V3 라이브 모션 FX — SP 뷰일 때만 켜짐 · 일반 뷰로 플립하면 즉시 해제(일반 LIVE 재생은 updateLiveSlide 가 처리)
+  spFxApplyView(v);
+  if (els.lbSpMotion) els.lbSpMotion.hidden = !v.sp;
+  if (v.sp) { try { requestAnimationFrame(function () { spFxLayout(); }); } catch (e) {} }
   return true;
 }
 // 슬라이드 등장 방향 애니메이션 (dir > 0 다음 → 오른쪽에서, dir < 0 이전 → 왼쪽에서, 0 첫 표시 → 페이드)
@@ -8660,6 +8738,7 @@ function slideSwipeEnd(x) {
 function slideSwipeCancel() {
   slideDrag.active = false;
   if (els.lbSlide && els.lbSlide.style) { els.lbSlide.style.transition = ''; els.lbSlide.style.transform = ''; }
+  spFxTiltRelease();   // v11.1
 }
 function onSlidePointerDown(e) {
   if (!e || e.isPrimary === false) return;
@@ -8671,6 +8750,7 @@ function onSlidePointerDown(e) {
 }
 function onSlidePointerMove(e) {
   if (!e) return;
+  spFxTiltMove(e);   // v11.1: SP 모션 뷰어 3D 틸트/패럴랙스(최대 ±5°)
   if (slideSwipeMove(Number(e.clientX) || 0, Number(e.clientY) || 0)) {
     if (e.preventDefault) e.preventDefault();
   }
@@ -8679,6 +8759,7 @@ function onSlidePointerUp(e) {
   if (!e) return;
   var cx = (typeof e.clientX === 'number' && isFinite(e.clientX)) ? e.clientX : null;
   slideSwipeEnd(cx);
+  spFxTiltRelease();   // v11.1: 손을 떼면 부드럽게 제자리로
 }
 function onSlideTouchStart(e) {
   if (!e || !e.touches || !e.touches.length) return;
@@ -10495,6 +10576,7 @@ function closeLightbox(fromPop) {
   state.lightboxList = [];
   state.lightboxSp = false;
   state.lightboxSrc = 'mine';
+  spFxApplyView(null);   // v11.1: 뷰어를 닫으면 SP 모션 FX·틸트 즉시 해제
   if (els.lightbox) els.lightbox.hidden = true;
   adminSyncUI();   // v10.0.1
   if (!fromPop) fmHistBack();  // v9.9.1: UI(✕ · 닫기 · 배경 · Esc)로 닫으면 쌓은 칸 걷어내기
@@ -11983,11 +12065,16 @@ function bindEvents() {
   onClick(els.galEdSp, function () { setGalEdition('sp'); });
   if (els.galSpPane && els.galSpPane.addEventListener) els.galSpPane.addEventListener('click', onSpPaneClick);
   onClick(els.lbFlip, function () { toggleLbEdition(); });
+  // v11.1: ✨ SP 모션 ON/OFF 토글 (뷰어 상단 · SP 뷰 전용)
+  onClick(els.lbSpMotion, function () { toggleSpMotion(); sndUi(); });
   // v8.4: 🏆 세트 도감 보상 받기 · LIVE ON/OFF · 영상 오류 폴백
   if (els.setList && els.setList.addEventListener) els.setList.addEventListener('click', onSetListClick);
   onClick(els.lbLive, function () { toggleLiveSlide(); });
   if (els.lbVideo && els.lbVideo.addEventListener) els.lbVideo.addEventListener('error', onLiveVideoError);
   if (els.lbLiveImg && els.lbLiveImg.addEventListener) els.lbLiveImg.addEventListener('error', onLiveImgError);
+  // v11.1: SP 모션 FX — 이미지 로드/리사이즈 때 오버레이 프레임을 이미지 영역에 재정렬 · 포인터 이탈 시 틸트 복귀
+  if (els.lbImg && els.lbImg.addEventListener) els.lbImg.addEventListener('load', function () { try { if (els.lbSlide && els.lbSlide.classList && els.lbSlide.classList.contains('sp-fx-on')) spFxLayout(); } catch (e) {} });
+  if (els.lbViewport && els.lbViewport.addEventListener) els.lbViewport.addEventListener('pointerleave', function () { spFxTiltRelease(); });
   onClick(els.btnSlidePlay, function () { startSlideFromMine(); });
   onClick(els.btnMineStart, function () { onMineStartClick(); });
   if (els.galMineGrid && els.galMineGrid.addEventListener) els.galMineGrid.addEventListener('click', onGalMineClick);
@@ -12409,7 +12496,9 @@ function spCardHtml(e) {
   var full = e.title + ' · 🔥 SP V3';
   var badge = '<span class="sp-badge" aria-label="SP V3 각성">SP</span><span class="sp-no">' + no + '</span>';
   if (un) {
-    return '<button type="button" class="sp-card on" data-sp="' + e.idx + '" aria-label="' + escHtml(full) + ' 크게 보기">' + badge +
+    // v11.1: 금속성 골드 시머 스윕 — 카드마다 딜레이/주기를 살짝 어긋나게(스태거드)
+    var spSd = ((e.idx % 10) * 0.45).toFixed(2), spSdur = (4.6 + (e.idx % 5) * 0.35).toFixed(2);
+    return '<button type="button" class="sp-card on" data-sp="' + e.idx + '" style="--sp-sd:' + spSd + 's;--sp-sdur:' + spSdur + 's" aria-label="' + escHtml(full) + ' 크게 보기">' + badge +
       '<img class="sp-img" src="' + img + '" alt="' + escHtml(full) + '" draggable="false">' +
       adminIdSpan(e.id) +
       '<span class="sp-view">보기</span>' +
@@ -12531,6 +12620,184 @@ function toggleLbEdition() {
   renderSlide();
   sndUi();
   return true;
+}
+
+
+// ══════════════════════ v11.1: 🔥 SP V3 라이브 모션 FX (제로바이트 CSS/JS · transform/opacity GPU 합성 · 새 저장 키 0) ══════════════════════
+// SP 뷰어: 호흡형 켄 번즈(카드 idx 별 강도·방향·주기 변화) + 금/크림슨 홀로그램 림라이트 스윕 + 금빛 엠버 보케 파티클 + 포인터 3D 틸트(최대 ±5°)
+// SP 도감 썸네일: 금속성 골드 시머 스윕(스태거드 딜레이) · 일반 모드/일반 LIVE 카드는 100% 무손상 · prefers-reduced-motion 존중
+var spTilt = { rx: 0, ry: 0, raf: 0 };
+var spFxPartSig = '';
+function spMotionReduced() {
+  try { return !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+}
+function spMotionAllowed() { return !!(state.photoFx && state.spMotion && !spMotionReduced()); }
+function spFxHash(str) {
+  var h = 2166136261, i;
+  str = String(str || 'sp');
+  for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) || 1;
+}
+function spFxRng(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 1831565813) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function spFxTiltApply() {
+  var sl = els && els.lbSlide;
+  if (!sl || !sl.style) return;
+  sl.style.setProperty('--sp-rx', spTilt.rx.toFixed(3) + 'deg');
+  sl.style.setProperty('--sp-ry', spTilt.ry.toFixed(3) + 'deg');
+}
+function spFxTiltSet(rx, ry) {
+  if (spTilt.raf) { try { cancelAnimationFrame(spTilt.raf); } catch (e) {} spTilt.raf = 0; }
+  rx = Math.max(-5, Math.min(5, Number(rx) || 0));
+  ry = Math.max(-5, Math.min(5, Number(ry) || 0));
+  spTilt.rx = rx; spTilt.ry = ry;
+  spFxTiltApply();
+}
+function spFxTiltRelease() {
+  if (!spTilt.rx && !spTilt.ry) return;
+  if (spTilt.raf) return;
+  var r0 = spTilt.rx, y0 = spTilt.ry, t0 = 0;
+  function step(ts) {
+    if (!t0) t0 = ts || 1;
+    var t = Math.max(0, Math.min(1, ((ts || t0) - t0) / 320));
+    var e = 1 - Math.pow(1 - t, 3);
+    spTilt.rx = r0 * (1 - e); spTilt.ry = y0 * (1 - e);
+    spFxTiltApply();
+    if (t < 1) { spTilt.raf = requestAnimationFrame(step); }
+    else { spTilt.raf = 0; spTilt.rx = 0; spTilt.ry = 0; spFxTiltApply(); }
+  }
+  try { spTilt.raf = requestAnimationFrame(step); }
+  catch (e) { spTilt.raf = 0; spTilt.rx = 0; spTilt.ry = 0; spFxTiltApply(); }
+}
+function spFxTiltReset() {
+  if (spTilt.raf) { try { cancelAnimationFrame(spTilt.raf); } catch (e) {} spTilt.raf = 0; }
+  spTilt.rx = 0; spTilt.ry = 0;
+  spFxTiltApply();
+}
+// 포인터(터치 드래그·마우스 이동) 위치에 따라 최대 ±5° 3D 틸트 — 손가락 쪽이 살짝 다가오는 방향
+function spFxTiltMove(e) {
+  var sl = els && els.lbSlide, vp = els && els.lbViewport;
+  if (!sl || !vp || !sl.classList || !sl.classList.contains('sp-fx-on')) return;
+  if (!e) return;
+  var r = vp.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  var nx = Math.max(-1, Math.min(1, ((Number(e.clientX) || 0) - r.left) / r.width * 2 - 1));
+  var ny = Math.max(-1, Math.min(1, ((Number(e.clientY) || 0) - r.top) / r.height * 2 - 1));
+  spFxTiltSet(ny * 5, -nx * 5);
+}
+// 엠버/골드 보케 파티클 — 카드 키 시드로 결정적 생성(카드마다 다름) · 프레임 높이에 맞춰 상승 거리 계산
+function spFxBuildParticles(key, idx, w, h) {
+  var box = els && els.lbSpParts;
+  if (!box) return;
+  var sig = key + '|' + Math.round(w) + 'x' + Math.round(h);
+  if (sig === spFxPartSig) return;
+  spFxPartSig = sig;
+  var rnd = spFxRng(spFxHash(key + '#parts'));
+  var cols = ['#FFE08A', '#FFC24E', '#FF9A7A', '#FFD9A0', '#FFB347'];
+  var hh = '';
+  var N = 12, i;
+  for (i = 0; i < N; i++) {
+    var sz = (2.4 + rnd() * 4.2).toFixed(1);
+    var lx = (4 + rnd() * 92).toFixed(1);
+    var ty0 = (58 + rnd() * 40).toFixed(1);   // 화면 아래쪽에서 피어오름
+    var rise = Math.round(h * (0.42 + rnd() * 0.55));
+    var dx = Math.round((rnd() - 0.5) * 44);
+    var dur = (5.2 + rnd() * 4.2).toFixed(2);
+    var dly = (-(rnd() * 8.4)).toFixed(2);
+    var eo = (0.55 + rnd() * 0.4).toFixed(2);
+    var c = cols[i % cols.length];
+    hh += '<i class="sp-fx-i" style="left:' + lx + '%;top:' + ty0 + '%;width:' + sz + 'px;height:' + sz + 'px;' +
+      '--sp-c:' + c + ';--sp-ed:' + dur + 's;--sp-edl:' + dly + 's;--sp-edx:' + dx + 'px;--sp-ery:-' + rise + 'px;--sp-eo:' + eo + '"></i>';
+  }
+  box.innerHTML = hh;
+}
+// 오버레이 프레임을 현재 SP 이미지 영역에 정확히 맞춤 (회전/스케일 transform 전 레이아웃 값 기준)
+function spFxLayout() {
+  var fx = els && els.lbSpFx, img = els && els.lbImg, sl = els && els.lbSlide;
+  if (!fx || !img || !sl || fx.hidden) return false;
+  var w = img.offsetWidth, h = img.offsetHeight, x = img.offsetLeft, y = img.offsetTop;
+  if (!w || !h) return false;
+  fx.style.left = x + 'px'; fx.style.top = y + 'px';
+  fx.style.width = w + 'px'; fx.style.height = h + 'px';
+  var key = sl.getAttribute('data-sp-fx-key') || 'sp';
+  var idx = parseInt(sl.getAttribute('data-sp-fx-idx') || '0', 10) || 0;
+  spFxBuildParticles(key, idx, w, h);
+  return true;
+}
+// renderSlide 에서 현재 슬라이드 뷰(v)를 받아 호출 — SP + 모션 허용일 때만 켜고, 아니면 즉시 전부 해제(일반 화보 100% 무손상)
+function spFxApplyView(v) {
+  var sl = els && els.lbSlide, fx = els && els.lbSpFx;
+  if (!sl || !sl.classList) return;
+  var on = !!(v && v.sp && state.lightbox && spMotionAllowed());
+  if (!on) {
+    sl.classList.remove('sp-fx-on');
+    sl.removeAttribute('data-sp-fx-key');
+    sl.removeAttribute('data-sp-fx-idx');
+    spFxTiltReset();
+    spFxPartSig = '';
+    if (fx) { fx.classList.remove('on'); fx.hidden = true; try { if (els.lbSpParts) els.lbSpParts.innerHTML = ''; } catch (e) {} }
+    return;
+  }
+  var key = v.id || 'sp';
+  var e = key ? spEntryById(key) : null;
+  var idx = (e && typeof e.idx === 'number') ? e.idx : 0;
+  var rnd = spFxRng(spFxHash(key + ':' + idx));
+  var bd = 6.5 + rnd() * 1.5;                  // 호흡 주기 6.5 ~ 8.0s
+  var bs = 1.05 + rnd() * 0.01;                // scale 1.05 ~ 1.06
+  var tx = (rnd() < 0.5 ? -1 : 1) * (0.8 + rnd() * 0.4);   // ±0.8 ~ ±1.2%
+  var ty = (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.3);   // ±0.5 ~ ±0.8%
+  var bdel = -(rnd() * bd);                    // 카드마다 다른 위상에서 시작
+  var sdel = rnd() * 2.4;                      // 스윕 시작도 카드마다 다르게
+  sl.style.setProperty('--sp-bd', bd.toFixed(2) + 's');
+  sl.style.setProperty('--sp-bs', bs.toFixed(3));
+  sl.style.setProperty('--sp-tx', tx.toFixed(2) + '%');
+  sl.style.setProperty('--sp-ty', ty.toFixed(2) + '%');
+  sl.style.setProperty('--sp-bdel', bdel.toFixed(2) + 's');
+  sl.style.setProperty('--sp-sdel', sdel.toFixed(2) + 's');
+  sl.setAttribute('data-sp-fx-key', key);
+  sl.setAttribute('data-sp-fx-idx', String(idx));
+  sl.classList.add('sp-fx-on');
+  spFxTiltReset();
+  spFxPartSig = '';
+  if (fx) {
+    fx.hidden = false;
+    spFxLayout();
+    try { fx.classList.add('on'); } catch (e2) {}
+  }
+}
+function spFxRefreshSlide() {
+  if (!state.lightbox) return;
+  var list = state.lightboxList || [];
+  var it = list[state.lightboxPos];
+  if (!it) return;
+  spFxApplyView(viewForSlide(it));
+  try { requestAnimationFrame(function () { spFxLayout(); }); } catch (e) {}
+}
+function updateSpMotionUI() {
+  var on = !!state.spMotion;
+  if (els.lbSpMotion) {
+    els.lbSpMotion.classList.toggle('on', on);
+    els.lbSpMotion.setAttribute('aria-pressed', on ? 'true' : 'false');
+    els.lbSpMotion.setAttribute('aria-label', on ? '✨ SP 모션 끄기' : '✨ SP 모션 켜기');
+  }
+  if (els.lbSpMotionState) els.lbSpMotionState.textContent = on ? 'ON' : 'OFF';
+  try {
+    if (document.body && document.body.classList) document.body.classList.toggle('sp-motion-off', !(state.photoFx && state.spMotion));
+  } catch (e) {}
+}
+function toggleSpMotion(force) {
+  var next = (force === undefined || force === null) ? !state.spMotion : !!force;
+  state.spMotion = next;
+  updateSpMotionUI();
+  spFxRefreshSlide();
+  return next;
 }
 
 // ────────────────────────── 테스트/디버그 훅 ──────────────────────────
@@ -12724,6 +12991,45 @@ if (typeof window !== 'undefined') {
       spCatalog: spCatalog, spEntryById: spEntryById, spUnlockedEntry: spUnlockedEntry, spUnlockedCount: spUnlockedCount,
       spCardHtml: spCardHtml, renderSpPane: renderSpPane, openSpCard: openSpCard, setGalEdition: setGalEdition,
       viewForSlide: viewForSlide, spViewOf: spViewOf, toggleLbEdition: toggleLbEdition, allCatalogItems: allCatalogItems,
+      // v11.1: 🔥 SP V3 라이브 모션 FX
+      toggleSpMotion: toggleSpMotion, spMotionAllowed: spMotionAllowed, spMotionReduced: spMotionReduced, updateSpMotionUI: updateSpMotionUI,
+      spFxApplyView: spFxApplyView, spFxLayout: spFxLayout, spFxRefreshSlide: spFxRefreshSlide, spFxTiltMove: spFxTiltMove, spFxTiltSet: spFxTiltSet, spFxTiltRelease: spFxTiltRelease, spFxTiltReset: spFxTiltReset,
+      getV111State: function () {
+        var g = function (id) { return document.getElementById(id); };
+        var img = g('lbImg'), fx = g('lbSpFx'), sl = g('lbSlide'), btn = g('lbSpMotion'), parts = g('lbSpParts');
+        var cs = null, csf = null;
+        try { cs = img ? getComputedStyle(img) : null; } catch (e) {}
+        try { csf = fx ? getComputedStyle(fx) : null; } catch (e) {}
+        var r = fx && !fx.hidden ? fx.getBoundingClientRect() : null;
+        var ir = img ? img.getBoundingClientRect() : null;
+        var sheen = fx ? fx.querySelector('.sp-fx-sheen') : null;
+        var rim = fx ? fx.querySelector('.sp-fx-rim') : null;
+        var sheenAnim = '', rimAnim = '', partAnim = '';
+        try { sheenAnim = sheen ? getComputedStyle(sheen).animationName : ''; } catch (e) {}
+        try { rimAnim = rim ? getComputedStyle(rim).animationName : ''; } catch (e) {}
+        var pi = parts ? parts.querySelector('.sp-fx-i') : null;
+        try { partAnim = pi ? getComputedStyle(pi).animationName : ''; } catch (e) {}
+        return {
+          spMotion: !!state.spMotion, photoFx: !!state.photoFx, reduced: spMotionReduced(), allowed: spMotionAllowed(),
+          slideFxOn: !!(sl && sl.classList && sl.classList.contains('sp-fx-on')),
+          slideVars: sl && sl.style ? { bd: sl.style.getPropertyValue('--sp-bd'), bs: sl.style.getPropertyValue('--sp-bs'), tx: sl.style.getPropertyValue('--sp-tx'), ty: sl.style.getPropertyValue('--sp-ty'), rx: sl.style.getPropertyValue('--sp-rx'), ry: sl.style.getPropertyValue('--sp-ry'), sdel: sl.style.getPropertyValue('--sp-sdel') } : null,
+          fxKey: sl ? sl.getAttribute('data-sp-fx-key') : null, fxIdx: sl ? sl.getAttribute('data-sp-fx-idx') : null,
+          fxHidden: fx ? !!fx.hidden : null, fxOnClass: fx ? fx.classList.contains('on') : null,
+          fxBox: r ? { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) } : null,
+          imgBox: ir ? { x: Math.round(ir.left), y: Math.round(ir.top), w: Math.round(ir.width), h: Math.round(ir.height) } : null,
+          imgOffset: img ? { x: img.offsetLeft, y: img.offsetTop, w: img.offsetWidth, h: img.offsetHeight } : null,
+          fxDisplay: csf ? csf.display : null, fxOpacity: csf ? csf.opacity : null, fxTransform: csf ? csf.transform : null,
+          imgAnimName: cs ? cs.animationName : null, imgAnimDur: cs ? cs.animationDuration : null,
+          imgAnimDir: cs ? cs.animationDirection : null, imgAnimIter: cs ? cs.animationIterationCount : null,
+          imgAnimPlay: cs ? cs.animationPlayState : null, imgTransform: cs ? cs.transform : null,
+          sheenAnim: sheenAnim, sheenDur: sheen ? getComputedStyle(sheen).animationDuration : '', rimAnim: rimAnim, partAnim: partAnim,
+          partCount: parts ? parts.querySelectorAll('.sp-fx-i').length : 0, partDelays: parts ? Array.prototype.map.call(parts.querySelectorAll('.sp-fx-i'), function (n) { return getComputedStyle(n).animationDelay; }) : [],
+          tiltRx: +spTilt.rx.toFixed(3), tiltRy: +spTilt.ry.toFixed(3), tiltRaf: !!spTilt.raf,
+          btnHidden: btn ? !!btn.hidden : null, btnTxt: btn ? btn.textContent.replace(/\s+/g, ' ').trim() : null, btnOn: btn ? btn.classList.contains('on') : null, btnPressed: btn ? btn.getAttribute('aria-pressed') : null,
+          bodyOff: !!(document.body && document.body.classList && document.body.classList.contains('sp-motion-off'))
+        };
+      },
+
       getV110State: function () {
         var cat = spCatalog(), un = [], i;
         for (i = 0; i < cat.length; i++) if (spUnlockedEntry(cat[i])) un.push(cat[i].id);

@@ -1,9 +1,17 @@
-# 🍉 과일 머지 v10.3 PWA
+# 🍉 과일 머지 v10.4 PWA
 
-`과일 머지` v10.3 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
+`과일 머지` v10.4 미니앱을 휴대폰에 앱처럼 설치해 놀 수 있게 만든 독립 실행형 웹앱(PWA)입니다. 피클 앱 없이 아무 모바일 브라우저에서나 열 수 있습니다.
 
 - 배포 주소: <https://kty26901419-dev.github.io/fruit-merge/>
 - 저장소: <https://github.com/kty26901419-dev/fruit-merge>
+
+## v10.4에 새로 담긴 것 — ✨ 2027 새해 스페셜 UR 2종 (#59·#60) · 카드 60장 완성
+
+- **✨ 2027 새해 스페셜 UR 2종 추가로 카드가 58장 → 60장** — `#59 🛳️ 햇살 요트 캐빈 · 실크 파자마`(SUNLIT YACHT CABIN · SILK PAJAMA, ID `ny_cabin`)와 `#60 🧧 새해 페스티벌 · 크림슨 여신`(NEW YEAR FESTIVAL · CRIMSON GODDESS, ID `ny_festival`)을 📚 전체 도감 맨 아래 **「✨ 2027 새해 스페셜 UR (2종)」** 섹션(2열 · 붉은 금박 테두리 · 정적 UR)에 넣었어요. 승인받은 756×1344 원본을 540×960 WebP q88 로 변환해 `assets/ny_cabin.webp`(87KB) · `assets/ny_festival.webp`(116KB) 파일로 담았어요.
+- **해금 조건** — `#59`: 누적 플레이 2회 · `#60`: 최고 30,000점. 기존 저장값(`fruitmerge.plays` · `fruitmerge.best`)만으로 판정해서 **새 저장 키는 0개**. 관리자 모드(PIN `2690`)에서는 60장 전체가 항상 열리고 카드 ID 배지(`ny_cabin` · `ny_festival`)가 붙어요.
+- **같이 바뀐 숫자** — 시작 화면 「🖼️ 내 화보」 배지 · 갤러리 `✨ 내 화보만 (N)` · 뷰어 카운터(`59 / 60`, `60 / 60`) · 관리자 토스트(60장 미리보기)가 모두 60장 기준으로 자동 반영돼요.
+- **그대로인 것** — 기존 58장(2D 셀 애니 43장 + 소프트 글래머 UR 15장) · LIVE 13종 mp4/webp · 세트 도감 · 해금 조건 · 관리자 PIN `2690` · Android 뒤로가기 가드 · 저장 키 · 미니앱 스토어 `v9.0`.
+- `sw.js` 캐시가 `fruit-merge-v10-4`로 올라갔어요(미니앱 · 스토어 `v9.0`은 그대로).
 
 ## v10.3에 새로 담긴 것 — ✨ 소프트 글래머 UR 15장 2D 셀 애니 재촬영
 
@@ -138,9 +146,9 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 게임 본체 (v10.3, 단일 HTML) |
+| `index.html` | 게임 본체 (v10.4, 단일 HTML) |
 | `manifest.json` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v10-3`) |
+| `sw.js` | Service Worker — 셸은 network-first, 이미지·영상·아이콘은 cache-first (`CACHE_NAME = fruit-merge-v10-4`) |
 | `assets/` | `app_icon.png`, 2D 셀 애니 기본 화보 `f_1~10.jpg`(스마트 줌인), 스페셜 앙콜 `e_50k~e_500k.jpg`, 사이버 UR `c_300k~c_1m.jpg`, MYTHIC/EX `x_1500k~x_10m.jpg`, 월드 `w_*.jpg` 5장, 썸머 `s_*.jpg` 3장, 연쇄 히든 `ch_5.jpg`·`ch_10.jpg`·`ch_15.jpg` 3장, 스페셜 LIVE `ch_valk.jpg`·`ch_bunny.jpg`·`ch_santorini.jpg`·`ch_rashguard.jpg`·`ch_pool.jpg`·`ch_encore.jpg`, 정적 STAGE UR `ch_purple.jpg` · 정적 2.5D 메이드 UR `ch_maid_tea.jpg`·`ch_maid_parlor.jpg`, LIVE 2D 루프 `ch_5_live.mp4`·`ch_10_live.mp4`·`ch_15_live.mp4`·`ch_valk_live.mp4`·`ch_bunny_live.mp4`·`ch_santorini_live.mp4`·`ch_rashguard_live.mp4`·`ch_pool_live.mp4`·`ch_encore_live.mp4` 9개(+ 피클 미니앱용 애니메이션 WebP 9개), 소프트 글래머 UR LIVE mp4 13개 + 애니메이션 WebP 13개 (총 88개 = 앱 아이콘 1 + 카드 jpg 43 + 애니메이션 WebP 22 + mp4 22) |
 | `icons/` | `icon-192.png`, `icon-512.png` (2단 모찌 앱 아이콘) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 서빙 |

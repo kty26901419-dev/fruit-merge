@@ -1897,6 +1897,34 @@ body.sp-motion-off #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBo
   .sp-fx-rim{animation:none}
   #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBorder 2.4s linear infinite}
 }
+/* ══════════════ v11.2: 최상위 카테고리 분리 — 🌸 일반형(60) ↔ 🔥 챌린지 SP(60) · ✨ 내 화보만 · 📚 전체 도감 공통 ══════════════ */
+.gal-cat{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:3px; margin:0 0 8px; border-radius:15px;
+  background:linear-gradient(90deg,#FFE7D1,#FFF3E2 50%,#FFE0CC); border:1.5px solid #F2B784; box-shadow:inset 0 1px 2px rgba(120,70,30,.12);
+  transition:background .2s, border-color .2s, box-shadow .2s}
+.gal-cat[hidden]{display:none}
+.gal-cat-tab{min-height:44px; border-radius:11px; font-family:Jua,Pretendard,sans-serif; font-size:15px; color:#8A6440;
+  display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; padding:0 4px;
+  transition:background .15s, color .15s, box-shadow .15s}
+.gal-cat-tab.cat-normal.on{background:linear-gradient(180deg,#FFFDF5,#FFE7C4); color:#B4431E; box-shadow:0 2px 0 #D9A567, 0 0 0 1px #E8B06A}
+.gal-cat-tab:active{transform:scale(.97)}
+/* 🔥 챌린지 선택 — 바 전체가 진한 크림슨·골드 테마로 전환 */
+.gal-cat.on-sp{background:linear-gradient(90deg,#2A0D10,#4A1218 50%,#241014); border-color:#C99A3A; box-shadow:inset 0 1px 2px rgba(0,0,0,.4), 0 0 12px rgba(255,120,70,.28)}
+.gal-cat.on-sp .gal-cat-tab{color:#E7C99A}
+.gal-cat.on-sp .gal-cat-tab.cat-sp.on{background:linear-gradient(180deg,#FFE08A,#FF8A4A 45%,#E4475E); color:#fff; text-shadow:0 1px 0 rgba(90,10,10,.45); box-shadow:0 2px 0 #8A1B2A, 0 0 12px rgba(255,120,70,.6)}
+/* 🔥 챌린지 테마 틴트: 헤더 카운터 · 내 화보만 바 · 빈 상태 */
+#modalGallery.cat-sp .gal-count{color:#A3112B}
+#modalGallery.cat-sp .gal-mine-bar{background:linear-gradient(90deg,#3A0B12,#7A1424 55%,#C2374F); border-color:#FFD34E; box-shadow:0 3px 0 #5A0C1A, 0 0 14px rgba(255,140,80,.35)}
+#modalGallery.cat-sp .gal-mine-info b{color:#FFF3D6}
+#modalGallery.cat-sp .gal-mine-info small{color:#FFE0A8}
+#modalGallery.cat-sp .gal-mine-empty{background:linear-gradient(180deg,#2E0D13,#3E1119); border-color:#C99A3A; color:#FFE0A8}
+#modalGallery.cat-sp .gal-mine-empty b{color:#FFD34E}
+/* 🔥 챌린지 내 화보만 = 해금 SP 카드 3열 (SP 도감과 같은 sp-card · 골드 시머 .sp-card.on::after 재사용) */
+.gal-mine-grid.sp-mode{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.gal-mine-grid.sp-mode .sp-sub-row{grid-column:1 / -1}
+@media (max-width:350px){
+  .gal-cat-tab{font-size:12.5px; gap:2px}
+  .gal-mine-grid.sp-mode{gap:5px}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2132,6 +2160,11 @@ body.sp-motion-off #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBo
       <button type="button" class="photo-fx-toggle on" id="photoFxToggle" aria-pressed="true" aria-label="✨ 화보 연출 끄기">✨ 화보 연출 <b id="photoFxState">ON</b></button>
       <button type="button" class="admin-pill gal-admin-pill" id="galAdminPill" hidden aria-label="관리자 모드 끄기">🔑 관리자 ON · 끄기</button>
     </div>
+    <!-- v11.2: 최상위 카테고리 바 — ✨ 내 화보만 · 📚 전체 도감 공통 (🌸 일반형 60 ↔ 🔥 챌린지 SP 60) -->
+    <div class="gal-cat" id="galCatBar" role="tablist" aria-label="화보 카테고리 선택">
+      <button type="button" class="gal-cat-tab cat-normal on" id="galCatNormal" role="tab" aria-selected="true">🌸 일반형 (0/60)</button>
+      <button type="button" class="gal-cat-tab cat-sp" id="galCatSp" role="tab" aria-selected="false">🔥 챌린지 (0/60)</button>
+    </div>
     <div class="gal-filter" role="tablist" aria-label="화보 보기 방식">
       <button type="button" class="gal-filter-tab on" id="galFilterMine" role="tab" aria-selected="true">✨ 내 화보만 (0)</button>
       <button type="button" class="gal-filter-tab" id="galFilterAll" role="tab" aria-selected="false">📚 전체 도감</button>
@@ -2144,17 +2177,12 @@ body.sp-motion-off #lightbox .lb-slide.sp-fx-on .lb-img.sp-lb{animation:encoreBo
       </div>
       <div class="gal-mine-grid" id="galMineGrid"></div>
       <div class="gal-mine-empty" id="galMineEmpty" hidden>
-        <b>🖼️ 아직 해금된 화보가 없어요!</b>
-        플레이하거나 5연쇄에 도전해 보세요
+        <b id="galMineEmptyTitle">🖼️ 아직 해금된 화보가 없어요!</b>
+        <span id="galMineEmptyTxt">플레이하거나 5연쇄에 도전해 보세요</span>
         <button type="button" class="btn-primary" id="btnMineStart" style="margin-top:12px">🚀 시작하기</button>
       </div>
     </div>
     <div class="gal-all-pane" id="galAllPane" hidden>
-      <div class="gal-edition" role="tablist" aria-label="화보 에디션 선택">
-        <button type="button" class="gal-ed-tab on" id="galEdNormal" role="tab" aria-selected="true">일반 60</button>
-        <button type="button" class="gal-ed-tab ed-sp" id="galEdSp" role="tab" aria-selected="false">🔥 SP 60</button>
-        <span class="gal-ed-sum" id="galEdSum">일반 60 + 🔥 SP 0 · <b>총 0 / 120장</b></span>
-      </div>
       <div class="gal-normal-pane" id="galNormalPane">
         <p class="gal-desc">점수를 올리면 2D 셀 애니 여신 화보 10장이 차례로 열려요! 점수가 오를수록 한 장씩 해금돼요.</p>
         <div class="master-row" id="masterRow"></div>
@@ -2436,6 +2464,7 @@ var GALLERY = [
   { pts: 40000, grade: 'UR',  img: 'assets/f_10.webp', title: '👑 골든 퀸 앙코르',        tag: '화이트&골드 자수 드레스 · 황금 콘페티 피날레' }
 ];
 var GAL_N = GALLERY.length; // 10
+var NORMAL_N = 60; // v11.2: 🌸 일반형 카테고리 총 60장 (기본 10 + 마스터 · 월드 · 썸머 · 연쇄 · 스페셜 · 소프트 글래머 15 · 새해 2 = myPhotoCount 최대 60)
 var GRADES = {
   R:   { name: 'R',   cls: 'gr-R',   cols: ['#5ED6B4', '#C9D6DF'] },  // R: 민트/실버
   SR:  { name: 'SR',  cls: 'gr-SR',  cols: ['#A855F7', '#FF7EB3'] },  // SR: 바이올렛/핑크
@@ -4777,7 +4806,7 @@ var state = {
   chainCutKey: '',              // 컷인으로 보여 준 화보 키
   // ── v8.3: 🖼️ 내 화보 슬라이드 갤러리 ──
   galFilter: 'all',             // 갤러리 필터 'mine'(✨ 내 화보만) | 'all'(📚 전체 도감)
-  galEdition: 'normal',         // v11.0: 전체 도감 에디션 'normal'(일반 60) | 'sp'(🔥 SP 60)
+  galEdition: 'normal',         // v11.0 에디션 · v11.2 최상위 카테고리 'normal'(🌸 일반형 60) | 'sp'(🔥 챌린지 SP 60) — ✨ 내 화보만 · 📚 전체 도감 공통
   lightboxList: [],             // 슬라이드 감상 중인 내 화보 목록 [{kind, idx|mIdx|wIdx|sIdx|cIdx}]
   lightboxPos: -1,              // 현재 슬라이드 위치 (0-based)
   lightboxSp: false,            // v11.0: 뷰어가 🔥 SP V3 에디션으로 표시 중인지
@@ -7724,8 +7753,8 @@ function initEls() {
     'chainHud', 'chainHudTxt', 'chainHudFill', 'chainBanner', 'chainBannerTitle', 'chainBannerSub',
     'chainCutVeil', 'chainCutCard', 'chainCutBadge', 'chainCutImg', 'chainCutTitle', 'chainCutName', 'chainCutHint',
     // v8.3: 🖼️ 내 화보 버튼 · 갤러리 필터 탭 · 슬라이드 감상 뷰어
-    'startGalleryBtn', 'startGalleryCount', 'galFilterMine', 'galFilterAll', 'galMinePane', 'galAllPane', 'galEdNormal', 'galEdSp', 'galEdSum', 'galNormalPane', 'galSpPane',
-    'galMineTitle', 'galMineSub', 'btnSlidePlay', 'galMineGrid', 'galMineEmpty', 'btnMineStart',
+    'startGalleryBtn', 'startGalleryCount', 'galFilterMine', 'galFilterAll', 'galMinePane', 'galAllPane', 'galCatBar', 'galCatNormal', 'galCatSp', 'galNormalPane', 'galSpPane',
+    'galMineTitle', 'galMineSub', 'btnSlidePlay', 'galMineGrid', 'galMineEmpty', 'galMineEmptyTitle', 'galMineEmptyTxt', 'btnMineStart',
     'lbCounter', 'lbX', 'lbViewport', 'lbSlide', 'lbPrev', 'lbNext', 'lbCol', 'lbCond', 'lbAuto', 'lbStrip',
     // v8.4: LIVE 2D · ⚔️ 사이버 발키리 디바 · 🏆 세트 도감
     'galFilterSets', 'galSetsPane', 'setList', 'setNotice', 'setFx', 'lbLive', 'lbLivePill', 'lbVideo', 'lbLiveImg', 'lbFlip', 'lbSpPill',
@@ -8834,8 +8863,8 @@ function updateGalleryHud(pulse) {
   var n = galleryCount();
   if (els.galCount) els.galCount.textContent = n + '/' + GAL_N;
   if (els.galProgress) {
-    if (state.modal === 'gallery' && state.galFilter === 'all' && state.galEdition === 'sp') els.galProgress.textContent = '🔥 SP ' + spUnlockedCount() + ' / ' + SP_N;
-    else els.galProgress.textContent = n + ' / ' + GAL_N;
+    var gtxt = galHeaderText();   // v11.2: 헤더 카운터도 활성 카테고리 기준 (🌸 일반형 N/60 ↔ 🔥 챌린지 M/60)
+    if (els.galProgress.textContent !== gtxt) els.galProgress.textContent = gtxt;
   }
   updateStartGalleryBadge();
   var ni = nextGalleryIndex();
@@ -10377,14 +10406,48 @@ function renderGalGrid() {
   els.galGrid.innerHTML = h;
 }
 // ✨ 내 화보만: 해금된 화보만 모아 보여 주는 그리드 (+ 0장이면 빈 상태)
+// v11.2: 헤더 카운터 — 활성 카테고리 기준으로 통일 (🌸 일반형 N/60 ↔ 🔥 챌린지 M/60 · 🏆 세트 X/5)
+function galHeaderText() {
+  if (state.galFilter === 'sets') return '🏆 세트 ' + setsCompletedCount() + ' / ' + SETS.length;
+  if (state.galEdition === 'sp') return '🔥 챌린지 ' + spUnlockedCount() + ' / ' + SP_N;
+  return '🌸 일반형 ' + myPhotoCount() + ' / ' + NORMAL_N;
+}
+// ✨ 내 화보만: 해금된 화보만 모아 보여 주는 그리드 (+ 0장이면 빈 상태)
+// v11.2: 최상위 카테고리로 나눠 — 🌸 일반형 = 해금된 일반 화보만 / 🔥 챌린지 = 해금된 SP 화보만(골드 시머 · 탭 → 🔥 SP V3 뷰어)
 function renderMinePane(list) {
+  var catSp = (state.galEdition === 'sp');
+  if (catSp) {
+    var cat = spCatalog(), un = [], k;
+    for (k = 0; k < cat.length; k++) if (spUnlockedEntry(cat[k])) un.push(cat[k]);
+    var sn = un.length;
+    if (els.galMineTitle) els.galMineTitle.textContent = '✨ 내 화보만';
+    if (els.galMineSub) els.galMineSub.textContent = sn > 0 ? ('🔥 챌린지 ' + sn + '장 · 탭해서 감상') : '아직 연 챌린지 화보가 없어요';
+    if (els.btnSlidePlay) els.btnSlidePlay.hidden = (sn <= 0);
+    if (els.galMineEmpty) els.galMineEmpty.hidden = (sn > 0);
+    if (els.galMineEmptyTitle) els.galMineEmptyTitle.textContent = '🔥 아직 열린 챌린지 화보가 없어요!';
+    if (els.galMineEmptyTxt) els.galMineEmptyTxt.innerHTML = '🔥 하드코어 챌린지 · ⏱️ 타임어택에서 최고 기록을 올리면<br>SP 화보가 차례로 열려요!';
+    if (els.btnMineStart) els.btnMineStart.hidden = true;
+    if (!els.galMineGrid) return;
+    if (els.galMineGrid.classList) els.galMineGrid.classList.add('sp-mode');
+    var hs = '';
+    if (sn > 0) {
+      hs = '<div class="sp-sub-row"><span>🔥 챌린지 SP V3 · 내가 연 화보</span><small>' + sn + ' / ' + SP_N + '장</small></div>';
+      for (k = 0; k < sn; k++) hs += spCardHtml(un[k]);
+    }
+    els.galMineGrid.innerHTML = hs;
+    return;
+  }
   var mine = list || collectMyPhotos();
   var n = mine.length;
   if (els.galMineTitle) els.galMineTitle.textContent = '✨ 내 화보만';
-  if (els.galMineSub) els.galMineSub.textContent = n > 0 ? ('모은 화보 ' + n + '장 · 탭해서 감상') : '아직 모은 화보가 없어요';
+  if (els.galMineSub) els.galMineSub.textContent = n > 0 ? ('🌸 일반형 ' + n + '장 · 탭해서 감상') : '아직 모은 일반형 화보가 없어요';
   if (els.btnSlidePlay) els.btnSlidePlay.hidden = (n <= 0);
   if (els.galMineEmpty) els.galMineEmpty.hidden = (n > 0);
+  if (els.galMineEmptyTitle) els.galMineEmptyTitle.textContent = '🖼️ 아직 해금된 화보가 없어요!';
+  if (els.galMineEmptyTxt) els.galMineEmptyTxt.textContent = '플레이하거나 5연쇄에 도전해 보세요';
+  if (els.btnMineStart) els.btnMineStart.hidden = false;
   if (!els.galMineGrid) return;
+  if (els.galMineGrid.classList) els.galMineGrid.classList.remove('sp-mode');
   var h = '';
   for (var i = 0; i < n; i++) {
     var v = slideItemView(mine[i]);
@@ -10402,13 +10465,28 @@ function renderMinePane(list) {
 }
 function renderGallery() {
   var n = galleryCount();
-  if (els.galProgress) els.galProgress.textContent = n + ' / ' + GAL_N;
+  var nrmN = myPhotoCount(), spN = spUnlockedCount();
+  var catSp = (state.galEdition === 'sp');
   if (els.galCount) els.galCount.textContent = n + '/' + GAL_N;
   var mine = collectMyPhotos();
-  var mc = mine.length;
   updateStartGalleryBadge();
+  // v11.2: 최상위 카테고리 바 — ✨ 내 화보만 · 📚 전체 도감 양쪽에서 항상 표시
+  if (els.galCatNormal) {
+    var cnTxt = '🌸 일반형 (' + nrmN + '/' + NORMAL_N + ')';
+    if (els.galCatNormal.textContent !== cnTxt) els.galCatNormal.textContent = cnTxt;
+    els.galCatNormal.classList.toggle('on', !catSp);
+    els.galCatNormal.setAttribute('aria-selected', !catSp ? 'true' : 'false');
+  }
+  if (els.galCatSp) {
+    var csTxt = '🔥 챌린지 (' + spN + '/' + SP_N + ')';
+    if (els.galCatSp.textContent !== csTxt) els.galCatSp.textContent = csTxt;
+    els.galCatSp.classList.toggle('on', catSp);
+    els.galCatSp.setAttribute('aria-selected', catSp ? 'true' : 'false');
+  }
+  if (els.galCatBar) els.galCatBar.classList.toggle('on-sp', catSp);
+  if (els.modalGallery && els.modalGallery.classList) els.modalGallery.classList.toggle('cat-sp', catSp);
   if (els.galFilterMine) {
-    var mtxt = '✨ 내 화보만 (' + mc + ')';
+    var mtxt = '✨ 내 화보만 (' + (catSp ? spN : nrmN) + ')';
     if (els.galFilterMine.textContent !== mtxt) els.galFilterMine.textContent = mtxt;
   }
   if (els.galFilterAll) els.galFilterAll.textContent = '📚 전체 도감';
@@ -10431,30 +10509,23 @@ function renderGallery() {
     els.galFilterSets.classList.toggle('on', setsOn);
     els.galFilterSets.setAttribute('aria-selected', setsOn ? 'true' : 'false');
   }
+  if (els.galCatBar) els.galCatBar.hidden = setsOn;   // v11.2: 🏆 세트에서는 카테고리 바 숨김
   if (els.galMinePane) els.galMinePane.hidden = !mineOn;
   if (els.galAllPane) els.galAllPane.hidden = !allOn;
   if (els.galSetsPane) els.galSetsPane.hidden = !setsOn;
+  if (els.galProgress) {
+    var gtxt = galHeaderText();
+    if (els.galProgress.textContent !== gtxt) els.galProgress.textContent = gtxt;
+  }
   if (mineOn) {
     renderMinePane(mine);
   } else if (setsOn) {
     renderSetsPane();
   } else {
-    // v11.0: 📚 전체 도감 = [일반 60] ↔ [🔥 SP 60] 에디션 토글
-    var spOn = (state.galEdition === 'sp');
-    if (els.galEdNormal) {
-      els.galEdNormal.classList.toggle('on', !spOn);
-      els.galEdNormal.setAttribute('aria-selected', !spOn ? 'true' : 'false');
-    }
-    if (els.galEdSp) {
-      els.galEdSp.classList.toggle('on', spOn);
-      els.galEdSp.setAttribute('aria-selected', spOn ? 'true' : 'false');
-    }
-    if (els.galNormalPane) els.galNormalPane.hidden = spOn;
-    if (els.galSpPane) els.galSpPane.hidden = !spOn;
-    var nrmN = myPhotoCount(), spN = spUnlockedCount();
-    if (els.galEdSum) els.galEdSum.innerHTML = '일반 ' + nrmN + ' + 🔥 SP ' + spN + ' · <b>총 ' + (nrmN + spN) + ' / 120장</b>';
-    if (els.galProgress) els.galProgress.textContent = spOn ? ('🔥 SP ' + spN + ' / ' + SP_N) : (n + ' / ' + GAL_N);
-    if (spOn) {
+    // v11.2: 📚 전체 도감도 최상위 카테고리 그대로 — 🌸 일반형 = 일반 60장 섹션 / 🔥 챌린지 = SP 60장 섹션
+    if (els.galNormalPane) els.galNormalPane.hidden = catSp;
+    if (els.galSpPane) els.galSpPane.hidden = !catSp;
+    if (catSp) {
       renderSpPane();
     } else {
       renderMasterRow();
@@ -10480,8 +10551,18 @@ function openMyPhotoAt(pos) {
   if (ok) sndUi();
   return ok;
 }
-// 헤더의 「▶ 슬라이드 감상」 → 첫 번째 내 화보부터 슬라이드 감상
+// v11.2: 🔥 챌린지 카테고리의 「▶ 슬라이드 감상」 → 해금된 SP 화보부터 🔥 SP V3 뷰어로 감상 (lightboxSp = true)
+function startSlideFromSp() {
+  var cat = spCatalog(), list = [], i;
+  for (i = 0; i < cat.length; i++) if (spUnlockedEntry(cat[i])) list.push(cat[i].item);
+  if (!list.length) { sndUi(); return false; }
+  var okS = openSlideViewer(list, 0, { sp: true, src: 'sp' });
+  if (okS) sndEncore();
+  return okS;
+}
+// 헤더의 「▶ 슬라이드 감상」 → 첫 번째 내 화보부터 슬라이드 감상 (v11.2: 카테고리에 따라 일반 60 / 챌린지 SP 60)
 function startSlideFromMine() {
+  if (state.galEdition === 'sp') return startSlideFromSp();
   var list = collectMyPhotos();
   if (!list.length) { sndUi(); return false; }
   var ok = openSlideViewer(list, 0);
@@ -10491,6 +10572,13 @@ function startSlideFromMine() {
 function onGalMineClick(e) {
   var t = e && e.target;
   while (t && t !== els.galMineGrid) {
+    // v11.2: 🔥 챌린지 내 화보만 — 해금 SP 카드 탭 → 🔥 SP V3 뷰어(모션 FX) 바로 열기
+    if (t.dataset && t.dataset.sp !== undefined) {
+      var si = parseInt(t.dataset.sp, 10);
+      if (isFinite(si)) openSpCard(si);
+      return;
+    }
+    if (t.dataset && t.dataset.spLocked !== undefined) { sndUi(); return; }
     if (t.dataset && t.dataset.mine !== undefined) {
       var pos = parseInt(t.dataset.mine, 10);
       if (isFinite(pos)) openMyPhotoAt(pos);
@@ -10518,7 +10606,7 @@ function openGallery(opts) {
   var fromStart = !!(opts && opts.from === 'start' && els.startVeil && !els.startVeil.hidden);
   galleryReturn = fromStart ? 'start' : ((state.phase === 'over') ? 'over' : null);
   state.galFilter = (opts && opts.tab === 'mine') ? 'mine' : ((opts && opts.tab === 'sets') ? 'sets' : 'all');
-  state.galEdition = (opts && opts.edition === 'sp') ? 'sp' : 'normal';   // v11.0: 전체 도감 기본은 일반 60
+  state.galEdition = (opts && opts.edition === 'sp') ? 'sp' : 'normal';   // v11.2: 갤러리를 열면 항상 🌸 일반형부터 (최상위 카테고리 · opts.edition='sp'면 챌린지)
   hideSetNotice();
   if (fromStart && els.startVeil) els.startVeil.hidden = true;
   // v9.5: 화보 연출 토글 UI 동기화 · 해금 화보 이미지 부드럽게 미리 받기
@@ -12036,7 +12124,7 @@ function bindEvents() {
   onClick(els.photoFxToggle, function () { togglePhotoFx(); });
   onClick(els.btnGalClose, function () { closeGallery(); });
   onClick(els.btnOverGallery, function () { openGallery(); });
-  onClick(els.btnRevealGallery, function () { galleryReturn = null; state.galFilter = 'all'; renderGallery(); sndUi(); fmReplaceTok('gallery'); openModal('gallery'); });
+  onClick(els.btnRevealGallery, function () { galleryReturn = null; state.galFilter = 'all'; state.galEdition = 'normal'; renderGallery(); sndUi(); fmReplaceTok('gallery'); openModal('gallery'); });
   onClick(els.btnRevealKeep, function () { closeReveal(); });
   // v8.3: 슬라이드 감상 뷰어 — 이전/다음 · 자동 · 닫기 · 썸네일 점프 · 갤러리 필터/내 화보 카드
   onClick(els.lbClose, function () { closeLightbox(); });
@@ -12060,9 +12148,9 @@ function bindEvents() {
   onClick(els.galFilterMine, function () { setGalFilter('mine'); });
   onClick(els.galFilterAll, function () { setGalFilter('all'); });
   onClick(els.galFilterSets, function () { setGalFilter('sets'); });
-  // v11.0: 🔥 SP V3 — 일반 60 ↔ SP 60 에디션 토글 · SP 도감 카드 탭 · 뷰어 일반 ↔ SP 플립
-  onClick(els.galEdNormal, function () { setGalEdition('normal'); });
-  onClick(els.galEdSp, function () { setGalEdition('sp'); });
+  // v11.2: 🌸 일반형 60 ↔ 🔥 챌린지 SP 60 최상위 카테고리 바 · SP 도감 카드 탭 · 뷰어 일반 ↔ SP 플립
+  onClick(els.galCatNormal, function () { setGalEdition('normal'); });
+  onClick(els.galCatSp, function () { setGalEdition('sp'); });
   if (els.galSpPane && els.galSpPane.addEventListener) els.galSpPane.addEventListener('click', onSpPaneClick);
   onClick(els.lbFlip, function () { toggleLbEdition(); });
   // v11.1: ✨ SP 모션 ON/OFF 토글 (뷰어 상단 · SP 뷰 전용)
@@ -12558,7 +12646,7 @@ function onSpPaneClick(e) {
     t = t.parentNode;
   }
 }
-// 📚 전체 도감 에디션 전환 'normal'(일반 60) ↔ 'sp'(🔥 SP 60)
+// v11.2: 최상위 카테고리 전환 'normal'(🌸 일반형 60) ↔ 'sp'(🔥 챌린지 SP 60) — ✨ 내 화보만 · 📚 전체 도감 공통
 function setGalEdition(ed) {
   if (ed !== 'sp' && ed !== 'normal') return false;
   if (state.galEdition === ed) return false;
@@ -12567,6 +12655,7 @@ function setGalEdition(ed) {
   sndUi();
   return true;
 }
+function setGalCategory(cat) { return setGalEdition(cat); }
 // 일반 화보 뷰 → 🔥 SP V3 뷰 (이미지·부제·테두리만 교체 · LIVE 없음)
 function spViewOf(v) {
   if (!v) return null;
@@ -12989,7 +13078,62 @@ if (typeof window !== 'undefined') {
       // v11.0: 🔥 SP V3 60장 (일반 60 + SP 60 = 120장)
       SP_IMGS: SP_IMGS, SP_LADDER: SP_LADDER, SP_GROUPS: SP_GROUPS, SP_N: SP_N,
       spCatalog: spCatalog, spEntryById: spEntryById, spUnlockedEntry: spUnlockedEntry, spUnlockedCount: spUnlockedCount,
-      spCardHtml: spCardHtml, renderSpPane: renderSpPane, openSpCard: openSpCard, setGalEdition: setGalEdition,
+      spCardHtml: spCardHtml, renderSpPane: renderSpPane, openSpCard: openSpCard, setGalEdition: setGalEdition, setGalCategory: setGalCategory,
+      // v11.2: 최상위 카테고리 분리 (🌸 일반형 ↔ 🔥 챌린지) · 헤더 카운터
+      NORMAL_N: NORMAL_N, galHeaderText: galHeaderText, startSlideFromSp: startSlideFromSp,
+      getV112State: function () {
+        var g = function (id) { return document.getElementById(id); };
+        var vis = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); var cs = getComputedStyle(e); return !e.hidden && cs.display !== 'none' && r.width > 0 && r.height > 0; };
+        var cat = spCatalog(), spIds = [], i;
+        for (i = 0; i < cat.length; i++) if (spUnlockedEntry(cat[i])) spIds.push(cat[i].id);
+        var gridSp = Array.from(document.querySelectorAll('#galMineGrid .sp-card'));
+        var gridNorm = Array.from(document.querySelectorAll('#galMineGrid .gal-mine-card'));
+        var allSp = Array.from(document.querySelectorAll('#galSpPane .sp-card'));
+        var allNorm = Array.from(document.querySelectorAll('#galNormalPane .gal-card'));
+        var spHead = g('galSpPane') ? g('galSpPane').querySelector('.sp-head') : null;
+        var spCnt = spHead ? spHead.querySelector('.sp-count') : null;
+        return {
+          category: state.galEdition, filter: state.galFilter, modal: state.modal,
+          normalCount: myPhotoCount(), spCount: spIds.length, normalN: NORMAL_N, spN: SP_N,
+          catBarVis: vis(g('galCatBar')), catBarOnSp: !!(g('galCatBar') && g('galCatBar').classList.contains('on-sp')),
+          sheetCatSp: !!(g('modalGallery') && g('modalGallery').classList.contains('cat-sp')),
+          tabNormalTxt: g('galCatNormal') ? g('galCatNormal').textContent.trim() : null,
+          tabSpTxt: g('galCatSp') ? g('galCatSp').textContent.trim() : null,
+          tabNormalOn: !!(g('galCatNormal') && g('galCatNormal').classList.contains('on')),
+          tabSpOn: !!(g('galCatSp') && g('galCatSp').classList.contains('on')),
+          tabNormalSel: g('galCatNormal') ? g('galCatNormal').getAttribute('aria-selected') : null,
+          tabSpSel: g('galCatSp') ? g('galCatSp').getAttribute('aria-selected') : null,
+          filterMineTxt: g('galFilterMine') ? g('galFilterMine').textContent.trim() : null,
+          filterAllTxt: g('galFilterAll') ? g('galFilterAll').textContent.trim() : null,
+          filterSetsTxt: g('galFilterSets') ? g('galFilterSets').textContent.trim() : null,
+          galProgress: g('galProgress') ? g('galProgress').textContent.trim() : null,
+          minePaneVis: vis(g('galMinePane')), allPaneVis: vis(g('galAllPane')), setsPaneVis: vis(g('galSetsPane')),
+          mineGridSpMode: !!(g('galMineGrid') && g('galMineGrid').classList.contains('sp-mode')),
+          mineTitle: g('galMineTitle') ? g('galMineTitle').textContent.trim() : null,
+          mineSub: g('galMineSub') ? g('galMineSub').textContent.trim() : null,
+          mineEmptyVis: vis(g('galMineEmpty')),
+          mineEmptyTitle: g('galMineEmptyTitle') ? g('galMineEmptyTitle').textContent.trim() : null,
+          mineEmptyTxt: g('galMineEmptyTxt') ? g('galMineEmptyTxt').textContent.trim() : null,
+          btnMineStartVis: vis(g('btnMineStart')),
+          btnSlideVis: vis(g('btnSlidePlay')), btnSlideTxt: g('btnSlidePlay') ? g('btnSlidePlay').textContent.trim() : null,
+          mineNormalCards: gridNorm.length, mineSpCards: gridSp.length,
+          mineSpOnCards: gridSp.filter(function (c) { return c.classList.contains('on') && c.dataset.sp !== undefined; }).length,
+          mineSpLockedCards: gridSp.filter(function (c) { return c.classList.contains('locked'); }).length,
+          mineSpDelays: Array.from(new Set(gridSp.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return getComputedStyle(c, '::after').animationDelay; }))),
+          mineSpSheenOn: gridSp.filter(function (c) { var cs = getComputedStyle(c, '::after'); return c.classList.contains('on') && cs.content !== 'none' && (cs.animationName || '').indexOf('spCardSheen') >= 0; }).length,
+          allNormalPaneVis: vis(g('galNormalPane')), allSpPaneVis: vis(g('galSpPane')),
+          allNormalCards: allNorm.length, allSpCards: allSp.length,
+          allSpOnCards: allSp.filter(function (c) { return c.classList.contains('on'); }).length,
+          allSpLockedCards: allSp.filter(function (c) { return c.classList.contains('locked'); }).length,
+          spHeadCount: spCnt ? spCnt.textContent.trim() : null,
+          nestedEditionGone: !g('galEdNormal') && !g('galEdSp') && !g('galEdSum') && !document.querySelector('.gal-edition'),
+          adminOn: adminOn(), lightbox: !!state.lightbox, lightboxSp: !!state.lightboxSp, lightboxSrc: state.lightboxSrc,
+          lbTitle: g('lbTitle') ? g('lbTitle').textContent.trim() : null,
+          lbCounter: g('lbCounter') ? g('lbCounter').textContent.trim() : null,
+          lbSpPillVis: vis(g('lbSpPill')), lbFlipOn: g('lbFlip') ? g('lbFlip').classList.contains('on') : null,
+          lbFlipVis: vis(g('lbFlip'))
+        };
+      },
       viewForSlide: viewForSlide, spViewOf: spViewOf, toggleLbEdition: toggleLbEdition, allCatalogItems: allCatalogItems,
       // v11.1: 🔥 SP V3 라이브 모션 FX
       toggleSpMotion: toggleSpMotion, spMotionAllowed: spMotionAllowed, spMotionReduced: spMotionReduced, updateSpMotionUI: updateSpMotionUI,
